@@ -1449,7 +1449,10 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
 .montant { display: flex; align-items: baseline; gap: 10px; }
 .montant b { font-size: clamp(46px, 5vw, 62px); font-weight: 400; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .montant span { font: 12.5px var(--chiffres); color: var(--texte-3); }
-/* La jauge : 24 graduations, allumées selon le volume que la formule absorbe. */
+/* « À partir de » au-dessus du chiffre : c'est un prix de départ, établi ensuite en rendez-vous. */
+.montant { flex-wrap: wrap; row-gap: 6px; }
+.montant small { width: 100%; font: 500 11px var(--chiffres); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ciel); }
+/* La jauge : 24 graduations, allumées selon la taille de l'équipe que l'offre accueille. */
 .jauge { --part: calc(var(--niveau) * 100% / 24); position: relative; height: 14px; margin-top: 4px; }
 .jauge::before, .jauge::after {
   content: "";
@@ -1473,6 +1476,8 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
   .formule .pour { min-height: 0; }
 }
 .inclus { margin-top: 28px; display: grid; gap: 14px; }
+.tarif-bas { display: grid; gap: 6px; }
+.a-la-carte li::before { background: transparent; box-shadow: inset 0 0 0 1px var(--ciel); }
 .inclus ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
 .inclus li { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--texte-2); }
 .inclus li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ciel); opacity: 0.8; }
@@ -2114,6 +2119,7 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
   .formule.conseillee { background: linear-gradient(90deg, rgba(72, 120, 240, 0.2), rgba(72, 120, 240, 0.03) 75%); }
   .formule.conseillee::before { right: auto; bottom: -1px; width: 2px; height: auto; background: linear-gradient(180deg, #4878f0, #8cc8ff); }
   .tarif .inclus { justify-items: center; text-align: center; margin-top: 34px; }
+  .formule .montant small { text-align: right; }
   .tarif .inclus ul { justify-content: center; }
 }
 
@@ -2645,77 +2651,93 @@ Durand & Associés</textarea>
       <div class="entete-section">
         <p class="surtitre">Tarif</p>
         <h2 id="titre-tarif">Un abonnement à la mesure de votre bureau.</h2>
-        <p>L’installation est <strong class="mesure">faite sur mesure</strong> : établie avec vous, en rendez-vous, selon vos outils et ce que vous attendez de Serevo. Ensuite, un abonnement mensuel, sans surprise.</p>
+        <p>Des offres qui suivent la taille de votre équipe. Les prix ci-dessous sont des <strong class="mesure">prix de départ</strong> : le vôtre est établi avec vous, en rendez-vous, selon vos outils, votre équipe et la durée qui vous convient.</p>
       </div>
 
       <p class="glisser" aria-hidden="true">Faites glisser</p>
       <div class="formules">
-        <article class="formule">
-          <h3>Essentiel</h3>
-          <p class="pour">Pour le dirigeant seul, avec une boîte mail.</p>
-          <p class="montant"><b>129 €</b><span>HT par mois</span></p>
-          <div class="jauge" style="--niveau: 6" aria-hidden="true"></div>
-          <p class="volume">Jusqu’à 40 mails par jour</p>
+        <article class="formule conseillee">
+          <p class="repere">Conseillé</p>
+          <h3>Socle</h3>
+          <p class="pour">Pour le dirigeant qui gère tout lui-même.</p>
+          <p class="montant"><small>À partir de</small><b>180&nbsp;€</b><span>HT par mois, avec engagement</span></p>
+          <div class="jauge" style="--niveau: 3" aria-hidden="true"></div>
+          <p class="volume">1 utilisateur</p>
           <ul>
-            <li>Une boîte mail, Gmail ou Outlook</li>
-            <li>Votre agenda et un tableur de suivi</li>
+            <li>Vos mails, Gmail ou Outlook, et votre agenda</li>
+            <li>Vos tableurs de suivi, clients et devis</li>
+            <li>Tri, résumés et briefing chaque matin</li>
             <li>Réponses et relances préparées chaque nuit</li>
             <li>Vos questions à Serevo, dans l’appli</li>
           </ul>
         </article>
-        <article class="formule conseillee">
-          <p class="repere">Conseillé</p>
-          <h3>Pro</h3>
-          <p class="pour">Pour la petite équipe qui reçoit beaucoup de demandes.</p>
-          <p class="montant"><b>189 €</b><span>HT par mois</span></p>
+        <article class="formule">
+          <p class="repere">Bientôt</p>
+          <h3>Équipe</h3>
+          <p class="pour">Pour la petite équipe qui partage le bureau.</p>
+          <p class="montant"><small>À partir de</small><b>720&nbsp;€</b><span>HT par mois, avec engagement</span></p>
           <div class="jauge" style="--niveau: 12" aria-hidden="true"></div>
-          <p class="volume">Jusqu’à 80 mails par jour</p>
+          <p class="volume">5 utilisateurs · soit 144&nbsp;€ chacun</p>
           <ul>
-            <li class="reprend">Tout l’Essentiel</li>
-            <li>Jusqu’à trois boîtes mail</li>
-            <li>Plusieurs tableurs de suivi</li>
-            <li>WhatsApp, dès son ouverture</li>
+            <li class="reprend">Tout le Socle</li>
+            <li>Un compte Serevo par collaborateur</li>
+            <li>La boîte et l’agenda de chacun</li>
+            <li>Ce que chacun voit, réglé par vous</li>
           </ul>
         </article>
         <article class="formule">
-          <h3>Intensif</h3>
-          <p class="pour">Pour les bureaux où les demandes ne s’arrêtent jamais.</p>
-          <p class="montant"><b>249 €</b><span>HT par mois</span></p>
-          <div class="jauge" style="--niveau: 22" aria-hidden="true"></div>
-          <p class="volume">Jusqu’à 150 mails par jour</p>
+          <p class="repere">Bientôt</p>
+          <h3>Business</h3>
+          <p class="pour">Pour les structures qui grandissent.</p>
+          <p class="montant"><small>À partir de</small><b>1&#8239;395&nbsp;€</b><span>HT par mois, avec engagement</span></p>
+          <div class="jauge" style="--niveau: 24" aria-hidden="true"></div>
+          <p class="volume">10 utilisateurs · soit 139,50&nbsp;€ chacun</p>
           <ul>
-            <li class="reprend">Tout le Pro</li>
-            <li>Toutes vos boîtes mail et vos tableurs</li>
-            <li>Un suivi prioritaire</li>
+            <li class="reprend">Toute l’offre Équipe</li>
+            <li>Dix comptes inclus</li>
+            <li>Des comptes en plus, sans changer d’offre</li>
           </ul>
         </article>
       </div>
 
-      <div class="inclus">
-        <p class="surtitre">Dans chaque formule</p>
-        <ul>
-          <li>Votre Serevo personnalisé, réglé pour vous</li>
-          <li>Votre serveur, hébergé en Europe</li>
-          <li>L’IA comprise, sans supplément</li>
-          <li>Les mises à jour de Serevo</li>
-          <li>Rien ne part sans votre accord</li>
-          <li>Prélèvement mensuel SEPA</li>
-        </ul>
+      <div class="tarif-bas">
+        <div class="inclus">
+          <p class="surtitre">Dans chaque offre</p>
+          <ul>
+            <li>Votre Serevo personnalisé, réglé pour vous</li>
+            <li>Votre serveur, hébergé en Europe</li>
+            <li>L’IA comprise, pour un usage courant</li>
+            <li>Les mises à jour de Serevo</li>
+            <li>Rien ne part sans votre accord</li>
+            <li>Paiement mensuel ou annuel</li>
+          </ul>
+        </div>
+        <div class="inclus a-la-carte">
+          <p class="surtitre">À la carte, chiffré en rendez-vous</p>
+          <ul>
+            <li>Vos outils de gestion : Pennylane, Qonto, logiciel de devis, CRM</li>
+            <li>Un outil qui n’est pas encore au catalogue</li>
+            <li>Une automatisation sur mesure</li>
+            <li>La reprise de votre historique, jusqu’à 12 mois</li>
+            <li>Une IA deux fois plus disponible</li>
+            <li>Une formation sur place</li>
+          </ul>
+        </div>
       </div>
 
       <div class="installation-devis">
         <div>
-          <p class="surtitre">L’installation</p>
-          <h3><em>Sur mesure</em>, établie en rendez-vous.</h3>
-          <p>Chaque bureau est différent : on part de vos outils et de votre façon de travailler, et on règle Serevo pour vous.</p>
+          <p class="surtitre">L’activation</p>
+          <h3><em>Sur mesure</em>, à partir de 500&nbsp;€&nbsp;HT.</h3>
+          <p>Une seule fois, au démarrage. Chaque bureau est différent : on part de vos outils et de votre façon de travailler, et on règle Serevo pour vous.</p>
         </div>
         <ol class="installation-etapes">
-          <li><span><b>Audit</b> de vos outils et de vos habitudes</span></li>
+          <li><span><b>Diagnostic</b> de vos outils et de vos habitudes</span></li>
           <li><span><b>Personnalisation</b> complète : ton, signature, consignes, catalogue, horaires</span></li>
           <li><span><b>Installation</b> de votre serveur et de l’appli</span></li>
-          <li><span><b>Formation</b> à l’appli, avec vous</span></li>
+          <li><span><b>Prise en main</b> de l’appli, avec vous</span></li>
         </ol>
-        <a class="bouton plein" href="#rendez-vous"><span>En parler en rendez-vous</span><span class="fleche" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="bouton plein" href="#rendez-vous"><span>Établir mon prix en rendez-vous</span><span class="fleche" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -2830,11 +2852,11 @@ Durand & Associés</textarea>
               </div>
             </fieldset>
             <fieldset class="champ">
-              <legend>La formule qui vous parle <span class="legende-detail">Essentiel <b>129 €</b>, Pro <b>189 €</b> ou Intensif <b>249 €</b> HT par mois. On en parle pendant la démo.</span></legend>
+              <legend>L’offre qui vous parle <span class="legende-detail">Socle, Équipe ou Business : votre prix est établi pendant la démo.</span></legend>
               <div class="puces">
-                <label class="puce"><input type="radio" name="formule" value="Essentiel"><span>Essentiel</span></label>
-                <label class="puce"><input type="radio" name="formule" value="Pro"><span>Pro</span></label>
-                <label class="puce"><input type="radio" name="formule" value="Intensif"><span>Intensif</span></label>
+                <label class="puce"><input type="radio" name="formule" value="Socle"><span>Socle</span></label>
+                <label class="puce"><input type="radio" name="formule" value="Équipe"><span>Équipe</span></label>
+                <label class="puce"><input type="radio" name="formule" value="Business"><span>Business</span></label>
                 <label class="puce"><input type="radio" name="formule" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
               </div>
             </fieldset>
@@ -2913,7 +2935,7 @@ Durand & Associés</textarea>
         </details>
         <details>
           <summary>Combien ça coûte ?</summary>
-          <p>Trois abonnements : Essentiel à 129 €, Pro à 189 € et Intensif à 249 € HT par mois, selon le volume de demandes et le nombre de boîtes à brancher. L’installation, faite sur mesure, est établie sur devis en rendez-vous, selon vos outils. L’IA, l’hébergement de votre serveur et les mises à jour sont compris dans l’abonnement.</p>
+          <p>L’offre Socle, pour un dirigeant seul, démarre à 180 € HT par mois avec engagement, et l’activation sur mesure à 500 € HT, une seule fois. Pour une équipe, les offres Équipe et Business accueillent 5 et 10 utilisateurs. Votre prix exact dépend de vos outils, de votre équipe et de la durée choisie : on l’établit ensemble pendant la démo. L’IA, l’hébergement de votre serveur et les mises à jour sont compris.</p>
         </details>
         <details>
           <summary>Il faut un ordinateur ?</summary>
@@ -3600,7 +3622,7 @@ const RESERVATION = {
       demande.mailsParJour && `Mails par jour : ${demande.mailsParJour}`,
       demande.tempsPerdu.length > 0 && `Ce qui prend du temps : ${demande.tempsPerdu.join(', ')}`,
       demande.outils.length > 0 && `Outils : ${demande.outils.join(', ')}`,
-      demande.formule && `Formule : ${demande.formule}`,
+      demande.formule && `Offre : ${demande.formule}`,
       demande.demarrage && `Démarrage : ${demande.demarrage}`,
       demande.message && `Message : ${demande.message}`,
     ].filter(Boolean);

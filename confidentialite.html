@@ -19,8 +19,9 @@
   --texte-3: rgba(222, 232, 255, 0.48);
   --ciel: #8cc8ff;
   --a-completer: #ffd9a8;
-  --titre: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --corps: Inter, 'Segoe UI', system-ui, sans-serif;
+  --titre: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --marque: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --corps: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
   --chiffres: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
   color-scheme: dark;
 }
@@ -50,7 +51,7 @@ body::before {
 .barre .cadre { max-width: 1240px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
 .marque img { width: 32px; height: 32px; filter: drop-shadow(0 0 12px rgba(140, 200, 255, 0.55)); }
-.marque span { font: 700 24px var(--titre); letter-spacing: -0.03em; }
+.marque span { font: 700 24px var(--marque); letter-spacing: -0.03em; }
 .retour { color: var(--texte-2); text-decoration: none; font-size: 15px; }
 .retour:hover { color: var(--texte); }
 main { padding-block: 64px 100px; }
@@ -83,6 +84,9 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--tr
 th { font: 600 13px var(--titre); color: var(--texte); }
 footer { border-top: 1px solid var(--trait); padding-block: 30px; color: var(--texte-3); font-size: 13px; }
 footer .cadre { max-width: 1240px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.liens-legaux { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.liens-legaux a { color: var(--texte-3); text-decoration: none; }
+.liens-legaux a:hover, .liens-legaux a[aria-current] { color: var(--texte); }
 .signature { font-family: var(--chiffres); letter-spacing: 0.22em; }
 :focus-visible { outline: 2px solid var(--ciel); outline-offset: 3px; border-radius: 6px; }
 </style>
@@ -100,13 +104,14 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
   <div class="cadre">
     <p class="surtitre">Vos données</p>
     <h1>Politique de confidentialité</h1>
-    <p class="mise-a-jour">Dernière mise à jour : 30 octobre 2026</p>
+    <p class="mise-a-jour">Dernière mise à jour : 4 décembre 2026</p>
 
     <div class="resume">
       <p><strong>En bref.</strong></p>
       <ul>
         <li>Serevo lit les outils que votre entreprise lui confie (mails, agenda, tableurs, et bientôt WhatsApp) pour vous préparer le travail. Il ne vend, ne partage et ne publie aucune donnée.</li>
-        <li>Chaque entreprise cliente a son propre serveur, hébergé dans l’Union européenne.</li>
+        <li>Chaque entreprise cliente a son propre serveur, hébergé en France.</li>
+        <li>Les mails et messages sont gardés 12 mois, puis effacés automatiquement.</li>
         <li>Rien ne part vers l’extérieur sans votre validation. Serevo ne modifie jamais vos outils, et n’envoie aucun message WhatsApp.</li>
         <li>Vos données ne servent pas à entraîner des modèles d’intelligence artificielle.</li>
       </ul>
@@ -114,11 +119,11 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
 
     <h2>1. Qui sommes-nous</h2>
     <p>
-      Le site serevo.fr et le service Serevo sont édités par
-      <span class="a-completer">[raison sociale, forme juridique, capital]</span>, dont le siège est situé
-      <span class="a-completer">[adresse du siège]</span>, immatriculée sous le numéro
-      <span class="a-completer">[SIREN]</span>.
+      Le site serevo.fr et le service Serevo sont édités par la société Serevo, société par actions
+      simplifiée au capital de 10 €, dont le siège est situé 60 rue François 1er, 75008 Paris,
+      immatriculée au registre du commerce et des sociétés de Paris sous le numéro 133 609 222.
     </p>
+    <p>Toutes les informations sur l’éditeur figurent dans les <a href="mentions-legales.html">mentions légales</a>.</p>
     <p>Pour toute question sur vos données : <strong>contact@serevo.fr</strong>.</p>
 
     <h2>2. Deux situations différentes</h2>
@@ -130,7 +135,8 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
       <strong>Les entreprises clientes.</strong> Quand une entreprise utilise Serevo, c’est elle qui
       décide de ce qu’elle lui confie : ses mails, son agenda, ses tableurs, les messages de ses clients.
       Serevo traite ces données pour son compte et selon ses instructions : il est son
-      <em>sous-traitant</em> au sens de l’article 28 du RGPD (partie 4). Un contrat précise ces engagements.
+      <em>sous-traitant</em> au sens de l’article 28 du RGPD (partie 4). Ces engagements sont précisés dans
+      nos <a href="conditions.html#donnees">conditions générales</a>.
     </p>
 
     <h2>3. Le formulaire de démo</h2>
@@ -170,7 +176,7 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
 
     <h3>Ce que Serevo fait de ces données</h3>
     <ul>
-      <li>Il les range dans un serveur propre à l’entreprise, hébergé dans l’Union européenne. Aucune base n’est partagée entre deux clients.</li>
+      <li>Il les range dans un serveur propre à l’entreprise, hébergé en France par OVHcloud. Aucune base n’est partagée entre deux clients.</li>
       <li>Il les fait analyser par un modèle d’intelligence artificielle (Google Cloud Vertex AI, zone Union européenne) pour classer les messages, résumer et rédiger des brouillons. Ces données ne servent pas à entraîner les modèles.</li>
       <li>Il prépare des réponses et des relances qui restent des brouillons tant que l’entreprise ne les a pas validées.</li>
       <li>Il n’écrit jamais dans les agendas, les tableurs ou WhatsApp. Le seul envoi possible est celui d’un mail validé par l’entreprise.</li>
@@ -184,11 +190,21 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
     </ul>
 
     <h3>Durée de conservation</h3>
+    <div class="tableau">
+      <table>
+        <thead><tr><th scope="col">Données</th><th scope="col">Combien de temps</th></tr></thead>
+        <tbody>
+          <tr><td>Mails et messages WhatsApp, leur classement, leur résumé, les brouillons préparés</td><td>12 mois après leur réception, puis effacés automatiquement. L’entreprise peut demander une durée plus courte.</td></tr>
+          <tr><td>Fiches clients, devis, factures et rendez-vous lus dans ses outils, réglages, catalogue</td><td>Pendant la durée du contrat</td></tr>
+          <tr><td>Journal des connexions, des envois et des réglages</td><td>12 mois</td></tr>
+          <tr><td>Sauvegardes chiffrées du serveur</td><td>30 jours, puis remplacées</td></tr>
+        </tbody>
+      </table>
+    </div>
     <p>
-      Les données sont conservées pendant la durée du contrat, selon la durée choisie par l’entreprise
-      cliente <span class="a-completer">[durée par défaut à fixer]</span>. À la fin du contrat, le serveur de
-      l’entreprise et ses données sont supprimés <span class="a-completer">[délai à fixer]</span>, après restitution
-      si elle le demande.
+      À la fin du contrat, l’entreprise peut demander l’export de ses données pendant 30 jours. Passé ce
+      délai, son serveur et ses données sont supprimés ; les dernières sauvegardes disparaissent au plus
+      tard 30 jours après.
     </p>
 
     <h3>Les prestataires de Serevo</h3>
@@ -196,7 +212,7 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
       <table>
         <thead><tr><th scope="col">Prestataire</th><th scope="col">Rôle</th><th scope="col">Lieu</th></tr></thead>
         <tbody>
-          <tr><td><span class="a-completer">[hébergeur]</span></td><td>Serveurs des entreprises clientes</td><td>Union européenne</td></tr>
+          <tr><td>OVHcloud (OVH SAS, Roubaix)</td><td>Serveurs et sauvegardes des entreprises clientes</td><td>France</td></tr>
           <tr><td>Google Cloud (Vertex AI)</td><td>Analyse des messages par l’intelligence artificielle</td><td>Union européenne</td></tr>
         </tbody>
       </table>
@@ -245,7 +261,11 @@ footer .cadre { max-width: 1240px; display: flex; justify-content: space-between
 
 <footer>
   <div class="cadre">
-    <span class="signature">AI OPERATORS FOR BUSINESS</span>
+    <nav class="liens-legaux" aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html" aria-current="page">Confidentialité</a>
+      <a href="conditions.html">Conditions générales</a>
+    </nav>
     <span>© 2026 Serevo</span>
   </div>
 </footer>

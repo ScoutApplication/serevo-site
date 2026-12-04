@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentions légales Serevo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Éditeur, hébergement et propriété intellectuelle du site serevo.fr.">
+<link rel="icon" type="image/png" href="images/symbole-96.png">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+/* Disposition : un document à lire, une colonne de texte, la nuit de Serevo en fond. */
+:root {
+  --nuit: #050813;
+  --verre: rgba(150, 190, 255, 0.06);
+  --trait: rgba(170, 200, 255, 0.14);
+  --texte: #eef3ff;
+  --texte-2: rgba(222, 232, 255, 0.74);
+  --texte-3: rgba(222, 232, 255, 0.48);
+  --ciel: #8cc8ff;
+  --a-completer: #ffd9a8;
+  --titre: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --marque: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --corps: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --chiffres: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(60% 40% at 80% 0%, rgba(72, 120, 240, 0.22), transparent 70%), var(--nuit);
+  color: var(--texte);
+  font: 16.5px/1.7 var(--corps);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--nuit);
+}
+.cadre {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.barre { border-bottom: 1px solid var(--trait); }
+.barre .cadre { max-width: 1240px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.marque img { width: 32px; height: 32px; filter: drop-shadow(0 0 12px rgba(140, 200, 255, 0.55)); }
+.marque span { font: 700 24px var(--marque); letter-spacing: -0.03em; }
+.retour { color: var(--texte-2); text-decoration: none; font-size: 15px; }
+.retour:hover { color: var(--texte); }
+main { padding-block: 64px 100px; }
+.surtitre { font: 12px var(--chiffres); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ciel); margin: 0; }
+h1 { font: 800 clamp(34px, 5vw, 52px)/1.05 var(--titre); letter-spacing: -0.035em; margin: 14px 0 18px; text-wrap: balance; }
+h2 { font: 700 23px/1.3 var(--titre); letter-spacing: -0.015em; margin: 52px 0 12px; text-wrap: balance; }
+h3 { font: 700 17px var(--titre); margin: 26px 0 8px; }
+p, li { color: var(--texte-2); }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+strong { color: var(--texte); font-weight: 600; }
+a { color: var(--ciel); }
+.mise-a-jour { font: 13px var(--chiffres); color: var(--texte-3); }
+.resume {
+  margin-top: 30px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--verre);
+  border: 1px solid var(--trait);
+}
+.resume p:last-child, .resume ul:last-child { margin-bottom: 0; }
+.a-completer {
+  color: var(--a-completer);
+  border-bottom: 1px dashed var(--a-completer);
+}
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tableau { overflow-x: auto; margin: 6px 0 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--trait); vertical-align: top; color: var(--texte-2); }
+th { font: 600 13px var(--titre); color: var(--texte); }
+footer { border-top: 1px solid var(--trait); padding-block: 30px; color: var(--texte-3); font-size: 13px; }
+footer .cadre { max-width: 1240px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.liens-legaux { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.liens-legaux a { color: var(--texte-3); text-decoration: none; }
+.liens-legaux a:hover, .liens-legaux a[aria-current] { color: var(--texte); }
+.signature { font-family: var(--chiffres); letter-spacing: 0.22em; }
+:focus-visible { outline: 2px solid var(--ciel); outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="cadre">
+    <a class="marque" href="index.html"><img src="images/symbole-96.png" alt="" width="32" height="32"><span>serevo</span></a>
+    <a class="retour" href="index.html">Retour au site</a>
+  </div>
+</header>
+
+<main>
+  <div class="cadre">
+    <p class="surtitre">Informations légales</p>
+    <h1>Mentions légales</h1>
+    <p class="mise-a-jour">Dernière mise à jour : 4 décembre 2026</p>
+
+    <h2>Éditeur du site et du service</h2>
+    <p>
+      <strong>Serevo</strong>, société par actions simplifiée (SAS) au capital de 10 €<br>
+      Siège : 60 rue François 1er, 75008 Paris, France<br>
+      Immatriculée au registre du commerce et des sociétés de Paris sous le numéro 133 609 222<br>
+      SIRET : 133 609 222 00012 · Code APE : 6201Z (programmation informatique)<br>
+      TVA intracommunautaire : FR10133609222<br>
+      Mail : <strong>contact@serevo.fr</strong><br>
+      Téléphone : 06 24 45 92 29
+    </p>
+    <p>Directeur de la publication : Alexis Bon, président.</p>
+
+    <h2>Hébergement</h2>
+    <p>
+      <strong>Le site serevo.fr</strong> est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr.
+      Street, San Francisco, CA 94107, États-Unis (<a href="https://github.com" rel="noopener">github.com</a>).
+    </p>
+    <p>
+      <strong>Les serveurs des entreprises clientes</strong> sont hébergés en France par OVHcloud :
+      OVH SAS, 2 rue Kellermann, 59100 Roubaix, France (<a href="https://www.ovhcloud.com" rel="noopener">ovhcloud.com</a>).
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      Les textes, images, vidéos, le nom et le logo Serevo, ainsi que le logiciel Serevo, appartiennent
+      à la société Serevo. Toute reproduction, même partielle, demande son accord écrit.
+    </p>
+    <p>
+      Les logos de Gmail, Outlook, Google Agenda, Google Sheets, Excel, WhatsApp, Qonto et Pennylane
+      appartiennent à leurs propriétaires respectifs. Ils indiquent seulement les outils sur lesquels
+      Serevo se branche, sans partenariat ni recommandation de leur part.
+    </p>
+    <p>
+      La vidéo de démonstration montre l’appli Serevo sur une entreprise d’exemple : les personnes,
+      entreprises et messages qu’on y voit sont inventés.
+    </p>
+    <p>
+      Les polices de caractères Urbanist, Plus Jakarta Sans, Inter et IBM Plex Mono sont utilisées
+      sous licence SIL Open Font License.
+    </p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>
+      Le site ne dépose aucun cookie de mesure d’audience ni de publicité. La façon dont Serevo traite
+      les données des visiteurs et de ses clients est décrite dans la
+      <a href="confidentialite.html">politique de confidentialité</a>.
+    </p>
+
+    <h2>Conditions du service</h2>
+    <p>
+      L’abonnement à Serevo est réservé aux professionnels et régi par les
+      <a href="conditions.html">conditions générales</a>.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="cadre">
+    <nav class="liens-legaux" aria-label="Informations légales">
+      <a href="mentions-legales.html" aria-current="page">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="conditions.html">Conditions générales</a>
+    </nav>
+    <span>© 2026 Serevo</span>
+  </div>
+</footer>
+
+</body>
+</html>

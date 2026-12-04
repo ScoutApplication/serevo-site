@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conditions générales Serevo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Les conditions de l’abonnement au service Serevo, réservé aux professionnels.">
+<link rel="icon" type="image/png" href="images/symbole-96.png">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+/* Disposition : un document à lire, une colonne de texte, la nuit de Serevo en fond. */
+:root {
+  --nuit: #050813;
+  --verre: rgba(150, 190, 255, 0.06);
+  --trait: rgba(170, 200, 255, 0.14);
+  --texte: #eef3ff;
+  --texte-2: rgba(222, 232, 255, 0.74);
+  --texte-3: rgba(222, 232, 255, 0.48);
+  --ciel: #8cc8ff;
+  --a-completer: #ffd9a8;
+  --titre: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --marque: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --corps: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --chiffres: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(60% 40% at 80% 0%, rgba(72, 120, 240, 0.22), transparent 70%), var(--nuit);
+  color: var(--texte);
+  font: 16.5px/1.7 var(--corps);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--nuit);
+}
+.cadre {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.barre { border-bottom: 1px solid var(--trait); }
+.barre .cadre { max-width: 1240px; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.marque img { width: 32px; height: 32px; filter: drop-shadow(0 0 12px rgba(140, 200, 255, 0.55)); }
+.marque span { font: 700 24px var(--marque); letter-spacing: -0.03em; }
+.retour { color: var(--texte-2); text-decoration: none; font-size: 15px; }
+.retour:hover { color: var(--texte); }
+main { padding-block: 64px 100px; }
+.surtitre { font: 12px var(--chiffres); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ciel); margin: 0; }
+h1 { font: 800 clamp(34px, 5vw, 52px)/1.05 var(--titre); letter-spacing: -0.035em; margin: 14px 0 18px; text-wrap: balance; }
+h2 { font: 700 23px/1.3 var(--titre); letter-spacing: -0.015em; margin: 52px 0 12px; text-wrap: balance; }
+h3 { font: 700 17px var(--titre); margin: 26px 0 8px; }
+p, li { color: var(--texte-2); }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+strong { color: var(--texte); font-weight: 600; }
+a { color: var(--ciel); }
+.mise-a-jour { font: 13px var(--chiffres); color: var(--texte-3); }
+.resume {
+  margin-top: 30px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--verre);
+  border: 1px solid var(--trait);
+}
+.resume p:last-child, .resume ul:last-child { margin-bottom: 0; }
+.a-completer {
+  color: var(--a-completer);
+  border-bottom: 1px dashed var(--a-completer);
+}
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tableau { overflow-x: auto; margin: 6px 0 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--trait); vertical-align: top; color: var(--texte-2); }
+th { font: 600 13px var(--titre); color: var(--texte); }
+footer { border-top: 1px solid var(--trait); padding-block: 30px; color: var(--texte-3); font-size: 13px; }
+footer .cadre { max-width: 1240px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.liens-legaux { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.liens-legaux a { color: var(--texte-3); text-decoration: none; }
+.liens-legaux a:hover, .liens-legaux a[aria-current] { color: var(--texte); }
+.signature { font-family: var(--chiffres); letter-spacing: 0.22em; }
+:focus-visible { outline: 2px solid var(--ciel); outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="cadre">
+    <a class="marque" href="index.html"><img src="images/symbole-96.png" alt="" width="32" height="32"><span>serevo</span></a>
+    <a class="retour" href="index.html">Retour au site</a>
+  </div>
+</header>
+
+<main>
+  <div class="cadre">
+    <p class="surtitre">Le contrat</p>
+    <h1>Conditions générales</h1>
+    <p class="mise-a-jour">Version du 4 décembre 2026</p>
+
+    <div class="resume">
+      <p><strong>En bref.</strong></p>
+      <ul>
+        <li>Serevo est réservé aux professionnels. Votre offre, votre prix et la durée de votre engagement figurent sur votre bon de commande.</li>
+        <li>Serevo prépare, vous décidez : rien ne part sans votre validation, et vous restez responsable de ce que vous envoyez.</li>
+        <li>Vos données restent les vôtres. Serevo les traite seulement pour vous rendre le service, sur un serveur qui vous est propre, en France.</li>
+        <li>À la fin du contrat, vous récupérez vos données si vous le souhaitez, puis tout est effacé.</li>
+      </ul>
+    </div>
+
+    <h2>1. Objet</h2>
+    <p>
+      Ces conditions générales encadrent l’abonnement au service Serevo, édité par la société Serevo,
+      SAS au capital de 10 €, 60 rue François 1er, 75008 Paris, RCS Paris 133 609 222 (« Serevo »), par
+      une entreprise ou un professionnel (« le Client »). Le service n’est pas proposé aux consommateurs.
+    </p>
+
+    <h2>2. Documents du contrat</h2>
+    <p>Le contrat est formé, par ordre de priorité :</p>
+    <ul>
+      <li>du <strong>bon de commande</strong> (ou devis) signé par le Client : offre choisie, nombre d’utilisateurs, options, prix, durée d’engagement et frais d’activation ;</li>
+      <li>des présentes conditions générales, dont l’engagement de protection des données (partie 10) ;</li>
+      <li>de la <a href="confidentialite.html">politique de confidentialité</a>.</li>
+    </ul>
+    <p>Les conditions d’achat du Client ne s’appliquent pas, sauf accord écrit de Serevo.</p>
+
+    <h2>3. Le service</h2>
+    <p>
+      Serevo est un assistant qui lit les outils que le Client lui confie (boîtes mail, agenda,
+      tableurs, et selon les options WhatsApp Business, banque ou logiciel de facturation), classe ce qui
+      arrive, le rattache à la fiche du bon client, et prépare des réponses, des relances et un résumé
+      quotidien. Le Client y accède par l’appli Serevo, sur ordinateur.
+    </p>
+    <ul>
+      <li><strong>Un serveur par Client.</strong> Chaque Client a son propre serveur, hébergé en France ; aucune base n’est partagée.</li>
+      <li><strong>Lecture seule.</strong> Serevo ne modifie aucun outil du Client. Le seul envoi possible est celui d’un mail que le Client a validé.</li>
+      <li><strong>Validation humaine.</strong> Les réponses et relances préparées restent des brouillons tant que le Client ne les a pas approuvées dans l’appli.</li>
+    </ul>
+    <p>
+      Le contenu exact de chaque offre (Socle, Équipe, Business) et des options est décrit sur le bon de
+      commande. Certaines fonctions annoncées comme « bientôt » sur le site ne sont fournies qu’une fois
+      disponibles.
+    </p>
+
+    <h2>4. L’intelligence artificielle</h2>
+    <p>
+      Serevo s’appuie sur un modèle d’intelligence artificielle, hébergé dans l’Union européenne, pour
+      classer, résumer et rédiger. Une IA peut se tromper : un classement, un résumé ou un brouillon peut
+      être inexact ou incomplet. C’est pourquoi rien ne part sans validation. Le Client relit chaque
+      brouillon avant de l’approuver et reste <strong>seul responsable des messages qu’il envoie</strong>.
+    </p>
+    <p>
+      Serevo ne cite jamais de prix de lui-même : les montants viennent uniquement du catalogue tenu par
+      le Client. Les données du Client ne servent pas à entraîner des modèles d’IA.
+    </p>
+    <p>
+      L’usage de l’IA est compris dans l’abonnement pour un usage courant. Au-delà d’un plafond quotidien,
+      les fonctions d’IA se mettent en pause jusqu’au lendemain ; une option augmente ce plafond.
+    </p>
+
+    <h2>5. Activation et mise en service</h2>
+    <p>
+      L’activation comprend le diagnostic des outils et des habitudes du Client, la personnalisation de
+      Serevo (ton, signature, consignes, catalogue, horaires), l’installation du serveur et de l’appli,
+      et une prise en main. Elle est facturée une seule fois, à la commande. Le Client donne les accès
+      nécessaires à ses outils ; un retard de sa part décale d’autant la mise en service.
+    </p>
+    <p>
+      Les prestations ponctuelles (reprise de l’historique, formation sur place, connecteur ou
+      automatisation sur mesure) sont facturées selon le bon de commande.
+    </p>
+
+    <h2>6. Durée</h2>
+    <ul>
+      <li><strong>Sans engagement :</strong> l’abonnement court de mois en mois et peut être résilié à tout moment, avec un préavis d’un mois.</li>
+      <li><strong>Avec engagement</strong> (12, 24 ou 36 mois) : l’abonnement court jusqu’au terme choisi. À ce terme, il se poursuit de mois en mois, sauf résiliation avec un préavis d’un mois ou nouvel engagement.</li>
+    </ul>
+    <p>
+      Une résiliation anticipée par le Client pendant une période d’engagement, hors faute de Serevo,
+      rend exigibles les mensualités restant à courir jusqu’au terme.
+    </p>
+
+    <h2>7. Prix et paiement</h2>
+    <p>
+      Les prix sont ceux du bon de commande, exprimés hors taxes ; la TVA en vigueur s’y ajoute. Les frais
+      d’activation et les prestations ponctuelles sont payables à la commande. L’abonnement est payable
+      chaque mois d’avance, par prélèvement SEPA ou virement, ou chaque année d’avance si le bon de
+      commande le prévoit.
+    </p>
+    <p>
+      Les prix d’un abonnement sans engagement peuvent être revus une fois par an, avec un préavis de deux
+      mois : le Client peut alors résilier sans frais avant leur entrée en vigueur. Les prix d’une période
+      d’engagement ne changent pas.
+    </p>
+    <p>
+      Tout retard de paiement entraîne de plein droit des pénalités au taux de refinancement de la Banque
+      centrale européenne majoré de 10 points, et une indemnité forfaitaire de 40 € pour frais de
+      recouvrement (articles L441-10 et D441-5 du code de commerce). Après une mise en demeure restée sans
+      effet pendant 15 jours, Serevo peut suspendre le service jusqu’au paiement.
+    </p>
+
+    <h2>8. Engagements du Client</h2>
+    <ul>
+      <li>Ne brancher que des outils et des comptes qu’il a le droit d’utiliser, et garder ses accès confidentiels.</li>
+      <li>Informer ses propres clients et correspondants, comme le demande le RGPD, de l’usage de leurs messages pour la gestion de son activité.</li>
+      <li>Utiliser Serevo pour son activité professionnelle, de façon licite : pas d’envoi en masse non sollicité, pas de contenu illicite.</li>
+      <li>Révoquer sans attendre un appareil perdu ou volé depuis l’appli.</li>
+    </ul>
+
+    <h2>9. Disponibilité et services tiers</h2>
+    <p>
+      Serevo fait ses meilleurs efforts pour que le service soit disponible jour et nuit (obligation de
+      moyens) et prévient le Client des maintenances prévues. Les mises à jour du service sont comprises
+      dans l’abonnement.
+    </p>
+    <p>
+      Serevo dépend des services de Google, Microsoft, Meta, Qonto, Pennylane et des autres outils
+      branchés par le Client, qui ont leurs propres conditions. Une panne, un changement ou une coupure de
+      leur côté peut interrompre une partie du service sans que Serevo en soit responsable ; Serevo fait
+      alors ses meilleurs efforts pour la rétablir.
+    </p>
+
+    <h2 id="donnees">10. Protection des données</h2>
+    <p>
+      Le Client reste propriétaire de ses données. Pour les données personnelles qu’il confie à Serevo, le
+      Client est <em>responsable de traitement</em> et Serevo son <em>sous-traitant</em>, au sens de
+      l’article 28 du RGPD. À ce titre, Serevo s’engage à :
+    </p>
+    <ul>
+      <li>ne traiter ces données que pour rendre le service, selon les instructions du Client, et jamais pour son propre compte ;</li>
+      <li>les garder sur le serveur propre au Client, hébergé en France, avec un traitement par l’IA dans l’Union européenne ;</li>
+      <li>les protéger : accès réservés aux appareils appairés par le Client, autorisations chiffrées, journal des connexions et des envois ;</li>
+      <li>soumettre à une obligation de confidentialité toute personne de Serevo qui y accède ;</li>
+      <li>ne recourir qu’aux sous-traitants listés dans la politique de confidentialité (OVHcloud, Google Cloud), et prévenir le Client avant tout changement, qu’il peut refuser en résiliant ;</li>
+      <li>aider le Client à répondre aux demandes des personnes concernées (accès, correction, effacement) ;</li>
+      <li>le prévenir dans les meilleurs délais, et au plus tard sous 48 heures, de toute violation de données qui le concerne ;</li>
+      <li>conserver les mails et messages 12 mois, puis les effacer automatiquement ;</li>
+      <li>tenir à sa disposition les informations nécessaires pour vérifier le respect de ces engagements.</li>
+    </ul>
+
+    <h2>11. Propriété intellectuelle</h2>
+    <p>
+      Le logiciel Serevo, l’appli, leurs mises à jour et la marque restent la propriété de Serevo. Le
+      Client reçoit, pour la durée du contrat, un droit d’utilisation personnel et non cessible, pour ses
+      utilisateurs. Les contenus du Client (messages, fiches, catalogue, réglages) restent les siens.
+    </p>
+
+    <h2>12. Responsabilité</h2>
+    <p>
+      Serevo est tenu d’une obligation de moyens. Il ne répond pas des dommages indirects (perte de chiffre
+      d’affaires, de clientèle ou d’opportunité), ni des conséquences d’un message validé et envoyé par le
+      Client. Toutes causes confondues, la responsabilité de Serevo est limitée aux sommes payées par le
+      Client au cours des douze mois précédant le fait qui l’engage.
+    </p>
+
+    <h2>13. Résiliation pour manquement</h2>
+    <p>
+      Si l’une des parties manque gravement à ses obligations et n’y remédie pas dans les 30 jours d’une
+      mise en demeure, l’autre peut résilier le contrat par lettre recommandée ou par mail avec accusé de
+      réception.
+    </p>
+
+    <h2>14. Fin du contrat</h2>
+    <p>
+      À la fin du contrat, quelle qu’en soit la cause, le Client peut demander pendant 30 jours l’export de
+      ses données dans un format courant. Passé ce délai, son serveur et ses données sont supprimés ; les
+      dernières sauvegardes disparaissent au plus tard 30 jours après.
+    </p>
+
+    <h2>15. Références</h2>
+    <p>Serevo ne cite le nom ou le logo du Client comme référence qu’avec son accord écrit.</p>
+
+    <h2>16. Modification des conditions</h2>
+    <p>
+      Serevo peut faire évoluer ces conditions. Le Client est prévenu par mail un mois avant leur entrée en
+      vigueur ; s’il les refuse, il peut résilier sans frais avant cette date. La version en vigueur est
+      toujours publiée sur cette page.
+    </p>
+
+    <h2>17. Droit applicable et litiges</h2>
+    <p>
+      Le contrat est soumis au droit français. En cas de désaccord, les parties cherchent d’abord une
+      solution amiable. À défaut, le litige est porté devant le tribunal de commerce de Paris.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="cadre">
+    <nav class="liens-legaux" aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="conditions.html" aria-current="page">Conditions générales</a>
+    </nav>
+    <span>© 2026 Serevo</span>
+  </div>
+</footer>
+
+</body>
+</html>

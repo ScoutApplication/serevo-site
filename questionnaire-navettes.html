@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serevo · Votre projet en 3 minutes</title>
+<meta name="description" content="Quelques cases à cocher pour préparer votre projet avec Serevo.">
+<!-- Page envoyée à un client par lien : elle n'a rien à faire dans un moteur de recherche. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050813">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="images/symbole-96.png">
+<link rel="stylesheet" href="polices/polices.css?v=6">
+<style>
+:root {
+  --nuit: #050813;
+  --texte: #eef3ff;
+  --texte-2: #b3bfdd;
+  --texte-3: #8d9abd;
+  --trait: rgba(170, 200, 255, 0.14);
+  --ciel: #a3c8ff;
+  --bleu: #3a64d8;
+  --corps: 'Urbanist', Inter, 'Segoe UI', system-ui, sans-serif;
+  --marque: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 500 18px/1.5 var(--corps);
+  color: var(--texte);
+  background: radial-gradient(60rem 30rem at 50% -12rem, #203a8f, #13225a80 45%, transparent 72%), var(--nuit);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+h1, h2, p, fieldset, legend { margin: 0; padding: 0; border: 0; }
+:focus-visible { outline: 2px solid var(--ciel); outline-offset: 3px; }
+
+header, main, footer { width: min(680px, 100%); margin: 0 auto; padding: 0 22px; }
+header { padding-top: 22px; }
+.marque { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--marque); letter-spacing: -0.02em; }
+.marque img { width: 28px; height: auto; }
+.marque span:last-child { margin-left: auto; font: 500 16px/1 var(--corps); letter-spacing: 0; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+.avance { height: 4px; margin-top: 20px; border-radius: 4px; background: var(--trait); overflow: hidden; }
+.avance i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--ciel); transition: width 260ms ease; }
+
+main { flex: 1; padding-top: clamp(28px, 6vh, 64px); padding-bottom: 28px; }
+h1 { font-size: clamp(32px, 8vw, 46px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.chapo { margin-top: 16px; font-size: 20px; color: var(--texte-2); text-wrap: pretty; }
+.ecran { animation: entre 220ms ease-out; }
+@keyframes entre { from { opacity: 0; } }
+
+fieldset + fieldset { margin-top: 34px; }
+legend { font-size: clamp(25px, 6.4vw, 32px); font-weight: 600; line-height: 1.18; letter-spacing: -0.022em; text-wrap: balance; }
+fieldset + fieldset legend { font-size: 22px; letter-spacing: -0.012em; }
+.aide { margin-top: 6px; color: var(--texte-3); font-size: 17px; }
+.choix { display: grid; gap: 10px; margin-top: 18px; }
+.choix.serre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choix label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--trait);
+  background: linear-gradient(180deg, #141d42e6, #0d1430e6);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.choix input { position: absolute; opacity: 0; pointer-events: none; }
+.case { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; border: 2px solid #5a6a9a; }
+input[type='radio'] + .case { border-radius: 50%; }
+.case svg { opacity: 0; }
+.choix label:hover { border-color: #a3c8ff55; }
+.choix label:has(input:checked) { border-color: #8fb4ff; background: linear-gradient(180deg, #2b4fb8, #243f96); }
+.choix label:has(input:checked) .case { background: #fff; border-color: #fff; color: #243f96; }
+.choix label:has(input:checked) .case svg { opacity: 1; }
+.choix label:has(input:focus-visible) { outline: 2px solid var(--ciel); outline-offset: 3px; }
+.texte { display: block; margin-top: 24px; color: var(--texte-2); font-size: 17px; }
+.texte input { display: block; width: 100%; height: 54px; margin-top: 8px; padding: 0 16px; border-radius: 14px; border: 1px solid #a8c0ff2e; background: #060a1aa6; color: var(--texte); font-size: 18px; outline: 0; }
+.texte input:focus { border-color: var(--ciel); }
+.texte input::placeholder { color: var(--texte-3); }
+
+footer { position: sticky; bottom: 0; display: flex; gap: 12px; padding-top: 16px; padding-bottom: max(18px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--nuit) 34%); }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 16px; background: #1b2650; font-weight: 600; text-decoration: none; color: var(--texte); }
+.bouton:hover { background: #24316a; }
+.bouton.plein { flex: 1; color: #fff; background: var(--bleu); box-shadow: inset 0 1px 0 #ffffff2b; }
+.bouton.plein:hover { background: #4d78ec; }
+
+.bilan { margin-top: 28px; border-radius: 20px; border: 1px solid var(--trait); background: linear-gradient(180deg, #141d42e6, #0d1430e6); padding: 6px 20px; }
+.bilan div { padding: 13px 0; }
+.bilan div + div { border-top: 1px solid var(--trait); }
+.bilan dt { color: var(--texte-3); font-size: 16px; }
+.bilan dd { margin: 0; overflow-wrap: anywhere; }
+.envois { display: grid; gap: 12px; margin-top: 26px; }
+.petit { margin-top: 16px; color: var(--texte-3); font-size: 16px; }
+@media (max-width: 420px) { .choix label { padding: 12px 13px; gap: 11px; } }
+@media (prefers-reduced-motion: reduce) { .ecran { animation: none; } .avance i { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="marque"><img src="images/symbole-96.png" alt=""><span>serevo</span><span id="compte"></span></div>
+  <div class="avance" aria-hidden="true"><i id="jauge"></i></div>
+</header>
+<main id="scene" aria-live="polite"></main>
+<footer id="pied"></footer>
+
+<script>
+'use strict';
+
+// Numéro et adresse déjà publics sur le site (mentions légales, prise de rendez-vous).
+const WHATSAPP = '33624459229';
+const MAIL = 'site.gratify@gmail.com';
+
+// Le nom du client vient du lien (?pour=...), jamais du code : cette page est dans un dépôt public.
+const client = (new URLSearchParams(location.search).get('pour') ?? '').trim().slice(0, 60);
+
+// Un écran = une ou deux questions. `un` : un seul choix possible ; `court` : libellé du bilan.
+const ECRANS = [
+  { questions: [{ court: 'Vente', titre: 'Que vendez-vous ?', un: true, choix: ['Des places dans une navette partagée', 'Le véhicule entier', 'Les deux'] }] },
+  { questions: [{ court: 'Trajets', titre: 'Quels trajets faites-vous ?', choix: ['Gare → station', 'Aéroport → station', 'D’une station à l’autre', 'Groupes et événements'] }],
+    texte: { court: 'Lieux', titre: 'Vos villes et stations principales', exemple: 'Lyon, Genève, Les Arcs…' } },
+  { questions: [
+    { court: 'Véhicules', titre: 'Combien de véhicules avez-vous ?', un: true, serre: true, choix: ['1', '2 ou 3', '4 à 6', '7 ou plus'] },
+    { court: 'Places', titre: 'Combien de places pour les clients ?', serre: true, choix: ['4 ou moins', '5 à 7', '8', 'Plus de 8'] } ] },
+  { questions: [
+    { court: 'Départs', titre: 'Qui choisit l’heure du départ ?', un: true, choix: ['Le client', 'Moi, à heures fixes', 'Ça dépend du trajet'] },
+    { court: 'Heures', titre: 'À quelles heures roulez-vous ?', un: true, choix: ['24 h sur 24', 'La journée seulement', 'La nuit, sur demande'] } ] },
+  { questions: [{ court: 'Confirmation', titre: 'Un client réserve. Que se passe-t-il ?', un: true, choix: ['C’est confirmé tout de suite', 'Je dois d’abord accepter la course', 'Ça dépend de la course'] }] },
+  { questions: [
+    { court: 'Qui accepte', titre: 'Qui doit pouvoir accepter les courses ?', choix: ['Moi', 'Mes chauffeurs', 'Quelqu’un au bureau'] },
+    { court: 'Appareil', titre: 'Sur quoi ?', serre: true, choix: ['Ordinateur', 'Téléphone'] } ] },
+  { questions: [{ court: 'Infos du client', titre: 'Que faut-il demander au client ?', choix: ['Son numéro de vol ou de train', 'Ses bagages et ses skis', 'Un siège enfant', 'L’adresse exacte de son logement', 'Un animal'] }] },
+  { questions: [{ court: 'Paiement', titre: 'Comment doit-il payer ?', choix: ['Tout en ligne, à la réservation', 'Un acompte en ligne', 'Au chauffeur', 'Par virement ou sur facture'] }] },
+  { questions: [
+    { court: 'Prix actuels', titre: 'Comment fixez-vous vos prix aujourd’hui ?', un: true, choix: ['Un prix fixe par trajet', 'Au kilomètre', 'À la main, à chaque demande'] },
+    { court: 'Prix plus chers', titre: 'Quand doivent-ils monter ?', choix: ['Noël et jour de l’an', 'Vacances scolaires', 'Week-ends', 'Réservation de dernière minute', 'Navette presque pleine', 'La nuit'] } ] },
+  { questions: [
+    { court: 'Demandes', titre: 'Par où arrivent vos demandes ?', serre: true, choix: ['Site', 'Téléphone', 'WhatsApp', 'Mail', 'Agences', 'Booking ou autre'] },
+    { court: 'Outils', titre: 'Qu’utilisez-vous déjà ?', serre: true, choix: ['Gmail', 'Outlook', 'Google Agenda', 'Excel', 'Pennylane', 'Qonto'] } ] },
+  { questions: [
+    { court: 'Accès', titre: 'Pour votre site, avez-vous les accès ?', un: true, choix: ['Oui, j’ai tout', 'Non, c’est mon ancien prestataire', 'Je ne sais pas'] },
+    { court: 'Langues', titre: 'Il doit être en…', serre: true, choix: ['Français', 'Anglais', 'Italien', 'Espagnol', 'Néerlandais', 'Allemand'] } ],
+    texte: { court: 'Adresse du site', titre: 'L’adresse de votre site', exemple: 'www…' } },
+  { questions: [
+    { court: 'Priorité', titre: 'Qu’est-ce qui passe en premier ?', un: true, choix: ['Une réservation qui marche', 'Recevoir et accepter les courses', 'Les prix qui s’adaptent', 'Le choix du siège sur un plan'] },
+    { court: 'Date', titre: 'Pour quand ?', un: true, choix: ['Le plus vite possible', 'Avant les vacances de février', 'La saison prochaine'] } ],
+    texte: { court: 'À ajouter', titre: 'Autre chose à nous dire ? (facultatif)', exemple: '' } },
+];
+
+const CLE = 'serevo.questionnaire.navettes';
+let etat = { reponses: {}, etape: -1 };
+try {
+  const garde = JSON.parse(localStorage.getItem(CLE) ?? 'null');
+  if (garde && typeof garde.reponses === 'object' && Number.isInteger(garde.etape)) etat = garde;
+} catch { /* navigation privée : on repart de zéro */ }
+function garder() {
+  try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* rien à garder */ }
+}
+
+const scene = document.getElementById('scene');
+const pied = document.getElementById('pied');
+const COCHE = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7.4 5.6 11 12 3.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function creer(balise, classe, texte) {
+  const element = document.createElement(balise);
+  if (classe) element.className = classe;
+  if (texte !== undefined) element.textContent = texte;
+  return element;
+}
+function bouton(texte, plein, action) {
+  const b = creer('button', plein ? 'bouton plein' : 'bouton', texte);
+  b.type = 'button';
+  b.addEventListener('click', action);
+  return b;
+}
+function aller(etape) {
+  etat.etape = etape;
+  garder();
+  afficher();
+  scrollTo(0, 0);
+}
+
+function aRepondu(ecran) {
+  return ecran.questions.some((q) => (etat.reponses[q.court] ?? []).length > 0) ||
+    (ecran.texte !== undefined && (etat.reponses[ecran.texte.court] ?? []).length > 0);
+}
+
+function afficherQuestion(numero) {
+  const ecran = ECRANS[numero];
+  const zone = creer('div', 'ecran');
+  const suivant = bouton('', true, () => aller(numero + 1));
+  const majBouton = () => { suivant.textContent = aRepondu(ecran) ? 'Continuer' : 'Passer'; };
+  // Une seule question à un seul choix : on avance dès qu'elle est touchée (pas au clavier).
+  const direct = ecran.questions.length === 1 && ecran.questions[0].un === true && !ecran.texte;
+
+  for (const question of ecran.questions) {
+    const groupe = creer('fieldset');
+    groupe.append(creer('legend', '', question.titre));
+    if (!question.un) groupe.append(creer('p', 'aide', 'Plusieurs réponses possibles'));
+    const liste = creer('div', question.serre ? 'choix serre' : 'choix');
+    for (const libelle of question.choix) {
+      const ligne = creer('label');
+      const champ = creer('input');
+      champ.type = question.un ? 'radio' : 'checkbox';
+      champ.name = question.court;
+      champ.value = libelle;
+      champ.checked = (etat.reponses[question.court] ?? []).includes(libelle);
+      let touche = 0;
+      ligne.addEventListener('pointerdown', () => { touche = Date.now(); });
+      champ.addEventListener('change', () => {
+        etat.reponses[question.court] = [...liste.querySelectorAll('input:checked')].map((c) => c.value);
+        garder();
+        majBouton();
+        if (direct && Date.now() - touche < 1500) setTimeout(() => { if (etat.etape === numero) aller(numero + 1); }, 260);
+      });
+      const coche = creer('span', 'case');
+      coche.innerHTML = COCHE;
+      ligne.append(champ, coche, creer('span', '', libelle));
+      liste.append(ligne);
+    }
+    groupe.append(liste);
+    zone.append(groupe);
+  }
+  if (ecran.texte) {
+    const ligne = creer('label', 'texte', ecran.texte.titre);
+    const champ = creer('input');
+    champ.type = 'text';
+    champ.maxLength = 300;
+    champ.placeholder = ecran.texte.exemple;
+    champ.value = (etat.reponses[ecran.texte.court] ?? [])[0] ?? '';
+    champ.addEventListener('input', () => {
+      const valeur = champ.value.trim();
+      etat.reponses[ecran.texte.court] = valeur === '' ? [] : [valeur];
+      garder();
+      majBouton();
+    });
+    ligne.append(champ);
+    zone.append(ligne);
+  }
+  majBouton();
+  scene.replaceChildren(zone);
+  pied.replaceChildren(bouton('Retour', false, () => aller(numero - 1)), suivant);
+}
+
+function lignesBilan() {
+  const lignes = [];
+  for (const ecran of ECRANS) {
+    for (const { court } of [...ecran.questions, ...(ecran.texte ? [ecran.texte] : [])]) {
+      const valeurs = etat.reponses[court] ?? [];
+      if (valeurs.length > 0) lignes.push([court, valeurs.join(', ')]);
+    }
+  }
+  return lignes;
+}
+
+function afficherAccueil() {
+  const zone = creer('div', 'ecran');
+  zone.append(
+    creer('h1', '', client === '' ? 'Votre projet, en 3 minutes.' : `${client}, votre projet en 3 minutes.`),
+    creer('p', 'chapo', 'Douze écrans, des cases à cocher, presque rien à écrire. Une question ne vous parle pas ? Passez-la, nous en parlerons au téléphone.'),
+  );
+  scene.replaceChildren(zone);
+  pied.replaceChildren(bouton('Commencer', true, () => aller(0)));
+}
+
+function afficherFin() {
+  const lignes = lignesBilan();
+  const zone = creer('div', 'ecran');
+  zone.append(creer('h1', '', 'Merci, c’est fini.'));
+  if (lignes.length === 0) {
+    zone.append(creer('p', 'chapo', 'Vous n’avez encore rien coché.'));
+    scene.replaceChildren(zone);
+    pied.replaceChildren(bouton('Revenir au début', true, () => aller(0)));
+    return;
+  }
+  const message = [`Questionnaire navettes${client === '' ? '' : ` · ${client}`}`, '', ...lignes.map(([q, r]) => `${q} : ${r}`)].join('\n');
+  zone.append(creer('p', 'chapo', 'WhatsApp s’ouvre avec vos réponses déjà écrites. Vous n’avez plus qu’à appuyer sur envoyer.'));
+
+  const envois = creer('div', 'envois');
+  const whatsapp = creer('a', 'bouton plein', 'Envoyer par WhatsApp');
+  whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+  whatsapp.target = '_blank';
+  whatsapp.rel = 'noopener noreferrer';
+  const mail = creer('a', 'bouton', 'Envoyer par mail');
+  mail.href = `mailto:${MAIL}?subject=${encodeURIComponent('Questionnaire navettes')}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
+  envois.append(whatsapp, mail);
+  zone.append(envois);
+
+  const bilan = creer('dl', 'bilan');
+  for (const [question, reponse] of lignes) {
+    const ligne = creer('div');
+    ligne.append(creer('dt', '', question), creer('dd', '', reponse));
+    bilan.append(ligne);
+  }
+  zone.append(bilan, creer('p', 'petit', 'Vos réponses restent sur votre appareil tant que vous ne les envoyez pas. N’y mettez aucun mot de passe.'));
+  scene.replaceChildren(zone);
+  pied.replaceChildren(bouton('Corriger', false, () => aller(ECRANS.length - 1)));
+}
+
+function afficher() {
+  const n = ECRANS.length;
+  etat.etape = Math.max(-1, Math.min(n, etat.etape));
+  const dedans = etat.etape >= 0 && etat.etape < n;
+  document.getElementById('compte').textContent = dedans ? `${etat.etape + 1} sur ${n}` : '';
+  document.getElementById('jauge').style.width = `${(Math.max(0, etat.etape + (dedans ? 1 : 0)) / n) * 100}%`;
+  if (etat.etape < 0) afficherAccueil();
+  else if (etat.etape >= n) afficherFin();
+  else afficherQuestion(etat.etape);
+}
+afficher();
+</script>
+</body>
+</html>

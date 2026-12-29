@@ -912,7 +912,7 @@ html.titres-inter .souligne svg { display: none; }
   margin-inline: auto;
 }
 .manifeste h2 span { color: var(--texte-3); }
-html:not(.titres-inter) .manifeste h2, html:not(.titres-inter) .appel-carte h2 {
+html:not(.titres-inter) .manifeste h2 {
   font-family: var(--serif);
   font-weight: var(--serif-poids);
   font-optical-sizing: auto;
@@ -1966,112 +1966,220 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
 .recap-boutons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 /* ------------------------------------------------------------------ questions */
-.questions { background: var(--aube); color: var(--encre); padding-block: 20px 90px; }
-.questions .cadre { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 50px; }
-@media (max-width: 900px) { .questions .cadre { grid-template-columns: 1fr; } }
-.questions h2 { font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -0.045em; font-weight: 500; line-height: 1.05; }
-.questions .surtitre { color: var(--roi); }
-.questions .aside p { margin-top: 16px; color: var(--encre-2); }
-.faq { display: grid; gap: 10px; }
-.faq details {
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid var(--encre-trait);
-  padding: 0 22px;
-}
-.faq summary {
-  list-style: none;
+/* Le rond au centre d'un cadran, les questions posées autour. On en choisit une : le cadran tourne
+   jusqu'à elle et un fil mène à la réponse, montrée par un exemple. Sous 1240 px, les questions se
+   lisent en liste, la réponse sous la sienne. Sans script : toutes les réponses sont écrites. */
+@property --angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+.questions { position: relative; scroll-margin-top: 50px; overflow: clip; background: var(--aube); color: var(--encre); padding-block: 40px 90px; }
+.questions .surtitre { margin-bottom: 16px; gap: 16px; font-size: clamp(17px, 1.5vw, 24px); color: var(--roi); }
+.questions .surtitre::before { width: 40px; height: 2px; }
+.questions h2 { max-width: 15ch; font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -0.045em; font-weight: 500; line-height: 1.02; }
+.cadran { position: relative; margin-top: 36px; }
+.cadran ol { list-style: none; margin: 0; padding: 0; }
+.cadran-porte, .cadran-anneau { display: none; }
+
+.question { margin: 0; font: inherit; letter-spacing: 0; }
+.question button {
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: var(--encre-2);
+  font: 600 20px/1.25 var(--titre);
+  letter-spacing: -0.015em;
+  text-align: left;
   cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 0;
-  font-family: var(--titre);
-  font-weight: 600;
-  font-size: 17px;
+  transition: color 0.25s ease;
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "+";
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #f1f5fd;
-  font-weight: 500;
-  font-size: 18px;
-  transition: transform 0.2s;
+.question button:hover, .question button[aria-expanded="true"] { color: var(--encre); }
+.question button:focus-visible { outline: 2px solid var(--roi); outline-offset: 4px; border-radius: 4px; }
+.reponse-question { padding-bottom: 34px; }
+.reponse-question > strong { display: block; font: 500 clamp(28px, 2.9vw, 42px)/1.06 var(--titre); letter-spacing: -0.04em; text-wrap: balance; }
+.reponse-question > p { margin-top: 14px; max-width: 54ch; color: var(--encre-2); font-size: 17px; line-height: 1.55; }
+.cadran.choisi .reponse-question { animation: reponse-vient 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both; }
+@keyframes reponse-vient { from { opacity: 0; translate: 14px 0; } }
+
+/* L'exemple sous chaque réponse. */
+.montre { margin-top: 26px; font-size: 14.5px; line-height: 1.45; color: var(--encre); }
+.montre .mono { font: 500 11.5px/1.4 var(--chiffres); letter-spacing: 0.05em; color: var(--encre-2); }
+.montre-feuille { max-width: 430px; padding: 18px 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 0 rgba(11, 21, 51, 0.05), 0 22px 44px -18px rgba(38, 70, 160, 0.28); }
+
+.ex-outils { display: flex; align-items: center; }
+.ex-outils img { width: 30px; height: 30px; object-fit: contain; }
+.ex-outils span { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 8px 20px -8px rgba(38, 70, 160, 0.35); }
+.ex-outils span + span { margin-left: -8px; }
+.ex-outils i { flex: 0 1 60px; height: 1px; background: linear-gradient(90deg, rgba(72, 120, 240, 0.15), var(--roi)); }
+.ex-outils .ex-serevo { width: 68px; height: 68px; background: var(--nuit); }
+.ex-outils .ex-serevo img { width: 40px; height: 40px; }
+
+.ex-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+.ex-etat { padding: 3px 9px; border-radius: 6px; background: rgba(72, 120, 240, 0.12); color: #2a52c9; font: 500 11px/1.4 var(--chiffres); }
+.ex-mail { margin: 10px 0 14px; color: var(--encre-2); }
+.ex-mail mark { background: linear-gradient(transparent 62%, rgba(140, 200, 255, 0.55) 62%); color: var(--encre); }
+.ex-choix { display: flex; gap: 8px; }
+.ex-choix span { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--encre-trait); font-weight: 600; font-size: 13.5px; }
+.ex-choix .oui { border-color: transparent; background: var(--encre); color: #fff; }
+
+.ex-echange { display: grid; gap: 10px; max-width: 430px; }
+.ex-bulle { width: fit-content; max-width: 88%; padding: 11px 16px; border-radius: 16px 16px 16px 4px; background: #dfe8fa; }
+.ex-bulle.nous { justify-self: end; border-radius: 16px 16px 4px 16px; background: #fff; box-shadow: 0 16px 34px -18px rgba(38, 70, 160, 0.4); }
+.ex-echange .mono { justify-self: end; }
+
+.ex-serveurs { display: flex; align-items: flex-end; gap: 14px; }
+.ex-serveur { width: 74px; display: grid; gap: 5px; padding: 9px; border-radius: 10px; border: 1px dashed rgba(11, 21, 51, 0.22); }
+.ex-serveur b { height: 11px; border-radius: 3px; background: rgba(11, 21, 51, 0.08); }
+.ex-serveur.vous { width: 104px; gap: 7px; padding: 12px; border: 0; background: var(--nuit); box-shadow: 0 22px 40px -14px rgba(38, 70, 160, 0.6); }
+.ex-serveur.vous b { height: 17px; background: linear-gradient(90deg, rgba(140, 200, 255, 0.22), rgba(140, 200, 255, 0.1)); position: relative; }
+.ex-serveur.vous b::after { content: ""; position: absolute; right: 6px; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--ciel); box-shadow: 0 0 8px var(--ciel); }
+.ex-legende { margin: 12px 0 0; }
+
+.ex-reglages { margin-block: 24px 0; max-width: 430px; }
+.ex-reglages.serre { margin-top: 12px; }
+.ex-reglages.serre div { grid-template-columns: 24px 1fr; }
+.ex-reglages div { display: grid; grid-template-columns: 108px 1fr; gap: 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--encre-trait); }
+.ex-reglages dt { font: 500 11.5px/1.4 var(--chiffres); letter-spacing: 0.05em; color: var(--encre-2); }
+.ex-reglages dd { margin: 0; font-weight: 600; }
+
+.ex-prix { display: flex; gap: 40px; }
+.ex-prix b { display: block; font: 500 46px/1 var(--titre); letter-spacing: -0.05em; }
+.ex-prix .mono { display: block; }
+.ex-prix b { margin: 6px 0 8px; }
+
+.ex-nuit { max-width: 430px; }
+.ex-nuit-ligne { display: grid; grid-template-columns: 108px 1fr; gap: 14px; align-items: center; padding: 7px 0; font-weight: 600; }
+.ex-nuit-ligne span { position: relative; height: 12px; border-radius: 6px; background: rgba(11, 21, 51, 0.07); overflow: hidden; }
+.ex-nuit-ligne span::before { content: ""; position: absolute; inset: 0 var(--fin, 0%) 0 0; border-radius: 6px; background: var(--encre); }
+.ex-nuit-ligne span::after { content: ""; position: absolute; inset: 0 0 0 var(--reprise, 100%); border-radius: 6px; background: var(--encre); }
+.ex-nuit-ligne.serevo span::before { background: linear-gradient(90deg, #4878f0, #8cc8ff); }
+.ex-heures { display: flex; justify-content: space-between; margin-left: 122px; }
+
+@media (min-width: 1240px) {
+  .questions h2 { max-width: none; }
+  .cadran.anime {
+    --rayon: clamp(250px, min(21.5vw, 34.5vh), 330px);
+    --cx: 60px;
+    --bord: calc(var(--cx) + var(--rayon) + 30px);
+    --colonne: calc(var(--bord) + 440px);
+    height: calc(var(--rayon) * 2 + 20px);
+    margin-top: 0;
+  }
+  .anime .cadran-porte { display: block; position: absolute; left: var(--cx); top: 50%; width: 0; height: 0; }
+  .anime .cadran-porte::before { content: ""; position: absolute; inset: calc(var(--rayon) * -1.5); background: radial-gradient(circle, rgba(120, 165, 255, 0.34), rgba(150, 190, 255, 0.12) 45%, transparent 68%); }
+  .cadran-porte .noyau { margin: -160px 0 0 -160px; transform: scale(0.92); }
+  .anime .cadran-anneau {
+    display: block;
+    position: absolute;
+    left: calc(var(--cx) - var(--rayon));
+    top: calc(50% - var(--rayon));
+    width: calc(var(--rayon) * 2);
+    height: calc(var(--rayon) * 2);
+    border-radius: 50%;
+    background: repeating-conic-gradient(from calc(90deg - 0.15deg), rgba(42, 82, 201, 0.5) 0deg 0.3deg, transparent 0.3deg 2.125deg);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+    rotate: var(--tour, 0deg);
+    transition: rotate 0.8s cubic-bezier(0.3, 0.75, 0.2, 1);
+  }
+  .anime .question {
+    --x: calc(cos(var(--angle)) * var(--rayon));
+    --y: calc(sin(var(--angle)) * var(--rayon));
+    position: absolute;
+    left: var(--cx);
+    top: 50%;
+    width: calc(var(--colonne) - var(--bord) + 30px);
+    height: 44px;
+    margin-top: -22px;
+    display: flex;
+    align-items: center;
+    transform: translate(var(--x), var(--y));
+    /* Celle qui fait le tour par derrière ne se voit pas passer. */
+    opacity: clamp(0, calc((cos(var(--angle)) - 0.18) * 3.4), 1);
+    pointer-events: none;
+    transition: --angle 0.8s cubic-bezier(0.3, 0.75, 0.2, 1);
+  }
+  .anime .question::before { content: ""; flex: none; width: 9px; height: 9px; margin: 0 21px 0 -8px; border-radius: 50%; background: var(--aube); border: 1.5px solid var(--roi); transition: background 0.3s ease, box-shadow 0.3s ease; }
+  .anime .question button { padding: 10px 0; font-size: 18px; white-space: nowrap; pointer-events: auto; }
+  .anime .question.active::before { background: var(--roi); box-shadow: 0 0 0 6px rgba(72, 120, 240, 0.18); }
+  .anime .question.active::after { content: ""; flex: 1; height: 1.5px; margin-left: 18px; background: linear-gradient(90deg, rgba(72, 120, 240, 0.25), var(--roi)); transform-origin: left; }
+  .choisi .question.active::after { animation: fil-part 0.45s ease-out 0.45s both; }
+  .anime .reponse-question { position: absolute; left: var(--colonne); right: 0; top: 50%; max-width: 560px; padding: 0 0 0 34px; transform: translateY(-50%); }
+  .anime .reponse-question::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; border-radius: 1px; background: linear-gradient(transparent, var(--roi) 50%, transparent); }
 }
-.faq details[open] summary::after { transform: rotate(45deg); background: var(--encre); color: #fff; }
-.faq details p { padding-bottom: 20px; color: var(--encre-2); max-width: 64ch; }
-.faq details { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
-.faq details:hover { border-color: rgba(72, 120, 240, 0.35); }
-.faq details[open] { box-shadow: 0 18px 40px rgba(11, 21, 51, 0.08); }
+@keyframes fil-part { from { transform: scaleX(0); } }
+
+@media (max-width: 1239px) {
+  .anime .cadran-porte { display: block; position: absolute; right: clamp(44px, 12vw, 130px); top: -92px; width: 0; height: 0; }
+  .cadran-porte .noyau { margin: -160px 0 0 -160px; transform: scale(0.42); }
+  .cadran li { border-top: 1px solid var(--encre-trait); }
+  .cadran li:first-child { border-top: 0; }
+  .cadran.anime .question button { width: 100%; }
+}
+@media (max-width: 600px) {
+  .questions { padding-block: 24px 70px; }
+  .ex-prix { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cadran-anneau, .anime .question { transition: none !important; }
+  .cadran.choisi .reponse-question, .choisi .question.active::after { animation: none !important; }
+}
 
 /* ------------------------------------------------------------------ le final */
-.appel-final { background: var(--aube); }
-.appel-carte {
+/* Le jour des questions se referme en arc sur la nuit, puis le soleil se lève derrière la planète à
+   mesure qu'on descend. Le pied de page est posé sur elle : ni carte, ni cadre. */
+.appel-final {
+  --arc: clamp(44px, 8.5vw, 170px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   justify-items: center;
-  gap: 20px;
-  padding: 110px 24px 210px;
-  border-radius: 22px 22px 0 0;
+  align-content: start;
+  min-height: max(900px, calc(100vh + var(--arc)));
+  padding: calc(var(--arc) + clamp(84px, 11vh, 150px)) 24px 0;
   background:
-    radial-gradient(ellipse 34% 42% at 50% calc(100% - 96px), rgba(255, 236, 214, 0.62) 0%, rgba(170, 215, 255, 0.5) 12%, rgba(72, 120, 240, 0.28) 32%, rgba(42, 82, 201, 0.1) 52%, transparent 72%),
-    linear-gradient(to bottom, var(--nuit), #0a1433);
+    radial-gradient(circle 2200px at 50% calc(73% + 2000px), var(--nuit) 1996px, #d6e9ff 2000px, rgba(72, 120, 240, 0.6) 2008px, rgba(42, 82, 201, 0.16) 2100px, transparent 2200px),
+    var(--nuit);
   text-align: center;
 }
-/* « Demain matin » : un soleil se lève derrière l'horizon, avec des rayons qui balaient. */
-.appel-carte::after {
+.lever { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.appel-final::before {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 0;
-  width: 1600px;
-  height: 900px;
-  margin-left: -800px;
-  z-index: -2;
-  pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 50% 100%, rgba(170, 215, 255, 0.09) 0deg 2deg, transparent 4.5deg 9deg);
-  mask-image: radial-gradient(ellipse 45% 75% at 50% 100%, #000 15%, transparent 75%);
-  filter: blur(3px);
-  transform-origin: 50% 100%;
-  animation: rayons 26s ease-in-out infinite alternate;
-}
-@keyframes rayons {
-  from { transform: rotate(-6deg); opacity: 0.7; }
-  to { transform: rotate(6deg); opacity: 1; }
-}
-.appel-carte::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: calc(100% - 120px);
-  width: max(1400px, 150%);
-  height: 900px;
-  translate: -50% 0;
+  bottom: calc(100% - var(--arc));
   z-index: -1;
+  width: 230vw;
+  height: calc(var(--arc) * 11.6);
+  translate: -50% 0;
   border-radius: 50%;
+  background: var(--aube);
+  box-shadow: 0 1px 14px rgba(214, 233, 255, 0.9);
   pointer-events: none;
-  background: linear-gradient(to bottom, #0c1740, var(--nuit) 18%);
-  border-top: 1px solid rgba(220, 238, 255, 0.8);
-  box-shadow: 0 -2px 22px rgba(160, 210, 255, 0.6), 0 -30px 90px rgba(72, 120, 240, 0.4);
-  animation: horizon-final 12s ease-in-out infinite alternate;
 }
-@keyframes horizon-final {
-  from { transform: translateY(6px); }
-  to { transform: translateY(-6px); }
+.appel-final h2 {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 6.6vw, 112px);
+  font-weight: var(--serif-poids);
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(140, 200, 255, 0.22);
 }
-.appel-carte h2 { font-size: clamp(34px, 5vw, 64px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; max-width: 16ch; }
-.appel-carte > p:not(.surtitre) { color: var(--texte-2); max-width: 50ch; text-shadow: 0 1px 14px rgba(6, 9, 20, 0.75); }
-.appel-carte .bouton { margin-top: 8px; }
-@media (max-width: 600px) { .appel-carte { padding: 84px 18px 170px; } }
+.appel-final h2 em {
+  display: block;
+  padding: 0 0.06em 0.08em;
+  font-weight: calc(var(--serif-poids) - 100);
+  background: linear-gradient(95deg, #ffffff 0%, #eaf4ff 40%, #a9d6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.appel-final > p:not(.surtitre):not(.heure-lever) { margin-top: 24px; max-width: 48ch; color: var(--texte-2); font-size: clamp(16px, 1.15vw, 20px); line-height: 1.5; }
+.appel-final .bouton { margin-top: 30px; }
+/* L'heure avance avec le soleil. Posée sur la planète, juste sous le point où il sort. */
+.heure-lever { position: absolute; left: 0; right: 0; bottom: clamp(56px, 9vh, 104px); margin: 0; font: 500 13px/1.6 var(--chiffres); letter-spacing: 0.04em; color: var(--texte-2); }
+.heure-lever b { display: block; font: 500 clamp(30px, 2.6vw, 46px)/1.1 var(--chiffres); letter-spacing: -0.04em; color: var(--glace); }
+@media (max-width: 1000px) { .questions { padding-bottom: 60px; } }
 
 /* ------------------------------------------------------------------ pied */
 .pied { position: relative; overflow: hidden; padding-block: 70px 30px; }
@@ -2375,7 +2483,6 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
   .entete-section p { font-size: 16.5px; }
   .manifeste { text-align: left; padding-block: 72px 24px; }
   html:not(.titres-inter) .manifeste h2 { font-size: clamp(34px, 9.6vw, 44px); margin-inline: 0; }
-  html:not(.titres-inter) .appel-carte h2 { font-size: clamp(34px, 9.6vw, 44px); }
 
   /* Les séries de cartes : un geste du pouce */
   .glisser { display: flex; align-items: center; gap: 8px; margin-top: 26px; font-family: var(--chiffres); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ciel); }
@@ -3115,59 +3222,118 @@ Durand & Associés</textarea>
 
   <section class="questions" id="questions" aria-labelledby="titre-questions">
     <div class="cadre">
-      <div class="aside">
-        <p class="surtitre">Questions</p>
-        <h2 id="titre-questions">Questions fréquentes</h2>
-        <p>Une autre question ? Posez-la pendant la démo, ou écrivez-nous.</p>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Est-ce que je dois changer d’outils ?</summary>
-          <p>Non. Vous gardez votre boîte mail, votre agenda et votre tableur. Serevo se branche dessus et les lit. Vous continuez à travailler comme avant, avec le bureau en moins.</p>
-        </details>
-        <details>
-          <summary>Et si l’IA se trompe ?</summary>
-          <p>Rien ne part sans vous. Chaque réponse préparée attend dans l’écran « À valider » : vous la lisez, vous la corrigez si besoin, puis vous l’envoyez. Si elle ne vous plaît pas, vous la refusez.</p>
-        </details>
-        <details>
-          <summary>Serevo peut-il donner un prix à ma place ?</summary>
-          <p>Non. L’IA n’écrit jamais de montant. Quand un client demande un prix, la réponse annonce un devis ou propose une visite. Les prix restent les vôtres.</p>
-        </details>
-        <details>
-          <summary>Où vont mes données ?</summary>
-          <p>Chaque entreprise a son propre serveur, hébergé dans l’Union européenne. Vos mails ne sont ni partagés avec d’autres clients, ni utilisés pour entraîner une IA.</p>
-        </details>
-        <details>
-          <summary>Et WhatsApp ?</summary>
-          <p>La lecture de WhatsApp Business arrive bientôt : vos messages clients rejoindront leurs fiches, à côté des mails. Serevo ne répondra jamais à votre place sur WhatsApp : vous gardez la main sur votre téléphone.</p>
-        </details>
-        <details>
-          <summary>Serevo sera-t-il vraiment adapté à mon entreprise ?</summary>
-          <p>Oui, c’est le principe : chaque installation est faite sur mesure. On règle avec vous le ton de vos réponses, votre signature, vos consignes, vos horaires de rendez-vous, votre catalogue de prestations et les écrans que vous voulez voir. Et votre Serevo tourne sur votre propre serveur, rien qu’à vous.</p>
-        </details>
-        <details>
-          <summary>Combien ça coûte ?</summary>
-          <p>L’offre Socle, pour un dirigeant seul, démarre à 180 € HT par mois avec engagement, et l’activation sur mesure à 500 € HT, une seule fois. Pour une équipe, les offres Équipe et Business accueillent 5 et 10 utilisateurs. Votre prix exact dépend de vos outils, de votre équipe et de la durée choisie : on l’établit ensemble pendant la démo. L’IA, l’hébergement de votre serveur et les mises à jour sont compris.</p>
-        </details>
-        <details>
-          <summary>Il faut un ordinateur ?</summary>
-          <p>L’appli Serevo s’installe sur Windows et sur Mac. Serevo travaille même quand l’ordinateur est éteint : votre serveur tourne jour et nuit.</p>
-        </details>
+      <p class="surtitre">Questions</p>
+      <h2 id="titre-questions">À savoir avant de se lancer.</h2>
+      <div class="cadran" id="cadran">
+        <div class="cadran-porte" aria-hidden="true"></div>
+        <div class="cadran-anneau" aria-hidden="true"></div>
+        <ol>
+          <li>
+            <h3 class="question"><button type="button">Est-ce que je dois changer d’outils ?</button></h3>
+            <div class="reponse-question">
+              <strong>Non, vous gardez les vôtres.</strong>
+              <p>Votre boîte mail, votre agenda, votre tableur : Serevo se branche dessus et les lit. Vous continuez à travailler comme avant, avec le bureau en moins.</p>
+              <div class="montre ex-outils" aria-hidden="true">
+                <span><img src="images/outils/gmail.png" alt=""></span><span><img src="images/outils/outlook.svg" alt=""></span><span><img src="images/outils/google-agenda.png" alt=""></span><span><img src="images/outils/google-sheets.png" alt=""></span><span><img src="images/outils/excel.svg" alt=""></span><i></i><span class="ex-serevo"><img src="images/symbole-96.png" alt=""></span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Où vont mes données ?</button></h3>
+            <div class="reponse-question">
+              <strong>Sur votre propre serveur, dans l’Union européenne.</strong>
+              <p>Chaque entreprise a le sien. Vos mails ne sont ni partagés avec d’autres clients, ni utilisés pour entraîner une IA.</p>
+              <div class="montre" aria-hidden="true">
+                <div class="ex-serveurs"><div class="ex-serveur"><b></b><b></b><b></b></div><div class="ex-serveur vous"><b></b><b></b><b></b><b></b></div><div class="ex-serveur"><b></b><b></b><b></b></div></div>
+                <p class="ex-legende mono">Le vôtre au milieu. Aucun fil avec les autres.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Serevo peut-il donner un prix à ma place ?</button></h3>
+            <div class="reponse-question">
+              <strong>Non. L’IA n’écrit jamais de montant.</strong>
+              <p>Quand un client demande un prix, la réponse annonce un devis ou propose une visite. Les prix restent les vôtres.</p>
+              <div class="montre ex-echange" aria-hidden="true">
+                <div class="ex-bulle">Vous me feriez ça pour combien ?</div>
+                <div class="ex-bulle nous">Je préfère passer voir avant de vous établir un devis. Jeudi à 14 h, ça vous irait ?</div>
+                <span class="mono">Préparé par Serevo, sans montant</span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Et si l’IA se trompe ?</button></h3>
+            <div class="reponse-question">
+              <strong>Rien ne part sans vous.</strong>
+              <p>Chaque réponse préparée attend dans l’écran « À valider » : vous la lisez, vous la corrigez si besoin, puis vous l’envoyez. Si elle ne vous plaît pas, vous la refusez.</p>
+              <div class="montre montre-feuille" aria-hidden="true">
+                <div class="ex-tete"><span>Réponse à Sophie Durand</span><span class="ex-etat">à valider</span></div>
+                <p class="ex-mail">Bonjour Madame, c’est noté pour <mark>jeudi à 14 h</mark>. Je vous apporte les échantillons.</p>
+                <div class="ex-choix"><span class="oui">Envoyer</span><span>Modifier</span><span>Refuser</span></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Et WhatsApp ?</button></h3>
+            <div class="reponse-question">
+              <strong>Bientôt, en lecture seule.</strong>
+              <p>Vos messages WhatsApp Business rejoindront les fiches de vos clients, à côté des mails. Serevo ne répondra jamais à votre place sur WhatsApp : vous gardez la main sur votre téléphone.</p>
+              <div class="montre montre-feuille" aria-hidden="true">
+                <div class="ex-tete"><span>Fiche de Karim Benali</span><span class="ex-etat">bientôt</span></div>
+                <dl class="ex-reglages serre"><div><dt><img src="images/outils/whatsapp.svg" alt="" width="20" height="20"></dt><dd>On peut se voir jeudi ?</dd></div><div><dt><img src="images/outils/gmail.png" alt="" width="20" height="16" style="object-fit:contain"></dt><dd>Photos de la salle de bains</dd></div></dl>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Est-ce adapté à mon entreprise ?</button></h3>
+            <div class="reponse-question">
+              <strong>Oui, chaque installation est faite sur mesure.</strong>
+              <p>On règle Serevo avec vous, sur votre façon de travailler et d’écrire. Et il tourne sur votre propre serveur, rien qu’à vous.</p>
+              <dl class="montre ex-reglages">
+                <div><dt>Ton</dt><dd>Vouvoiement, mails courts</dd></div>
+                <div><dt>Consignes</dt><dd>« Toujours proposer une visite »</dd></div>
+                <div><dt>Rendez-vous</dt><dd>Du mardi au vendredi, 8 h à 12 h</dd></div>
+                <div><dt>Écrans</dt><dd>Seulement ceux qui vous servent</dd></div>
+              </dl>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Combien ça coûte ?</button></h3>
+            <div class="reponse-question">
+              <strong>Un abonnement, et une activation une seule fois.</strong>
+              <p>C’est le départ pour un dirigeant seul, avec engagement. Les offres Équipe et Business accueillent 5 et 10 utilisateurs. Votre prix exact dépend de vos outils, de votre équipe et de la durée choisie : on l’établit ensemble pendant la démo. L’IA, l’hébergement de votre serveur et les mises à jour sont compris.</p>
+              <div class="montre ex-prix">
+                <div><span class="mono">à partir de</span><b>180 €</b><span class="mono">HT par mois</span></div>
+                <div><span class="mono">à partir de</span><b>500 €</b><span class="mono">HT d’activation</span></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <h3 class="question"><button type="button">Il faut un ordinateur ?</button></h3>
+            <div class="reponse-question">
+              <strong>Oui, mais il peut rester éteint la nuit.</strong>
+              <p>L’appli s’installe sur Windows et sur Mac. Votre serveur, lui, tourne jour et nuit : Serevo travaille même quand l’ordinateur est éteint.</p>
+              <div class="montre ex-nuit" aria-hidden="true">
+                <div class="ex-nuit-ligne" style="--fin:88%;--reprise:92%">Votre PC<span></span></div>
+                <div class="ex-nuit-ligne serevo">Serevo<span></span></div>
+                <div class="ex-heures mono"><span>18 h</span><span>minuit</span><span>7 h</span></div>
+              </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
-  <section class="appel-final" aria-labelledby="titre-appel">
-    <div class="cadre">
-      <div class="appel-carte">
-        <p class="surtitre">Démo personnalisée · 20 minutes</p>
-        <h2 id="titre-appel">Demain matin, votre bureau est déjà prêt.</h2>
-        <p>Vingt minutes en visio pour voir Serevo travailler sur des cas comme les vôtres, et une proposition sur mesure juste après.</p>
-        <a class="bouton plein" href="#rendez-vous">
-          <span>Réserver une démo</span>
-          <span class="fleche" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-      </div>
-    </div>
+  <section class="appel-final" id="final" aria-labelledby="titre-appel">
+    <canvas class="lever" id="lever" aria-hidden="true"></canvas>
+    <p class="surtitre">Démo personnalisée · 20 minutes</p>
+    <h2 id="titre-appel">Demain matin, <em>votre bureau est déjà prêt.</em></h2>
+    <p>Vingt minutes en visio pour voir Serevo travailler sur des cas comme les vôtres, et une proposition sur mesure juste après.</p>
+    <a class="bouton plein" href="#rendez-vous">
+      <span>Réserver une démo</span>
+      <span class="fleche" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <p class="heure-lever" aria-hidden="true"><b id="heure-lever">06:30</b>Votre résumé du matin est prêt.</p>
   </section>
 </main>
 
@@ -3494,7 +3660,7 @@ Durand & Associés</textarea>
       setTimeout(() => { entree.target.style.transitionDelay = ''; }, 1600);
     }
   }, { rootMargin: '0px 0px -8% 0px' });
-  const cibles = '.entete-section, .manifeste h2, .metier, .ciel-horaire, .moment, .pont, .orbite, .brouillon, .regle, .etape, .formule, .inclus, .installation-devis, .reservation, .faq details';
+  const cibles = '.entete-section, .manifeste h2, .metier, .ciel-horaire, .moment, .pont, .orbite, .brouillon, .regle, .etape, .formule, .inclus, .installation-devis, .reservation';
   document.querySelectorAll(cibles).forEach((element) => {
     // Ce qui est déjà à l'écran au chargement reste affiché tel quel.
     if (element.getBoundingClientRect().top < window.innerHeight) return;
@@ -3503,6 +3669,252 @@ Durand & Associés</textarea>
     element.classList.add('apparait');
     apparition.observe(element);
   });
+})();
+
+// Les questions, en cadran : le rond au centre, celle qu'on choisit vient se placer devant la réponse.
+(function () {
+  const cadran = document.getElementById('cadran');
+  if (cadran === null) return;
+  const PAS = 17;
+  const questions = [...cadran.querySelectorAll('.question')];
+  const reponses = [...cadran.querySelectorAll('.reponse-question')];
+  const boutons = questions.map((question) => question.querySelector('button'));
+  const anneau = cadran.querySelector('.cadran-anneau');
+  const nombre = questions.length;
+
+  const rond = document.getElementById('rond');
+  if (rond !== null) {
+    const copie = rond.cloneNode(true);
+    copie.removeAttribute('id');
+    copie.classList.remove('reflechit');
+    cadran.querySelector('.cadran-porte').append(copie);
+  }
+
+  // Le cadran n'a pas de bout : la dernière question suit la première. `tours` ne revient jamais
+  // en arrière d'un coup, sinon tout le cadran se rembobinerait.
+  let position = null;
+  function choisir(rang) {
+    const avant = position;
+    if (avant === null) position = rang;
+    else {
+      // La première réponse est là d’office ; les suivantes arrivent en glissant.
+      cadran.classList.add('choisi');
+      const ecart = ((rang - avant) % nombre + nombre) % nombre;
+      position = avant + (ecart > nombre / 2 ? ecart - nombre : ecart);
+    }
+    const active = ((position % nombre) + nombre) % nombre;
+    questions.forEach((question, index) => {
+      // De trois places au-dessus à quatre en dessous. Celle qui déborde passe par derrière.
+      const place = ((index - position + 3) % nombre + nombre) % nombre - 3;
+      const tour = (index - position - place) / nombre;
+      question.style.setProperty('--angle', `${place * PAS + tour * 360}deg`);
+      question.classList.toggle('active', index === active);
+      boutons[index].setAttribute('aria-expanded', String(index === active));
+      reponses[index].hidden = index !== active;
+    });
+    anneau.style.setProperty('--tour', `${-position * PAS}deg`);
+  }
+
+  boutons.forEach((bouton, index) => {
+    reponses[index].id = `reponse-${index + 1}`;
+    bouton.setAttribute('aria-controls', `reponse-${index + 1}`);
+    bouton.addEventListener('click', () => {
+      const avant = bouton.getBoundingClientRect().top;
+      choisir(index);
+      // En liste, la réponse d'au-dessus se referme : la question touchée reste sous le doigt.
+      if (!matchMedia('(min-width: 1240px)').matches) window.scrollBy({ top: bouton.getBoundingClientRect().top - avant, behavior: 'instant' });
+    });
+    bouton.addEventListener('keydown', (evenement) => {
+      const sens = { ArrowDown: 1, ArrowUp: -1 }[evenement.key];
+      if (sens === undefined) return;
+      evenement.preventDefault();
+      const suivante = (index + sens + nombre) % nombre;
+      choisir(suivante);
+      boutons[suivante].focus({ preventScroll: true });
+    });
+  });
+
+  cadran.classList.add('anime');
+  // En cadran, la quatrième au centre : les huit se lisent dans l'ordre, de haut en bas.
+  choisir(matchMedia('(min-width: 1240px)').matches ? 3 : 0);
+})();
+
+// Le final : un lever de soleil vu de l'espace. Il suit le défilement, et l'heure avec lui ; la
+// carte graphique ne redessine que pendant qu'il avance. Sans WebGL : le dégradé du CSS.
+(function () {
+  const section = document.getElementById('final');
+  const toile = document.getElementById('lever');
+  const heure = document.getElementById('heure-lever');
+  if (section === null || toile === null || heure === null) return;
+  const gl = toile.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
+  if (gl === null) return;
+
+  const DESSIN = `
+    precision highp float;
+    uniform vec2 u_taille;
+    uniform float u_sommet;
+    uniform float u_unite;
+    uniform float u_lever;
+    uniform vec3 u_arc;
+    const vec3 NUIT = vec3(0.0196, 0.0314, 0.0745);
+    const vec3 ROI = vec3(0.16, 0.32, 0.86);
+    const vec3 CIEL = vec3(0.49, 0.77, 1.0);
+    const vec3 GLACE = vec3(0.87, 0.95, 1.0);
+    const vec3 AURORE = vec3(1.0, 0.86, 0.7);
+    float hasard(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+    float bruit(vec2 p) {
+      vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hasard(i), hasard(i + vec2(1.0, 0.0)), u.x),
+                 mix(hasard(i + vec2(0.0, 1.0)), hasard(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    float nuages(vec2 p) {
+      float v = 0.0, a = 0.5;
+      for (int i = 0; i < 5; i++) { v += a * bruit(p); p = p * 2.03 + 17.0; a *= 0.5; }
+      return v;
+    }
+    void main() {
+      vec2 p = vec2(gl_FragCoord.x - 0.5 * u_taille.x, gl_FragCoord.y);
+      float rayon = u_taille.x + 200.0 * u_unite / 900.0;
+      vec2 q = vec2(p.x, p.y - u_sommet + rayon);
+      // d : hauteur au-dessus du bord de la planète ; s : distance au soleil le long de ce bord.
+      float d = (length(q) - rayon) / u_unite;
+      float s = p.x / max(u_taille.x, u_unite * 0.7);
+      float dehors = smoothstep(-0.0012, 0.0012, d);
+      float haut = max(d, 0.0), bas = max(-d, 0.0);
+      float L = u_lever;
+      float cote = exp(-s * s * mix(26.0, 6.5, L));
+      float eclat = cote * (0.1 + 0.9 * L);
+
+      // L'air, en couches de plus en plus fines : indigo, bleu, ciel, puis le trait blanc du bord.
+      vec3 c = NUIT;
+      c += ROI * exp(-haut * 3.4) * (0.10 + 0.20 * L) * mix(0.45, 1.0, cote) * dehors;
+      c += mix(ROI, CIEL, 0.35) * exp(-haut * 11.0) * 0.62 * eclat * dehors;
+      c += CIEL * exp(-haut * 42.0) * 0.62 * (0.12 + eclat) * dehors;
+      c += GLACE * exp(-haut * 230.0) * 0.95 * (0.14 + eclat) * dehors;
+
+      // Le soleil sort juste derrière le sommet.
+      vec2 v = (p - vec2(0.0, u_sommet)) / u_unite - vec2(0.0, mix(-0.045, 0.012, L));
+      float ds = length(v);
+      float force = L * L;
+      c += AURORE * exp(-ds * ds * 2300.0) * 1.6 * force * dehors;
+      c += mix(AURORE, GLACE, 0.45) * exp(-ds * 23.0) * 0.66 * force * mix(0.28, 1.0, dehors);
+      c += CIEL * exp(-ds * 5.2) * 0.34 * force * mix(0.3, 1.0, dehors);
+      c += GLACE * exp(-abs(v.y) * 150.0) * exp(-abs(v.x) * 4.2) * 0.32 * force;
+      float a = atan(v.x, max(v.y, 0.0001));
+      float rais = pow(nuages(vec2(a * 7.0 + 40.0, 3.0)), 2.4) * 2.6;
+      c += mix(ROI, CIEL, 0.55) * rais * exp(-ds * 3.4) * 0.25 * force * dehors * smoothstep(0.0, 0.05, v.y);
+
+      // Les étoiles s'effacent quand le jour vient.
+      vec2 g = gl_FragCoord.xy / (u_unite / 900.0) / 19.0;
+      vec2 k = floor(g);
+      float h = hasard(k);
+      vec2 o = 0.2 + 0.6 * vec2(hasard(k + 7.1), hasard(k + 13.7));
+      float etoile = step(0.93, h) * smoothstep(0.075, 0.0, length(fract(g) - o));
+      c += GLACE * etoile * (0.25 + 0.75 * fract(h * 91.0)) * dehors * smoothstep(0.1, 0.45, d) * mix(1.0, 0.5, L);
+
+      // Le sol : des nuages rasés par la lumière près du bord, puis la nuit du pied de page.
+      float nappe = nuages(vec2(p.x / u_unite * 5.0, bas * (26.0 - 40.0 * min(bas, 0.3)) + 3.0));
+      float rase = exp(-bas * 15.0) * eclat;
+      vec3 sol = NUIT * 0.9 + vec3(0.012, 0.03, 0.085) * exp(-bas * 5.0);
+      sol += mix(ROI, CIEL, 0.4) * rase * (0.10 + 0.85 * smoothstep(0.42, 0.72, nappe));
+      sol += GLACE * exp(-bas * 190.0) * eclat * 0.45;
+      sol += mix(AURORE, GLACE, 0.6) * exp(-ds * 13.0) * 0.30 * force;
+      c = mix(sol, c, dehors);
+      c = mix(NUIT, c, smoothstep(0.0, 0.10, gl_FragCoord.y / u_unite));
+
+      // La lueur du jour, sous l'arc des questions (u_arc : demi-axes, puis sa profondeur).
+      float bord = (length(vec2(p.x / u_arc.x, (u_taille.y - p.y - u_arc.z + u_arc.y) / u_arc.y)) - 1.0) * u_arc.y / u_unite;
+      bord = max(bord, 0.0);
+      c += CIEL * exp(-bord * 48.0) * 0.42 + mix(ROI, CIEL, 0.3) * exp(-bord * 15.0) * 0.42 + ROI * exp(-bord * 6.0) * 0.16;
+
+      c = mix(c, 1.0 - exp(-c * 1.25), 0.55);
+      // Un grain invisible : sans lui, les dégradés sombres se découpent en bandes.
+      c += (hasard(gl_FragCoord.xy) - 0.5) / 160.0;
+      gl_FragColor = vec4(c, 1.0);
+    }`;
+  const compiler = (type, source) => {
+    const ombreur = gl.createShader(type);
+    gl.shaderSource(ombreur, source);
+    gl.compileShader(ombreur);
+    return gl.getShaderParameter(ombreur, gl.COMPILE_STATUS) ? ombreur : null;
+  };
+  const vs = compiler(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }');
+  const fs = compiler(gl.FRAGMENT_SHADER, DESSIN);
+  const programme = gl.createProgram();
+  if (vs === null || fs === null) { toile.remove(); return; }
+  gl.attachShader(programme, vs);
+  gl.attachShader(programme, fs);
+  gl.linkProgram(programme);
+  if (!gl.getProgramParameter(programme, gl.LINK_STATUS)) { toile.remove(); return; }
+  gl.useProgram(programme);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(programme, 'a');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  const U = (nom) => gl.getUniformLocation(programme, nom);
+  const uTaille = U('u_taille'), uSommet = U('u_sommet'), uUnite = U('u_unite'), uLever = U('u_lever'), uArc = U('u_arc');
+
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Où en est le soleil : 0 quand la section arrive par le bas, 1 quand on la voit en entier.
+  const visee = () => {
+    if (calme) return 1;
+    const cadre = section.getBoundingClientRect();
+    return Math.min(Math.max((window.innerHeight - cadre.top - cadre.height * 0.35) / (cadre.height * 0.62), 0), 1);
+  };
+  let lever = visee();
+  let prevu = 0;
+  let derniere = 0;
+
+  function mesurer() {
+    // 1,6 million de points au plus : fluide sur un ordinateur modeste, et la lumière est douce.
+    const points = Math.max(1, toile.clientWidth * toile.clientHeight);
+    const echelle = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1600000 / points));
+    toile.width = Math.max(1, Math.round(toile.clientWidth * echelle));
+    toile.height = Math.max(1, Math.round(toile.clientHeight * echelle));
+    gl.viewport(0, 0, toile.width, toile.height);
+    gl.uniform2f(uTaille, toile.width, toile.height);
+    const unite = Math.min(toile.clientHeight, 1000);
+    gl.uniform1f(uUnite, unite * echelle);
+    gl.uniform1f(uSommet, unite * 0.27 * echelle);
+    const arc = getComputedStyle(section, '::before');
+    const demi = parseFloat(arc.height) / 2;
+    gl.uniform3f(uArc, (parseFloat(arc.width) / 2) * echelle, demi * echelle, (demi / 5.8) * echelle);
+  }
+  function peindre() {
+    gl.uniform1f(uLever, lever * lever * (3 - 2 * lever));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // De 4 h à 6 h 30, de cinq en cinq minutes.
+    const minutes = 240 + Math.round((lever * 150) / 5) * 5;
+    heure.textContent = `0${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+  }
+  function avancer(instant) {
+    prevu = 0;
+    const but = visee();
+    // Selon le temps écoulé, pas le nombre d'images : même lever sur un ordinateur lent.
+    const part = 1 - Math.exp(-(derniere === 0 ? 16 : instant - derniere) / 120);
+    derniere = instant;
+    lever = Math.abs(but - lever) < 0.002 ? but : lever + (but - lever) * part;
+    peindre();
+    if (lever !== but) prevu = requestAnimationFrame(avancer);
+    else derniere = 0;
+  }
+  const demander = () => {
+    if (prevu !== 0 || !proche || visee() === lever) return;
+    prevu = requestAnimationFrame(avancer);
+  };
+  let proche = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entree]) => { proche = entree.isIntersecting; demander(); }, { rootMargin: '200px 0px' }).observe(section);
+  }
+  mesurer();
+  peindre();
+  window.addEventListener('scroll', demander, { passive: true });
+  new ResizeObserver(() => { mesurer(); lever = visee(); peindre(); }).observe(toile);
 })();
 
 // L'écran de l'appli, en vitrine : il se redresse au défilement, et joue une courte scène à

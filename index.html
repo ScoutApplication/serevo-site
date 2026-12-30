@@ -871,7 +871,6 @@ html.titres-inter .souligne svg { display: none; }
 .outil:hover { translate: 0 -2px; border-color: rgba(140, 200, 255, 0.35); background: var(--verre-fort); }
 .outil img { width: 26px; height: 26px; }
 .prochainement { font-family: var(--chiffres); font-size: 12px; letter-spacing: 0.06em; color: var(--texte-3); }
-.liste-ponts + .prochainement { margin-top: 16px; }
 
 .manifeste { position: relative; isolation: isolate; overflow: hidden; padding-block: 110px 50px; text-align: center; }
 /* Des faisceaux de lumière tombent sur la phrase et balaient lentement. */
@@ -1101,20 +1100,7 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
 .entete-section h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; }
 .entete-section p { color: var(--texte-2); font-size: 17.5px; max-width: 62ch; }
 
-/* Au fond de la section, le jour se lève à mesure qu'on la parcourt (--jour de 0 à 1). */
-#nuit { isolation: isolate; }
-#nuit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 112%, rgba(72, 120, 240, calc(0.05 + var(--jour, 0) * 0.3)), transparent 70%),
-    radial-gradient(ellipse 45% 32% at 90% 106%, rgba(255, 222, 184, calc(var(--jour, 0) * 0.2)), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 8% 0%, rgba(42, 82, 201, calc(0.16 - var(--jour, 0) * 0.12)), transparent 70%);
-}
-/* Un ciel étoilé qui s'efface à mesure que le jour se lève (--jour). */
+/* Un ciel étoilé, qui s’efface quand le jour se lève. */
 .etoiles, .etoiles i {
   position: absolute;
   inset: 0;
@@ -1122,7 +1108,7 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
 }
 .etoiles {
   z-index: -1;
-  opacity: calc(1 - var(--jour, 0) * 1.15);
+  opacity: 1;
   mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 80%);
   background-image:
     radial-gradient(1.5px 1.5px at 45.4% 32.1%, rgba(214, 233, 255, 0.95), transparent),
@@ -1172,401 +1158,321 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
   from { opacity: 0.25; }
   to { opacity: 1; }
 }
-.ciel-horaire {
-  margin-top: 54px;
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1d2f74 0%, #0b1230 38%, #0b1230 62%, #3a5fbf 82%, #ffd9a8 100%);
-  position: relative;
-}
-.ciel-horaire::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 228, 190, 0.22), 0 0 18px rgba(255, 228, 190, 0.8);
-}
-.ciel-horaire.apparait::after { left: 0; background: var(--glace); box-shadow: 0 0 0 4px rgba(140, 200, 255, 0.2), 0 0 16px rgba(140, 200, 255, 0.8); }
-.ciel-horaire.apparait.vu::after {
-  left: 100%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 228, 190, 0.22), 0 0 18px rgba(255, 228, 190, 0.8);
-  transition: left 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.4s, background 2.6s ease 0.4s, box-shadow 2.6s ease 0.4s;
-}
-.heures {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-  font-family: var(--chiffres);
-  font-size: 12px;
-  color: var(--texte-3);
-}
-.nuit-fil {
-  margin-top: 34px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-.moment {
-  position: relative;
-  display: grid;
-  gap: 12px;
-  padding: 20px 18px 20px;
-  border-radius: 14px;
-  background: var(--verre);
-  border: 1px solid var(--trait);
-}
-.moment:nth-child(even) { margin-top: 46px; }
-.moment::before {
-  content: "";
-  position: absolute;
-  left: 22px;
-  top: -40px;
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, transparent, var(--trait));
-}
-.moment:nth-child(even)::before { top: -86px; height: 86px; }
-.moment-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.moment time { font-family: var(--chiffres); font-size: 22px; font-weight: 500; color: var(--glace); letter-spacing: -0.02em; }
-.moment-haut img { width: 22px; height: 22px; }
-.moment .recu { font-size: 14.5px; color: var(--texte); line-height: 1.45; }
-.moment .fait {
-  padding-top: 12px;
-  border-top: 1px dashed var(--trait);
-  font-size: 13.5px;
-  color: var(--texte-2);
-  line-height: 1.5;
-}
-.moment .fait b { color: var(--ciel); font-weight: 600; }
-.moment.matin { background: linear-gradient(170deg, rgba(255, 217, 168, 0.16), rgba(140, 200, 255, 0.08)); border-color: rgba(255, 217, 168, 0.3); }
-.moment.matin time { color: #ffe3bd; }
-.pictogramme { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--degrade); }
-.pictogramme svg { width: 13px; height: 13px; }
-@media (max-width: 1000px) {
-  .ciel-horaire, .heures { display: none; }
-  .nuit-fil { grid-template-columns: 1fr; gap: 14px; margin-top: 40px; padding-left: 22px; border-left: 1px solid var(--trait); }
-  .moment:nth-child(even) { margin-top: 0; }
-  .moment::before, .moment:nth-child(even)::before { left: -27px; top: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--ciel); }
-}
-
-/* ------------------------------------------------------------------ les ponts */
-.ponts { background: radial-gradient(70% 60% at 85% 40%, rgba(72, 120, 240, 0.18), transparent 70%); }
-.ponts .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; }
-@media (max-width: 980px) { .ponts .cadre { grid-template-columns: 1fr; } }
-.liste-ponts { margin-top: 34px; display: grid; gap: 12px; }
-.pont {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 18px;
-  border-radius: 12px;
-  background: var(--verre);
-  border: 1px solid var(--trait);
-}
-.pont .sens { display: flex; align-items: center; gap: 6px; }
-.pont .sens img { width: 24px; height: 24px; }
-.pont .sens svg { width: 16px; height: 16px; color: var(--texte-3); }
-.pont p { font-size: 15px; color: var(--texte-2); }
-.pont p b { color: var(--texte); font-weight: 600; }
-
-
-
-.ponts { overflow: hidden; }
-
-/* L'orbite : la fiche client au centre, les outils qui tournent autour. */
-.orbite {
-  position: relative;
-  aspect-ratio: 1;
-  width: min(520px, 100%);
-  max-width: 100%;
-  margin-inline: auto;
-  --rayon: 42%;
-}
-/* Une lueur qui respire derrière la fiche, des ondes qui convergent vers elle, et des
-   impulsions qui partent de chaque outil pour la rejoindre. */
-.orbite::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(72, 120, 240, 0.38), rgba(42, 82, 201, 0.1) 45%, transparent 68%);
-  filter: blur(8px);
-  animation: souffle 6s ease-in-out infinite alternate;
-}
-@keyframes souffle {
-  from { opacity: 0.55; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1.05); }
-}
-.onde {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 84%;
-  aspect-ratio: 1;
-  max-width: 100%;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 1px solid rgba(140, 200, 255, 0.45);
-  pointer-events: none;
-  opacity: 0;
-  animation: converger 7.5s linear infinite;
-}
-.onde:nth-of-type(2) { animation-delay: -2.5s; }
-.onde:nth-of-type(3) { animation-delay: -5s; }
-@keyframes converger {
-  0% { transform: scale(1.15); opacity: 0; }
-  25% { opacity: 0.55; }
-  100% { transform: scale(0.28); opacity: 0; }
-}
-.rayon {
-  --long: min(218px, 42vw);
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--long);
-  height: 1px;
-  transform-origin: 0 50%;
-  transform: rotate(var(--angle));
-  background: linear-gradient(90deg, rgba(140, 200, 255, 0.05), rgba(140, 200, 255, 0.28));
-}
-.rayon::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -1px;
-  width: 54px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #d6efff, rgba(140, 200, 255, 0));
-  box-shadow: 0 0 10px rgba(140, 200, 255, 0.8);
-  opacity: 0;
-  animation: impulsion 3.8s cubic-bezier(0.55, 0, 0.6, 1) infinite;
-  animation-delay: var(--d);
-}
-@keyframes impulsion {
-  0% { transform: translateX(0); opacity: 0; }
-  12% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { transform: translateX(calc(54px - var(--long))); opacity: 0; }
-}
-.orbite .anneau {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px dashed rgba(140, 200, 255, 0.28);
-}
-.orbite .anneau.petit { inset: 25%; border-style: solid; border-color: rgba(140, 200, 255, 0.12); }
-.orbite .tourne { position: absolute; inset: 0; animation: orbiter 60s linear infinite; }
-.satellite {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 62px;
-  height: 62px;
-  margin: -31px 0 0 -31px;
-  transform: rotate(var(--angle)) translate(min(218px, 42vw)) rotate(calc(-1 * var(--angle)));
-}
-.satellite div {
-  width: 100%;
-  height: 100%;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, rgba(214, 233, 255, 0.96), rgba(170, 205, 255, 0.86));
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  animation: contre-orbiter 60s linear infinite;
-}
-.satellite img { width: 30px; height: 30px; }
-@keyframes orbiter { to { transform: rotate(360deg); } }
-@keyframes contre-orbiter { to { transform: rotate(-360deg); } }
-.fiche {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(240px, 52%);
-  translate: -50% -50%;
-  padding: 16px;
-  border-radius: 20px;
-  background: linear-gradient(170deg, #142a6b, #0a1230);
-  border: 1px solid rgba(140, 200, 255, 0.35);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(72, 120, 240, 0.08);
-  font-size: 12.5px;
-}
-.fiche-nom { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.fiche-nom span:first-child { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--degrade); font-family: var(--titre); font-weight: 500; font-size: 13px; color: #fff; }
-.fiche-nom b { display: block; font-family: var(--titre); font-size: 14.5px; }
-.fiche-nom small { color: var(--texte-3); }
-.fiche ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.fiche li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: center; color: var(--texte-2); }
-.fiche li img { width: 14px; height: 14px; }
-@media (max-width: 560px) {
-  .satellite { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
-  .satellite img { width: 24px; height: 24px; }
-  .fiche { width: 58%; padding: 12px; font-size: 11px; }
-}
-
-/* ------------------------------------------------------------------ vous validez */
-.validation .cadre { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-@media (max-width: 980px) { .validation .cadre { grid-template-columns: 1fr; } }
-.brouillon {
-  border-radius: 16px;
-  padding: 22px;
-  background: linear-gradient(170deg, rgba(20, 42, 107, 0.85), rgba(10, 18, 48, 0.9));
-  border: 1px solid rgba(140, 200, 255, 0.3);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-  display: grid;
-  gap: 14px;
-}
-.brouillon { position: relative; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 -18px 60px rgba(72, 120, 240, 0.16); }
-/* Un projecteur braqué sur le brouillon : c'est vous qui décidez. */
-.brouillon::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 70%;
-  width: 170%;
-  height: 420px;
-  margin-left: -85%;
-  z-index: -1;
-  pointer-events: none;
-  background: conic-gradient(from 158deg at 50% 0%, transparent 0deg, rgba(140, 200, 255, 0.16) 11deg, rgba(160, 210, 255, 0.2) 22deg, rgba(140, 200, 255, 0.16) 33deg, transparent 44deg, transparent 360deg);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 80%, transparent 100%);
-  animation: projecteur 6s ease-in-out infinite alternate;
-}
-@keyframes projecteur {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
-}
-.brouillon-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.brouillon-tete div { display: flex; align-items: center; gap: 10px; }
-.brouillon-tete img { width: 18px; height: 18px; }
-.brouillon-tete b { font-family: var(--titre); font-size: 15px; }
-.statut {
-  font-family: var(--chiffres);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  color: var(--nuit);
-  background: var(--ciel);
-}
-.statut.valide { background: #9be3c0; }
-.brouillon .objet { font-size: 13px; color: var(--texte-3); }
-.brouillon .objet b { color: var(--texte-2); font-weight: 500; }
-.brouillon textarea {
-  width: 100%;
-  min-height: 210px;
-  resize: vertical;
-  padding: 16px;
-  border-radius: 14px;
-  border: 1px solid var(--trait);
-  background: rgba(5, 8, 19, 0.45);
-  color: var(--texte);
-  font: 14.5px/1.6 var(--corps);
-}
-.brouillon textarea:focus { outline: none; border-color: var(--ciel); }
-.brouillon-pied { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.brouillon-pied small { color: var(--texte-3); font-size: 12.5px; }
-.brouillon-pied div { display: flex; gap: 10px; }
-.bouton-lien {
-  height: 38px;
-  padding: 0 16px;
-  border-radius: 9px;
-  border: 1px solid var(--trait);
-  background: transparent;
-  color: var(--texte);
-  font: 600 14px var(--titre);
-  cursor: pointer;
-}
-.bouton-lien:hover { background: var(--verre-fort); }
-.exemple { font-family: var(--chiffres); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-3); }
-.regles { margin-top: 34px; display: grid; gap: 22px; }
-.regle { display: grid; grid-template-columns: 40px 1fr; gap: 16px; }
-.regle .coche {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: rgba(140, 200, 255, 0.1);
-  border: 1px solid rgba(140, 200, 255, 0.28);
-  color: var(--ciel);
-}
-.regle h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.regle p { margin-top: 4px; color: var(--texte-2); font-size: 15px; }
-
-/* ------------------------------------------------------------------ installation */
-.etapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: etape; }
-@media (max-width: 900px) { .etapes { grid-template-columns: 1fr; } }
-/* Un chemin relie les trois étapes ; un point de lumière le parcourt, de la démo au premier résumé. */
-.etapes { position: relative; margin-top: 74px; }
-.etapes::before, .etapes::after {
-  content: "";
-  position: absolute;
-  left: 16.66%;
-  right: 16.66%;
-  pointer-events: none;
-}
-.etapes::before {
-  top: -34px;
-  height: 9px;
+/* ------------------------------------------------------------------ une nuit
+   Une scène qui reste en place pendant qu'on défile : l'heure avance, chaque message quitte son
+   outil, traverse le rond et va se ranger. Sans script, ou si le visiteur demande moins
+   d'animations : la nuit entière est posée là, écrite, déjà triée. */
+.nuit { position: relative; }
+.nuit-scene { position: relative; isolation: isolate; overflow: hidden; padding-block: 110px 130px; }
+.nuit-scene > .cadre { width: 100%; }
+.nuit-soir, .nuit-lever, .nuit-toile { position: absolute; inset: 0; pointer-events: none; }
+.nuit-soir { z-index: -3; background: radial-gradient(ellipse 90% 46% at 50% 104%, rgba(72, 120, 240, 0.42), rgba(42, 82, 201, 0.14) 55%, transparent 78%); }
+.nuit-lever {
+  z-index: -2;
   background:
-    radial-gradient(circle, var(--ciel) 0 2.5px, rgba(140, 200, 255, 0.25) 3.5px, transparent 4.5px) 0 50% / 9px 9px no-repeat,
-    radial-gradient(circle, var(--ciel) 0 2.5px, rgba(140, 200, 255, 0.25) 3.5px, transparent 4.5px) 50% 50% / 9px 9px no-repeat,
-    radial-gradient(circle, var(--ciel) 0 2.5px, rgba(140, 200, 255, 0.25) 3.5px, transparent 4.5px) 100% 50% / 9px 9px no-repeat,
-    linear-gradient(90deg, rgba(140, 200, 255, 0.1), rgba(140, 200, 255, 0.35), rgba(140, 200, 255, 0.1)) 0 50% / 100% 1px no-repeat;
+    linear-gradient(to bottom, transparent 66%, rgba(140, 178, 246, 0.22) 80%, rgba(196, 215, 250, 0.7) 93%, #dfe9fb 100%),
+    radial-gradient(ellipse 60% 42% at 50% 108%, rgba(255, 226, 190, 0.5), transparent 72%),
+    linear-gradient(to bottom, rgba(36, 66, 160, 0.16), rgba(72, 120, 240, 0.34));
 }
-.etapes::after {
-  top: -48px;
-  height: 37px;
-  background: radial-gradient(circle, #fff 0 2px, rgba(170, 215, 255, 0.8) 3px, rgba(110, 165, 255, 0.25) 8px, transparent 18px) 0 50% / 37px 37px no-repeat;
-  animation: parcours 6.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+.nuit-toile { z-index: -1; width: 100%; height: 100%; display: none; }
+.nuit .etoiles { z-index: -2; }
+.nuit-tete { display: grid; gap: 16px; }
+.nuit-tete h2 { font-size: clamp(32px, 3.6vw, 64px); line-height: 1.05; font-weight: 500; letter-spacing: -0.045em; }
+.nuit-heure { display: none; font-family: var(--titre); font-weight: 300; font-size: clamp(76px, 9vw, 176px); line-height: 0.9; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-left: -0.04em; }
+.nuit-temps { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 26px; }
+.nuit-temps time { display: block; margin-bottom: 6px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--ciel); font-variant-numeric: tabular-nums; }
+.nuit-temps .recu { font-size: clamp(17px, 1.3vw, 23px); line-height: 1.42; letter-spacing: -0.01em; max-width: 30ch; text-wrap: pretty; }
+.nuit-temps .fait { margin-top: 10px; color: var(--texte-2); font-size: clamp(15px, 1vw, 18px); line-height: 1.5; max-width: 38ch; text-wrap: pretty; }
+
+.nuit-centre { display: none; }
+.nuit-sources span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: rgba(12, 20, 50, 0.9); box-shadow: inset 0 0 0 1px var(--trait); }
+.nuit-sources img { width: 26px; height: 26px; }
+.nuit-rond { position: relative; width: 0; height: 0; }
+.nuit-rond .noyau { margin: -160px 0 0 -160px; transform: scale(var(--taille-rond, 0.8)); }
+
+.nuit-tri { display: grid; gap: clamp(22px, 3.2vh, 40px); align-content: center; margin-top: 48px; }
+.nuit-tri h3 { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; font-size: 15px; font-weight: 500; color: var(--texte-2); }
+.nuit-tri h3 b { font-weight: 600; color: var(--texte); font-variant-numeric: tabular-nums; }
+.tri-attend h3 { font-size: 20px; color: var(--texte); }
+.tri-attend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tri-attend li { position: relative; border-radius: 16px; }
+.tri-attend li > div {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 14px 18px 14px 14px; border-radius: inherit;
+  background: linear-gradient(120deg, rgba(58, 98, 220, 0.5), rgba(24, 40, 100, 0.62)); box-shadow: inset 0 0 0 1px rgba(150, 195, 255, 0.34), 0 22px 50px -24px rgba(50, 110, 255, 0.75);
 }
-@keyframes parcours {
-  0% { background-position: 0% 50%; opacity: 0; }
-  8% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { background-position: 100% 50%; opacity: 0; }
+.tri-attend i { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(214, 233, 255, 0.16); font: 600 14px var(--titre); font-style: normal; }
+.tri-attend span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tri-attend b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.tri-attend small { font-size: 14px; color: var(--glace); }
+.tri-attend em { font-style: normal; font-size: 14.5px; color: rgba(214, 233, 255, 0.78); transition: opacity 0.5s ease, translate 0.5s ease; }
+.tri-range p, .tri-ecarte p { display: flex; flex-wrap: wrap; gap: 8px; }
+.tri-range i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(140, 200, 255, 0.17); box-shadow: inset 0 0 0 1px rgba(140, 200, 255, 0.24); font: 600 12px var(--titre); color: var(--glace); }
+.tri-ecarte i { width: 28px; height: 20px; border-radius: 5px; background: rgba(170, 200, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(170, 200, 255, 0.16); }
+
+/* La scène en mouvement. */
+.nuit.joue .nuit-piste { height: 500vh; }
+.nuit.joue .nuit-scene { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 70px 0 0; }
+.nuit.joue .nuit-scene > .cadre { height: 100%; }
+.nuit.joue .nuit-soir, .nuit.joue .nuit-lever, .nuit.joue .etoiles { will-change: opacity; }
+.nuit.joue .nuit-toile { display: block; }
+.nuit.joue .nuit-heure { display: block; }
+.nuit.joue .nuit-temps { margin-top: clamp(18px, 3vh, 36px); }
+.nuit.joue .nuit-temps time { display: none; }
+.nuit.joue .nuit-temps li { grid-area: 1 / 1; opacity: 0; translate: 0 10px; transition: opacity 0.25s ease, translate 0.25s ease; }
+.nuit.joue .nuit-temps li.actif { opacity: 1; translate: 0 0; transition: opacity 0.5s ease 0.15s, translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s; }
+.nuit.joue .nuit-sources span { transition: box-shadow 0.4s ease; }
+.nuit.joue .nuit-sources .parle { box-shadow: inset 0 0 0 1px rgba(160, 210, 255, 0.8), 0 0 34px rgba(90, 150, 255, 0.6); }
+.nuit.joue .tri-attend li { box-shadow: inset 0 0 0 1px rgba(170, 200, 255, 0.09); }
+.nuit.joue .tri-attend li > div { opacity: 0; scale: 0.97; transition: opacity 0.4s ease, scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nuit.joue .tri-attend li.la > div { opacity: 1; scale: 1; }
+.nuit.joue .tri-attend li:not(.complet) em { opacity: 0; translate: -8px 0; }
+.nuit.joue .tri-range i, .nuit.joue .tri-ecarte i { opacity: 0.2; transition: opacity 0.35s ease; }
+.nuit.joue .tri-range i.la, .nuit.joue .tri-ecarte i.la { opacity: 1; }
+
+@media (min-width: 1001px) {
+  .nuit-scene > .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 110px); }
+  .nuit-tri { margin-top: 0; }
+  .nuit.joue .nuit-scene > .cadre { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 3vw, 64px); }
+  .nuit.joue .nuit-tete { align-content: start; }
+  .nuit.joue .nuit-recit { display: grid; grid-template-rows: 1fr auto minmax(clamp(190px, 26vh, 270px), auto); padding-block: clamp(26px, 7vh, 84px) clamp(16px, 5vh, 60px); }
+  .nuit.joue .nuit-centre { display: grid; grid-template-columns: 52px 1fr; align-items: center; }
+  .nuit.joue .nuit-rond { justify-self: center; }
+  .nuit-sources { display: grid; gap: clamp(18px, 4.4vh, 46px); }
+  .nuit.joue { --taille-rond: 0.72; }
 }
-@media (max-width: 900px) { .etapes { margin-top: 48px; } .etapes::before, .etapes::after { display: none; } }
-.etape {
-  position: relative;
-  padding: 26px 24px 28px;
-  border-radius: 14px;
-  border: 1px solid var(--trait);
-  background: var(--verre);
-  overflow: hidden;
+@media (min-width: 1600px) {
+  .nuit.joue { --taille-rond: 1.1; }
+  .tri-attend h3 { font-size: 24px; }
+  .tri-attend ul { gap: 13px; }
+  .tri-attend li > div { grid-template-columns: 54px minmax(0, 1fr); column-gap: 17px; padding: 18px 24px 18px 18px; }
+  .tri-attend i { width: 54px; height: 54px; font-size: 17px; }
+  .tri-attend b { font-size: 20px; }
+  .tri-attend small, .tri-attend em { font-size: 16.5px; }
+  .nuit-tri .tri-range h3, .nuit-tri .tri-ecarte h3 { font-size: 17px; }
+  .tri-range i { width: 44px; height: 44px; font-size: 14px; }
+  .tri-ecarte i { width: 34px; height: 24px; }
+  .nuit-sources span { width: 60px; height: 60px; border-radius: 17px; }
+  .nuit-sources img { width: 30px; height: 30px; }
+  .nuit.joue .nuit-centre { grid-template-columns: 60px 1fr; }
 }
-.etape::before {
-  counter-increment: etape;
-  content: counter(etape);
-  position: absolute;
-  right: 14px;
-  top: -18px;
-  font-family: var(--titre);
-  font-weight: 500;
-  font-size: 120px;
-  letter-spacing: -0.06em;
-  color: rgba(140, 200, 255, 0.08);
-  line-height: 1;
+@media (max-width: 1000px) {
+  .nuit.joue .nuit-piste { height: 440vh; }
+  .nuit.joue { --taille-rond: 0.34; }
+  .nuit.joue .nuit-scene > .cadre { display: flex; flex-direction: column; padding-block: 12px 84px; }
+  .nuit.joue .nuit-tete .surtitre { display: none; }
+  .nuit.joue .nuit-tete h2 { font-size: 24px; }
+  .nuit.joue .nuit-heure { margin-top: 16px; font-size: clamp(54px, 9.4vh, 84px); }
+  .nuit.joue .nuit-temps { margin-top: 10px; min-height: 142px; align-content: start; }
+  .nuit.joue .nuit-temps .recu { font-size: 17px; line-height: 1.35; max-width: 40ch; }
+  .nuit.joue .nuit-temps .fait { margin-top: 5px; font-size: 14.5px; line-height: 1.4; }
+  .nuit.joue .nuit-centre { flex: 1; min-height: 100px; display: grid; justify-items: center; align-content: space-evenly; }
+  .nuit-sources { display: flex; gap: 22px; }
+  .nuit-sources span { width: 38px; height: 38px; border-radius: 11px; }
+  .nuit-sources img { width: 20px; height: 20px; }
+  .nuit-rond { height: 92px; display: grid; align-items: center; }
+  .nuit-rond .noyau { top: 50%; }
+  .nuit.joue .nuit-tri { margin-top: 0; gap: 12px; grid-template-columns: 1fr 1.15fr; }
+  .nuit.joue .tri-attend { grid-column: 1 / -1; }
+  .nuit.joue .nuit-tri h3 { margin-bottom: 7px; font-size: 12.5px; line-height: 1.25; }
+  .nuit.joue .tri-attend h3 { display: none; }
+  .nuit.joue .tri-attend ul { gap: 6px; }
+  .nuit.joue .tri-attend li > div { grid-template-columns: 34px minmax(0, 1fr); column-gap: 11px; padding: 7px 14px 7px 9px; }
+  .nuit.joue .tri-attend i { width: 34px; height: 34px; font-size: 12px; }
+  .nuit.joue .tri-attend b { font-size: 15px; }
+  .nuit.joue .tri-attend small, .nuit.joue .tri-attend em { font-size: 12.5px; }
+  .nuit.joue .tri-attend em { line-height: 1.3; }
+  .nuit.joue .tri-range p, .nuit.joue .tri-ecarte p { gap: 4px; flex-wrap: nowrap; }
+  .nuit.joue .tri-range i { width: 22px; height: 22px; font-size: 8.5px; }
+  .nuit.joue .tri-ecarte i { width: 15px; height: 11px; border-radius: 3px; margin-top: 5px; }
 }
-.etape .duree { font-family: var(--chiffres); font-size: 12.5px; color: var(--ciel); }
-.etape h3 { margin-top: 10px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
-.etape p { margin-top: 10px; color: var(--texte-2); font-size: 15px; }
+@media (max-width: 1000px) and (max-height: 700px) {
+  .nuit.joue .nuit-tete { display: none; }
+  .nuit.joue .nuit-temps { min-height: 126px; }
+  .nuit.joue .nuit-temps .recu { font-size: 15.5px; }
+}
+
+/* ------------------------------------------------------------------ le matin : vous validez
+   La lettre est écrite en grand, à même la page. Chaque trait bleu mène à ce que Serevo a lu. */
+.matin { position: relative; background: linear-gradient(180deg, #dfe9fb 0%, var(--aube) 30%, #f5f8fd 100%); color: var(--encre); padding-block: clamp(56px, 4.6vw, 96px) clamp(130px, 10vw, 200px); overflow: hidden; }
+.matin::after { content: ""; position: absolute; inset: auto 0 -1px; height: clamp(60px, 7vw, 120px); pointer-events: none; background: radial-gradient(ellipse 72% 100% at 50% 0%, transparent 99.4%, var(--nuit) 100%); }
+.matin .surtitre { color: var(--roi); }
+.matin .mesure { color: var(--encre); }
+.matin .entete-section { max-width: none; }
+.matin .entete-section h2 { font-size: clamp(34px, 4.2vw, 80px); }
+.lettre-table { position: relative; margin-top: clamp(34px, 2.8vw, 58px); display: grid; gap: 48px; }
+.lettre-fils { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lettre-fils path { fill: none; stroke: var(--roi); stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease; }
+.lettre-fils circle { fill: var(--roi); transition: opacity 0.4s ease; }
+.lettre-table.attend .lettre-fils path { stroke-dashoffset: 1; }
+.lettre-table.attend .lettre-fils circle { opacity: 0; }
+.lettre-table.survol .lettre-fils :not(.vise) { opacity: 0.16; }
+.lettre-table.survol .lettre-sources article:not(.vise) { opacity: 0.35; }
+.lettre-tete { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--encre-trait); font-size: 17px; color: var(--encre-2); }
+.lettre-tete img { width: 22px; height: 22px; }
+.lettre-tete b { color: var(--encre); font-weight: 600; }
+.lettre-statut { margin-left: auto; padding: 5px 13px; border-radius: 99px; background: rgba(72, 120, 240, 0.12); color: #2c55c9; font-size: 14px; font-weight: 600; transition: background 0.3s ease, color 0.3s ease; }
+.lettre.validee .lettre-statut { background: var(--encre); color: #fff; }
+.lettre-texte { padding: 24px 0 26px; font-size: clamp(20px, 1.5vw, 30px); line-height: 1.6; letter-spacing: -0.015em; font-weight: 500; outline: none; caret-color: var(--roi); cursor: text; }
+.lettre-texte p + p { margin-top: 0.75em; }
+.lettre-texte mark { background: none; color: #2450c8; box-shadow: inset 0 -2px 0 var(--roi); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lettre-texte:focus-visible { outline: 2px solid rgba(72, 120, 240, 0.35); outline-offset: 10px; }
+.lettre-pied { display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--encre-trait); }
+.lettre-pied .bouton { height: 52px; padding: 0 24px; font-size: 17px; background: var(--roi); color: #fff; }
+.lettre-pied .bouton:hover { background: #3a64d8; }
+.lettre.validee .lettre-pied .bouton { background: transparent; color: var(--encre); border-color: var(--encre-trait); }
+.lettre-pied p { color: var(--encre-2); font-size: 16px; }
+.lettre-pied b { color: var(--encre); font-weight: 600; }
+.lettre-sources { display: grid; gap: 30px; }
+.lettre-sources article { transition: opacity 0.25s ease; }
+.lettre-sources h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.lettre-sources p { margin-top: 5px; color: var(--encre-2); font-size: 16px; line-height: 1.5; }
+.journees { margin-top: 12px; display: grid; grid-template-columns: 36px 1fr; gap: 7px 10px; align-items: center; }
+.journees p { margin: 0; font-size: 14px; }
+.journees div { position: relative; height: 30px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--encre-trait); overflow: hidden; }
+.journees i { position: absolute; inset-block: 4px; left: calc(var(--de) * 10% + 2px); width: calc((var(--a) - var(--de)) * 10% - 4px); border-radius: 5px; background: #dbe3f1; font-style: normal; }
+.journees .libre { background: var(--roi); color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center; min-width: 36px; }
+.promesses { margin-top: clamp(48px, 4.4vw, 84px); display: grid; gap: 22px clamp(40px, 6vw, 120px); }
+.promesses p { font-size: clamp(17px, 1.25vw, 22px); line-height: 1.5; color: var(--encre-2); max-width: 46ch; }
+.promesses b { display: block; color: var(--encre); font-weight: 600; letter-spacing: -0.015em; }
+@media (min-width: 1001px) {
+  .lettre-table { grid-template-columns: minmax(0, 7fr) minmax(300px, 3.7fr); column-gap: clamp(80px, 9vw, 190px); }
+  .lettre-sources { align-content: space-between; padding-block: 8px; }
+  .promesses { grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; }
+}
+@media (max-width: 1000px) {
+  .lettre-fils { display: none; }
+  .lettre-sources article { padding-left: 18px; border-left: 2px solid var(--roi); }
+}
+
+/* ------------------------------------------------------------------ les ponts entre les outils
+   De vrais morceaux d'outils, et un fil qui part de la case ou des mots qui déclenchent tout. */
+.ponts { overflow: hidden; padding-block: clamp(60px, 4.4vw, 90px) clamp(70px, 6vw, 110px); background: radial-gradient(48% 46% at 50% 66%, rgba(62, 106, 230, 0.26), transparent 74%); }
+.ponts::before { display: none; }
+.pont-choix { margin-top: clamp(28px, 2.3vw, 44px); display: grid; gap: 0 clamp(24px, 3vw, 60px); }
+.pont-choix button { position: relative; padding: 20px 0 0; border: 0; border-top: 1px solid var(--trait); background: none; text-align: left; font: inherit; color: var(--texte-3); cursor: pointer; transition: color 0.25s ease; }
+.pont-choix button::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--ciel); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.pont-choix b { display: block; font-size: clamp(19px, 1.5vw, 27px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; color: var(--texte-2); transition: color 0.25s ease; }
+.pont-choix span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; }
+.pont-choix button:hover b, .pont-choix [aria-pressed="true"] b { color: var(--texte); }
+.pont-choix [aria-pressed="true"] { color: var(--texte-2); }
+.pont-choix [aria-pressed="true"]::before { transform: scaleX(1); }
+
+.toile { position: relative; margin-top: clamp(34px, 2.8vw, 56px); }
+.toile-fils { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.toile-fils .fond { fill: none; stroke: rgba(150, 195, 255, 0.13); stroke-width: 1; }
+.toile-fils .fil { fill: none; stroke: url(#fil-ponts); stroke-width: 2; stroke-dasharray: 1; animation: tirer-fil 0.75s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.toile-fils .second { animation-delay: 0.65s; }
+.toile-fils .lueur { fill: none; stroke: #e9f4ff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.05 1.4; stroke-dashoffset: 0.06; opacity: 0; animation: courir-fil 3.2s linear 1.5s infinite; }
+.toile-fils .lueur.second { animation-delay: 2.3s; }
+.toile-fils circle { fill: #e9f4ff; }
+@keyframes tirer-fil { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes courir-fil { 0% { stroke-dashoffset: 0.06; opacity: 0; } 5% { opacity: 1; } 32% { opacity: 1; } 38%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+
+.piece { position: relative; border-radius: 14px; background: #0b1330; box-shadow: inset 0 0 0 1px rgba(170, 200, 255, 0.13); padding: 16px 18px 18px; opacity: 0.4; transition: opacity 0.45s ease, box-shadow 0.45s ease; }
+.piece.vif { opacity: 1; box-shadow: inset 0 0 0 1px rgba(150, 195, 255, 0.3), 0 30px 70px -34px rgba(60, 120, 255, 0.8); }
+.piece-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--texte); }
+.piece-tete img { width: 20px; height: 20px; }
+.grille { margin-inline: -18px; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--texte-2); }
+.grille p { position: relative; display: grid; grid-template-columns: 1.3fr 1.2fr 0.66fr 1.05fr; border-top: 1px solid rgba(170, 200, 255, 0.1); transition: background 0.4s ease, color 0.4s ease; }
+.grille span { padding: 8px 8px 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grille span + span { border-left: 1px solid rgba(170, 200, 255, 0.1); }
+.grille span:first-child { padding-left: 18px; }
+.grille-tete { color: var(--texte-3); background: rgba(170, 200, 255, 0.05); }
+.toile[data-pont="1"] [data-bout="devis-41"], .toile[data-pont="3"] [data-bout="devis-38"] { background: rgba(72, 120, 240, 0.5); color: #fff; }
+.mail-corps { font-size: 16px; line-height: 1.5; color: var(--texte-2); }
+.mail-corps mark, .relance-prete mark { background: none; color: var(--texte); box-shadow: inset 0 -2px 0 var(--ciel); }
+.toile:not([data-pont="3"]) .dans-3, .toile[data-pont="3"] .dans-2 { display: none; }
+.relance-avant, .relance-prete { font-size: 14.5px; line-height: 1.45; color: var(--texte-3); }
+.relance-avant b, .relance-prete b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; }
+.relance-prete { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(72, 120, 240, 0.22); color: var(--texte); font-size: 15.5px; }
+.relance-prete b { color: var(--ciel); }
+.semaine { --heure: clamp(11.5px, 1.5vh, 16.4px); display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.semaine > div { position: relative; height: calc(32px + 10 * var(--heure)); border-radius: 8px; background: rgba(170, 200, 255, 0.045); }
+.semaine p { padding-top: 5px; text-align: center; font-size: 12.5px; color: var(--texte-3); }
+.semaine i { position: absolute; inset-inline: 3px; top: calc(28px + var(--de) * var(--heure)); height: calc((var(--a) - var(--de)) * var(--heure)); border-radius: 5px; background: rgba(170, 200, 255, 0.13); font: 600 12px/1 var(--corps); display: grid; place-items: center; white-space: nowrap; transition: opacity 0.4s ease; }
+.semaine .libre { background: rgba(72, 120, 240, 0.3); outline: 1.5px dashed var(--ciel); outline-offset: -1px; color: #fff; }
+.semaine .pris { background: var(--roi); color: #fff; }
+.toile:not([data-pont="2"]) .libre, .toile:not([data-pont="3"]) .pris { opacity: 0; }
+
+.fiches { display: grid; }
+.fiche-pivot {
+  grid-area: 1 / 1; display: grid; align-content: start; padding: clamp(24px, 1.9vw, 34px); border-radius: 24px;
+  background: linear-gradient(165deg, #2b56cf 0%, #18307e 55%, #111f56 100%);
+  box-shadow: inset 0 0 0 1px rgba(170, 210, 255, 0.36), 0 50px 110px -40px rgba(62, 120, 255, 0.95);
+  opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s;
+}
+.toile[data-pont="1"] [data-fiche="1"], .toile[data-pont="2"] [data-fiche="2"], .toile[data-pont="3"] [data-fiche="3"] { opacity: 1; visibility: visible; }
+.fiche-pivot header { display: flex; align-items: center; gap: 16px; }
+.fiche-pivot header i { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(230, 242, 255, 0.95); color: #1b3a9c; font: 600 19px var(--titre); }
+.fiche-pivot h3 { font-size: clamp(22px, 1.7vw, 30px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.fiche-pivot header p { margin-top: 4px; font-size: 16px; color: rgba(225, 236, 255, 0.8); }
+.fiche-pivot ul { list-style: none; margin: 24px 0 0; padding: 0; }
+.fiche-pivot li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 13px; align-items: center; padding: 13px 0; border-top: 1px solid rgba(200, 222, 255, 0.17); font-size: 16px; line-height: 1.35; }
+.fiche-pivot li img, .trait-ico { width: 20px; height: 20px; }
+.trait-ico { fill: none; stroke: var(--glace); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fiche-suite { margin-top: 10px; padding-top: 18px; border-top: 1px solid rgba(200, 222, 255, 0.17); font-size: 17px; line-height: 1.4; font-weight: 600; color: #fff; }
+.ponts .prochainement { margin-top: clamp(28px, 3vw, 48px); font-family: var(--corps); font-size: 15px; letter-spacing: 0; }
+@media (min-width: 1001px) {
+  .ponts .entete-section { max-width: none; grid-template-columns: auto minmax(0, 34ch); justify-content: space-between; align-items: end; }
+  .ponts .surtitre { grid-column: 1 / -1; }
+  .pont-choix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .toile {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr) minmax(0, 1fr); column-gap: clamp(56px, 6.6vw, 140px); row-gap: 26px;
+    grid-template-areas: "excel fiche relance" "mail fiche agenda"; align-items: center;
+  }
+  @media (max-width: 1400px) { .grille { font-size: 12px; } .grille span, .grille span:first-child { padding-inline: 7px 4px; } }
+  .p-excel { grid-area: excel; } .p-mail { grid-area: mail; } .fiches { grid-area: fiche; } .p-relance { grid-area: relance; } .p-agenda { grid-area: agenda; }
+}
+@media (max-width: 1000px) {
+  .pont-choix button { padding: 14px 0 16px; }
+  .toile { display: grid; gap: 38px; }
+  .piece:not(.vif) { display: none; }
+  .p-mail { order: 1; } .p-excel { order: 2; } .fiches { order: 3; } .p-relance, .p-agenda { order: 4; }
+  .toile[data-pont="3"] .p-agenda { order: 0; }
+  .toile[data-pont="3"] .p-excel, .toile[data-pont="3"] .p-mail { display: none; }
+  .grille { font-size: 12.5px; }
+  .grille span { padding-inline: 6px; }
+}
+
+/* ------------------------------------------------------------------ installé avec vous
+   Une seule phrase, celle du dirigeant. Chaque mot souligné est un vrai réglage. */
+.reglages { padding-block: clamp(80px, 7vw, 130px) clamp(80px, 8vw, 140px); }
+.reglage { margin-top: clamp(40px, 4.4vw, 80px); display: grid; gap: 40px; }
+.phrase-reglee { font-size: clamp(31px, 3.7vw, 70px); line-height: 1.24; letter-spacing: -0.04em; font-weight: 500; color: rgba(222, 232, 255, 0.62); text-wrap: pretty; }
+.phrase-reglee button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; line-height: 1.1; color: #fff; text-align: left; cursor: pointer; box-shadow: inset 0 -0.055em 0 var(--roi); transition: box-shadow 0.25s ease, color 0.25s ease; }
+.phrase-reglee .colle { white-space: nowrap; }
+.phrase-reglee button { white-space: normal; }
+.phrase-reglee button:hover { color: var(--glace); box-shadow: inset 0 -0.1em 0 var(--ciel); }
+.essai { padding: clamp(22px, 2vw, 34px); border-radius: 22px 22px 22px 6px; background: linear-gradient(160deg, rgba(72, 120, 240, 0.3), rgba(42, 82, 201, 0.12)); box-shadow: inset 0 0 0 1px rgba(140, 200, 255, 0.26); }
+.essai-tete { font-size: 15px; color: var(--texte-2); }
+.essai-texte { margin-top: 18px; font-size: clamp(17px, 1.2vw, 21px); line-height: 1.55; }
+.essai-texte p + p { margin-top: 0.8em; }
+.essai-texte .neuf { animation: mot-neuf 1.8s ease-out; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@keyframes mot-neuf { 0%, 25% { background: rgba(140, 200, 255, 0.36); box-shadow: 0 0 0 4px rgba(140, 200, 255, 0.36); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+.parcours-installation { list-style: none; margin: clamp(56px, 6.4vw, 120px) 0 0; padding: 0; display: grid; }
+.parcours-installation li { position: relative; padding: 0 0 38px 30px; }
+.parcours-installation li::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: -8px; border-left: 2px solid rgba(110, 160, 255, 0.55); }
+.parcours-installation li:nth-last-child(2)::before { border-left-style: dashed; }
+.parcours-installation li:last-child::before { display: none; }
+.parcours-installation li::after { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #e9f4ff; }
+.parcours-installation li:last-child::after { background: var(--nuit); box-shadow: 0 0 0 2px var(--ciel); }
+.parcours-installation li > p:first-child { color: var(--ciel); font-size: 16px; }
+.parcours-installation h3 { margin-top: 5px; font-size: clamp(22px, 1.7vw, 30px); font-weight: 500; letter-spacing: -0.03em; }
+.parcours-installation h3 + p { margin-top: 8px; color: var(--texte-2); font-size: 16px; max-width: 38ch; }
+@media (min-width: 1001px) {
+  .reglages .entete-section { max-width: none; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); column-gap: clamp(56px, 6vw, 120px); align-items: end; }
+  .reglages .surtitre { grid-column: 1 / -1; }
+  .reglage { grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); column-gap: clamp(56px, 6vw, 120px); align-items: start; }
+  .essai { min-height: 25em; }
+  .parcours-installation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .parcours-installation li { padding: 36px 36px 0 0; }
+  .parcours-installation li::before { left: 10px; right: 0; top: 4px; bottom: auto; border-left: 0; border-top: 2px solid rgba(110, 160, 255, 0.55); }
+  .parcours-installation li:nth-last-child(2)::before { border-left: 0; border-top-style: dashed; }
+  .parcours-installation li::after { top: 0; }
+}
 
 /* ------------------------------------------------------------------ tarif */
 .tarif { overflow: hidden; }
-.validation { overflow: hidden; }
 /* Un seul panneau découpé en trois colonnes par des filets, plutôt que trois cartes. */
 .formules {
   position: relative;
@@ -1860,6 +1766,24 @@ html:not(.titres-inter) .manifeste h2 span { font-style: italic; }
 .creneau:hover { border-color: var(--roi); }
 .creneau.choisi { background: var(--encre); color: #fff; border-color: var(--encre); }
 .note-creneaux { font-size: 12.5px; color: var(--encre-2); }
+.note-creneaux b { color: var(--encre); font-weight: 600; }
+/* Trois parties de journée : vingt-huit heures d'un coup feraient un mur de boutons. */
+.moment-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.parties { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(11, 21, 51, 0.06); }
+.partie { height: 34px; padding: 0 13px; border: 0; border-radius: 9px; background: transparent; color: var(--encre-2); font: 600 13px var(--titre); cursor: pointer; }
+.partie:hover { color: var(--encre); }
+.partie.choisie { background: #fff; color: var(--encre); box-shadow: 0 1px 4px rgba(11, 21, 51, 0.14); }
+.partie:focus-visible { outline: 2px solid var(--roi); outline-offset: 2px; }
+/* Champ que seuls les robots remplissent. */
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.suite { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+.suite li { position: relative; padding: 0 0 18px 30px; font-size: 15px; color: var(--encre-2); }
+.suite li::before { content: ""; position: absolute; left: 3px; top: 5px; width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(72, 120, 240, 0.45); background: #fff; }
+.suite li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 21px; bottom: -2px; border-left: 2px dotted rgba(72, 120, 240, 0.4); }
+.suite li.fait { color: var(--encre); font-weight: 600; }
+.suite li.fait::before { background: var(--roi); border-color: var(--roi); }
+.confirmation [hidden] { display: none; }
+.confirmation h3:focus { outline: none; }
 
 .formulaire { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
 .champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -2053,18 +1977,26 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ex-heures { display: flex; justify-content: space-between; margin-left: 122px; }
 
 @media (min-width: 1240px) {
+  .questions { padding-block: 70px 120px; }
+  .questions .cadre { text-align: center; }
   .questions h2 { max-width: none; }
+  .questions .surtitre::after { content: ""; width: 40px; height: 2px; background: currentColor; opacity: 0.6; }
+  /* Le cadran entier, les questions et la réponse forment un seul bloc, posé au milieu de la page. */
   .cadran.anime {
-    --rayon: clamp(250px, min(21.5vw, 34.5vh), 330px);
-    --cx: 60px;
+    --rayon: clamp(185px, min(15.6vw, 34vh), 290px);
+    --cx: var(--rayon);
     --bord: calc(var(--cx) + var(--rayon) + 30px);
-    --colonne: calc(var(--bord) + 440px);
+    --colonne: calc(var(--bord) + clamp(340px, 23vw, 390px));
+    width: min(100%, calc(var(--colonne) + 530px));
     height: calc(var(--rayon) * 2 + 20px);
-    margin-top: 0;
+    margin: 56px auto 0;
+    text-align: left;
   }
   .anime .cadran-porte { display: block; position: absolute; left: var(--cx); top: 50%; width: 0; height: 0; }
   .anime .cadran-porte::before { content: ""; position: absolute; inset: calc(var(--rayon) * -1.5); background: radial-gradient(circle, rgba(120, 165, 255, 0.34), rgba(150, 190, 255, 0.12) 45%, transparent 68%); }
-  .cadran-porte .noyau { margin: -160px 0 0 -160px; transform: scale(0.92); }
+  .cadran-porte .noyau { margin: -160px 0 0 -160px; transform: scale(0.6); }
+  @media (min-width: 1560px) { .cadran-porte .noyau { transform: scale(0.82); } }
+  @media (max-width: 1559px) { .cadran.anime .question button { font-size: 16.5px; } }
   .anime .cadran-anneau {
     display: block;
     position: absolute;
@@ -2212,18 +2144,11 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 /* ================================================================== grand écran
-   Chaque section a sa composition, différente de ses voisines : onglets et conversation, frise de
-   nuit, orbite, brouillon annoté, étapes verticales, liste de prix. Sous 1000 px, les mises en
-   page simples reprennent. */
+   Chaque section a sa composition, différente de ses voisines : onglets et conversation, liste de
+   prix… Sous 1000 px, les mises en page simples reprennent. */
 .choix-metier { display: none; }
 @keyframes remplir { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes entrer-scene { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
-@keyframes parcours-vertical {
-  0% { background-position: 50% 0%; opacity: 0; }
-  8% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { background-position: 50% 100%; opacity: 0; }
-}
 @media (min-width: 1001px) {
   .entete-section { max-width: 880px; }
   .entete-section h2 { font-size: clamp(40px, 4vw, 64px); }
@@ -2281,109 +2206,6 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
   }
   .pour-qui .metier .arrive::before { content: "Ce qui arrive"; }
   .pour-qui .metier .prepare::before { content: "Ce que Serevo prépare"; color: #cfe4ff; }
-
-  /* --- La nuit : une frise du soir à l'aube, les moments de part et d'autre --------------------- */
-  #nuit .entete-section {
-    max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(56px, 6vw, 120px); align-items: end;
-  }
-  #nuit .entete-section > * { grid-column: 1; }
-  #nuit .entete-section > p:not(.surtitre) { grid-column: 2; grid-row: 1 / 3; align-self: end; }
-  #nuit .ciel-horaire, #nuit .heures { display: none; }
-  .nuit-fil {
-    margin-top: 80px; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto 104px auto;
-    gap: 0 clamp(24px, 2.4vw, 40px); align-items: stretch;
-  }
-  /* L'axe : du bleu de la nuit à la lumière du matin. */
-  .nuit-fil::before {
-    content: ""; grid-area: 2 / 1 / 3 / -1; align-self: center; height: 6px; border-radius: 999px;
-    background: linear-gradient(90deg, #1d2f74 0%, #0b1230 36%, #0b1230 56%, #3a5fbf 74%, #ffd9a8 100%);
-    box-shadow: 0 0 34px rgba(72, 120, 240, 0.25);
-  }
-  .nuit-fil .moment {
-    padding: 0 0 0 24px; background: none; border: 0; border-radius: 0; gap: 12px; margin-top: 0;
-  }
-  .nuit-fil .moment:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
-  .nuit-fil .moment:nth-child(2) { grid-area: 3 / 2 / 4 / 4; }
-  .nuit-fil .moment:nth-child(3) { grid-area: 1 / 3 / 2 / 5; }
-  .nuit-fil .moment:nth-child(4) { grid-area: 3 / 4 / 4 / 6; }
-  .nuit-fil .moment:nth-child(5) { grid-area: 1 / 5 / 2 / 7; }
-  .nuit-fil .moment:nth-child(odd) { align-content: end; padding-bottom: 30px; }
-  .nuit-fil .moment:nth-child(even) { align-content: start; padding-top: 30px; }
-  /* Un fil relie chaque moment à l'axe, et un point le pose dessus. */
-  .nuit-fil .moment::before { left: 0; top: 0; bottom: -52px; height: auto; width: 1px; background: linear-gradient(to bottom, transparent, rgba(140, 200, 255, 0.5)); }
-  .nuit-fil .moment:nth-child(even)::before { top: -52px; bottom: 0; height: auto; background: linear-gradient(to top, transparent, rgba(140, 200, 255, 0.5)); }
-  .nuit-fil .moment::after {
-    inset: auto; left: -5px; bottom: -57px; width: 11px; height: 11px; padding: 0; border-radius: 50%;
-    -webkit-mask: none; mask: none; opacity: 1; transition: none;
-    background: var(--ciel); box-shadow: 0 0 0 5px rgba(140, 200, 255, 0.16), 0 0 16px rgba(140, 200, 255, 0.85);
-  }
-  .nuit-fil .moment:nth-child(even)::after { top: -57px; bottom: auto; }
-  .nuit-fil .moment.matin { background: none; }
-  .nuit-fil .moment.matin::after { background: #ffe3bd; box-shadow: 0 0 0 6px rgba(255, 217, 168, 0.18), 0 0 22px rgba(255, 217, 168, 0.9); }
-  .nuit-fil .moment time { font-size: 30px; }
-  .nuit-fil .moment-haut { justify-content: flex-start; gap: 14px; }
-  .nuit-fil .moment .recu { font-size: 16.5px; line-height: 1.5; max-width: 34ch; }
-  .nuit-fil .moment .fait { font-size: 14.5px; max-width: 38ch; }
-
-  /* --- Les ponts : l'orbite d'abord, les liens en lignes fines -------------------------------- */
-  .ponts .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(56px, 6vw, 120px); }
-  .ponts .orbite { order: -1; }
-  .ponts { background: radial-gradient(60% 60% at 18% 45%, rgba(72, 120, 240, 0.2), transparent 70%); }
-  .liste-ponts { margin-top: 44px; gap: 0; border-top: 1px solid var(--trait); }
-  .pont { grid-template-columns: 140px minmax(0, 1fr); gap: 28px; padding: 24px 4px; background: none; border: 0; border-bottom: 1px solid var(--trait); border-radius: 0; }
-  .pont::after { display: none; }
-  .pont .sens { gap: 12px; }
-  .pont .sens img { width: 32px; height: 32px; }
-  .pont p { font-size: 16.5px; }
-
-  /* --- Vous décidez : le brouillon au centre, les garanties autour, comme des légendes -------- */
-  .validation .cadre {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 540px) minmax(0, 1fr); grid-template-rows: auto repeat(6, minmax(64px, auto));
-    column-gap: clamp(32px, 3.5vw, 64px); row-gap: 0; align-items: center;
-  }
-  .validation .cadre > div:last-child, .validation .regles { display: contents; }
-  .validation .entete-section { grid-area: 1 / 1 / 2 / -1; justify-self: center; justify-items: center; text-align: center; margin-bottom: 72px; }
-  .validation .brouillon { grid-area: 2 / 2 / 8 / 3; }
-  .validation .regle { position: relative; }
-  .validation .regle:nth-child(1) { grid-area: 2 / 1 / 4 / 2; }
-  .validation .regle:nth-child(2) { grid-area: 4 / 1 / 6 / 2; }
-  .validation .regle:nth-child(3) { grid-area: 6 / 1 / 8 / 2; }
-  .validation .regle:nth-child(4) { grid-area: 3 / 3 / 5 / 4; }
-  .validation .regle:nth-child(5) { grid-area: 5 / 3 / 7 / 4; }
-  .validation .regle:nth-child(-n+3) { grid-template-columns: minmax(0, 1fr) 40px; text-align: right; }
-  .validation .regle:nth-child(-n+3) .coche { order: 2; }
-  .validation .regle p { max-width: 36ch; }
-  .validation .regle:nth-child(-n+3) p { margin-left: auto; }
-  /* Une ligne pointillée relie chaque garantie au brouillon. */
-  .validation .regle::after {
-    content: ""; position: absolute; top: 20px; width: calc(clamp(32px, 3.5vw, 64px) - 14px); height: 1px;
-    background: repeating-linear-gradient(90deg, rgba(140, 200, 255, 0.55) 0 4px, transparent 4px 9px);
-  }
-  .validation .regle:nth-child(-n+3)::after { left: calc(100% + 7px); }
-  .validation .regle:nth-child(n+4)::after { right: calc(100% + 7px); }
-
-  /* --- Installation : le titre reste en place, les étapes descendent -------------------------- */
-  #installation .cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(56px, 7vw, 140px); align-items: start; }
-  #installation .entete-section { position: sticky; top: 130px; }
-  .etapes { margin-top: 8px; grid-template-columns: 1fr; gap: 0; }
-  .etapes::before { left: 126px; right: auto; top: 16px; bottom: 70px; width: 1px; height: auto; background: linear-gradient(to bottom, rgba(140, 200, 255, 0.5), rgba(140, 200, 255, 0.06)); }
-  .etapes::after {
-    left: 108px; right: auto; top: 2px; bottom: 56px; width: 37px; height: auto;
-    background: radial-gradient(circle, #fff 0 2px, rgba(170, 215, 255, 0.8) 3px, rgba(110, 165, 255, 0.25) 8px, transparent 18px) 50% 0% / 37px 37px no-repeat;
-    animation-name: parcours-vertical;
-  }
-  .etape { padding: 0 0 72px 176px; border: 0; border-radius: 0; background: none; overflow: visible; }
-  .etape::before {
-    left: 0; right: auto; top: -18px; width: 104px; text-align: left; font-size: 112px; line-height: 1;
-    color: transparent; -webkit-text-stroke: 1px rgba(140, 200, 255, 0.5);
-  }
-  .etape::after {
-    inset: auto; left: 121px; top: 12px; width: 11px; height: 11px; padding: 0; border-radius: 50%;
-    -webkit-mask: none; mask: none; opacity: 1; transition: none;
-    background: var(--ciel); box-shadow: 0 0 0 5px rgba(140, 200, 255, 0.14);
-  }
-  .etape h3 { margin-top: 12px; font-size: clamp(26px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.03em; }
-  .etape p { font-size: 17px; max-width: 54ch; }
 
   /* --- Tarif : une ligne large par formule, comme une carte de prix --------------------------- */
   .tarif .entete-section { margin-inline: auto; justify-items: center; text-align: center; }
@@ -2497,14 +2319,6 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
   .metier { flex: 0 0 84%; scroll-snap-align: start; }
   .formule { flex: 0 0 86%; scroll-snap-align: start; border: 1px solid var(--trait); border-radius: 18px; }
 
-  /* La nuit : une seule colonne, comme un fil de messages */
-  .ciel-horaire, .heures { display: none; }
-  .nuit-fil { grid-template-columns: 1fr; gap: 12px; }
-  .moment:nth-child(even) { margin-top: 0; }
-
-  /* Vos outils se parlent : la liste suffit, le schéma tournant reste sur ordinateur */
-  .orbite { display: none; }
-
   /* Le bouton qui reste à portée du pouce */
   .cta-mobile {
     display: flex; position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
@@ -2544,8 +2358,8 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
     </a>
     <nav class="liens" aria-label="Sections">
       <a href="#nuit">Une nuit</a>
-      <a href="#ponts">Vos outils</a>
       <a href="#validation">Vous validez</a>
+      <a href="#ponts">Vos outils</a>
       <a href="#installation">Installation</a>
       <a href="#tarif">Tarif</a>
       <a href="#questions">Questions</a>
@@ -2772,196 +2586,259 @@ fieldset.champ { border: 0; margin: 0; padding: 0; min-width: 0; }
     </div>
   </section>
 
-  <section class="section" id="nuit" aria-labelledby="titre-nuit">
-    <div class="etoiles" aria-hidden="true"><i></i></div>
+  <section class="nuit" id="nuit" aria-labelledby="titre-nuit">
+    <div class="nuit-piste">
+      <div class="nuit-scene">
+        <div class="nuit-soir" aria-hidden="true"></div>
+        <div class="etoiles" aria-hidden="true"><i></i></div>
+        <div class="nuit-lever" aria-hidden="true"></div>
+        <canvas class="nuit-toile" aria-hidden="true"></canvas>
+        <div class="cadre">
+          <div class="nuit-recit">
+            <div class="nuit-tete">
+              <p class="surtitre">De 18 h à 6 h 30</p>
+              <h2 id="titre-nuit">Une nuit avec Serevo.</h2>
+            </div>
+            <p class="nuit-heure" aria-hidden="true">18:00</p>
+            <ol class="nuit-temps">
+              <li class="actif">
+                <time>18:00</time>
+                <p class="recu">Votre journée se termine. Les messages, eux, continuent d’arriver.</p>
+                <p class="fait">Serevo prend le relais, <strong class="mesure">réglé sur votre façon de faire</strong>.</p>
+              </li>
+              <li>
+                <time>19:06</time>
+                <p class="recu">Julien Martin : « Bonjour, pouvez-vous m’envoyer un devis pour refaire ma salle de bains ? »</p>
+                <p class="fait">Demande de devis. Sa fiche est retrouvée, une réponse se prépare.</p>
+              </li>
+              <li>
+                <time>21:42</time>
+                <p class="recu">Sophie Durand : « On peut se voir pour la visite ? »</p>
+                <p class="fait">Demande de rendez-vous, rangée à côté de ses mails et de son devis.</p>
+              </li>
+              <li>
+                <time>23:15</time>
+                <p class="recu">Dans votre tableur, le devis D-2026-041 attend une réponse depuis douze jours.</p>
+                <p class="fait">Une relance est prête, dans le bon fil de mails. Sans le montant.</p>
+              </li>
+              <li>
+                <time>02:00</time>
+                <p class="recu">Votre agenda est relu, temps de trajet compris.</p>
+                <p class="fait">Vos vraies places libres rejoignent les deux réponses.</p>
+              </li>
+              <li>
+                <time>06:30</time>
+                <p class="recu">17 messages reçus. Trois choses vous attendent, déjà préparées.</p>
+                <p class="fait">Le reste est rangé ou écarté, et toujours consultable.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="nuit-centre" aria-hidden="true">
+            <div class="nuit-sources">
+              <span data-source="gmail"><img src="images/outils/gmail.png" alt=""></span>
+              <span data-source="outlook"><img src="images/outils/outlook.svg" alt=""></span>
+              <span data-source="excel"><img src="images/outils/excel.svg" alt=""></span>
+              <span data-source="agenda"><img src="images/outils/google-agenda.png" alt=""></span>
+            </div>
+            <div class="nuit-rond"></div>
+          </div>
+
+          <div class="nuit-tri">
+            <div class="tri-attend">
+              <h3>À valider</h3>
+              <ul>
+                <li><div><i>JM</i><span><b>Julien Martin</b><small>Réponse prête</small></span><em>mardi 9 h ou jeudi 14 h</em></div></li>
+                <li><div><i>SD</i><span><b>Sophie Durand</b><small>Réponse prête</small></span><em>lundi 16 h 30 ou mercredi 8 h 30</em></div></li>
+                <li><div><i>NB</i><span><b>Nadia Belkacem</b><small>Relance prête</small></span><em>devis D-2026-041</em></div></li>
+              </ul>
+            </div>
+            <div class="tri-range">
+              <h3>Rangés dans leurs fiches <b>6</b></h3>
+              <p aria-hidden="true"><i>PM</i><i>AR</i><i>LG</i><i>CB</i><i>TN</i><i>EF</i></p>
+            </div>
+            <div class="tri-ecarte">
+              <h3>Publicités et notifications, écartées <b>9</b></h3>
+              <p aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="matin" id="validation" aria-labelledby="titre-validation">
     <div class="cadre">
       <div class="entete-section">
-        <p class="surtitre">De 18 h à 7 h</p>
-        <h2 id="titre-nuit">Une nuit avec Serevo.</h2>
-        <p>
-          Les demandes arrivent le soir, quand votre journée se termine. Serevo les lit au fil de
-          la nuit, les relie à ce qu’il sait déjà de chaque client, et prépare le travail du matin,
-          <strong class="mesure">réglé sur votre façon de faire</strong>.
-        </p>
+        <p class="surtitre">7 h 42, le lendemain</p>
+        <h2 id="titre-validation">Serevo prépare. Vous décidez.</h2>
       </div>
 
-      <div class="ciel-horaire" aria-hidden="true"></div>
-      <div class="heures" aria-hidden="true"><span>18 h</span><span>21 h</span><span>0 h</span><span>3 h</span><span>7 h</span></div>
+      <div class="lettre-table" id="lettre">
+        <svg class="lettre-fils" aria-hidden="true"></svg>
+        <div class="lettre">
+          <div class="lettre-tete">
+            <img src="images/outils/gmail.png" alt="Gmail">
+            <p>Réponse à <b>Julien Martin</b></p>
+            <span class="lettre-statut" id="lettre-statut" role="status">À valider</span>
+          </div>
+          <div class="lettre-texte" id="lettre-texte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Exemple de réponse préparée, le texte se modifie" spellcheck="false">
+            <p>Bonjour Monsieur Martin,</p>
+            <p>Merci pour votre message. Pour bien chiffrer <mark data-mot="mail">votre salle de bains</mark>, je préfère passer la voir. Je vous propose <mark data-mot="agenda">mardi à 9 h ou jeudi à 14 h</mark>, selon ce qui vous arrange.</p>
+            <p>Vous recevrez <mark data-mot="prix">le devis détaillé</mark> juste après ma visite.</p>
+            <p>Bien cordialement,<br><mark data-mot="ton">Claire Durand</mark><br>Durand &amp; Associés</p>
+          </div>
+          <div class="lettre-pied">
+            <button type="button" class="bouton plein" id="lettre-valider">
+              <span>Valider</span>
+              <span class="fleche" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <p id="lettre-aide"><b>Rien ne part sans votre accord.</b> Un mot à changer ? Cliquez dans le texte.</p>
+          </div>
+        </div>
 
-      <div class="nuit-fil">
-        <article class="moment">
-          <div class="moment-haut"><time>19:06</time><img src="images/outils/gmail.png" alt="Gmail"></div>
-          <p class="recu">Julien Martin écrit : « Bonjour, pouvez-vous m’envoyer un devis pour le projet dont on a parlé ? »</p>
-          <p class="fait">Classé en <b>demande de devis</b>. Sa fiche est retrouvée, avec vos derniers échanges.</p>
-        </article>
-        <article class="moment">
-          <div class="moment-haut"><time>21:42</time><img src="images/outils/whatsapp.svg" alt="WhatsApp"></div>
-          <p class="recu">Sophie Durand, sur WhatsApp : « On peut se voir jeudi pour en parler ? »</p>
-          <p class="fait">Rattaché à sa fiche par son numéro, <b>à côté de ses mails</b> et de son devis.</p>
-        </article>
-        <article class="moment">
-          <div class="moment-haut"><time>23:15</time><img src="images/outils/excel.svg" alt="Excel"></div>
-          <p class="recu">Le devis D-2026-041 attend une réponse depuis dix jours dans votre tableur.</p>
-          <p class="fait">Une <b>relance est préparée</b> dans le dernier fil de mails avec le client. Sans le montant.</p>
-        </article>
-        <article class="moment">
-          <div class="moment-haut"><time>02:00</time><img src="images/outils/google-agenda.png" alt="Google Agenda"></div>
-          <p class="recu">Votre agenda de la semaine est relu, trajets compris.</p>
-          <p class="fait">La réponse à Julien Martin propose <b>vos vrais créneaux libres</b> : mardi 9 h ou jeudi 14 h.</p>
-        </article>
-        <article class="moment matin">
-          <div class="moment-haut"><time>06:30</time><span class="pictogramme" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <p class="recu">Votre résumé du matin est prêt.</p>
-          <p class="fait"><b>Trois messages à valider</b>, un rendez-vous à 8 h 30. Vous lisez, vous corrigez si besoin, vous envoyez.</p>
-        </article>
+        <div class="lettre-sources">
+          <article data-note="mail">
+            <h3>Son mail, hier à 19 h 06</h3>
+            <p>« Bonjour, pouvez-vous m’envoyer un devis pour refaire ma salle de bains ? »</p>
+          </article>
+          <article data-note="agenda">
+            <h3>Votre agenda, vos vraies places libres</h3>
+            <div class="journees" aria-hidden="true">
+              <p>mar.</p><div><i style="--de:2;--a:4"></i><i style="--de:6;--a:10"></i><i class="libre" style="--de:1;--a:2">9 h</i></div>
+              <p>jeu.</p><div><i style="--de:0;--a:4"></i><i style="--de:8;--a:10"></i><i class="libre" style="--de:6;--a:7">14 h</i></div>
+            </div>
+          </article>
+          <article data-note="prix">
+            <h3>Aucun prix inventé</h3>
+            <p>L’IA ne chiffre jamais. Les montants viennent de votre catalogue, et de vous.</p>
+          </article>
+          <article data-note="ton">
+            <h3>Votre ton, votre signature</h3>
+            <p>Vos mots et vos consignes : chaque réponse est <strong class="mesure">personnalisée</strong>, jamais un modèle passe-partout.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="promesses">
+        <p><b>Vos outils restent intacts.</b> Serevo lit votre tableur et votre agenda. Il n’y écrit jamais.</p>
+        <p><b>Un serveur à vous, en Europe.</b> Chaque entreprise a le sien. Vos données ne sont mélangées avec celles de personne.</p>
       </div>
     </div>
   </section>
 
   <section class="section ponts" id="ponts" aria-labelledby="titre-ponts">
     <div class="cadre">
-      <div>
-        <div class="entete-section">
-          <p class="surtitre">La fiche client au centre</p>
-          <h2 id="titre-ponts">Vos outils se parlent.</h2>
-          <p>
-            Un mail, un rendez-vous, une ligne de votre tableur : tout se
-            range dans la fiche du client. Et un événement d’un côté prépare le travail de l’autre.
-          </p>
-        </div>
-        <div class="liste-ponts">
-          <div class="pont">
-            <div class="sens"><img src="images/outils/excel.svg" alt="Excel"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="images/outils/gmail.png" alt="Gmail"></div>
-            <p><b>Un devis sans réponse dans votre tableur</b> devient une relance prête, dans le bon fil de mails.</p>
-          </div>
-          <div class="pont">
-            <div class="sens"><img src="images/outils/google-agenda.png" alt="Google Agenda"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="images/outils/outlook.svg" alt="Outlook"></div>
-            <p><b>Une demande de rendez-vous</b> reçoit vos créneaux libres, calculés sur votre agenda. Jamais une heure inventée.</p>
-          </div>
-          <div class="pont">
-            <div class="sens"><img src="images/outils/outlook.svg" alt="Outlook"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="images/outils/google-sheets.png" alt="Google Sheets"></div>
-            <p><b>Un mail reçu</b> rejoint la fiche du client, à côté de ses rendez-vous et de ses devis.</p>
-          </div>
-        </div>
-        <p class="prochainement">Bientôt : un virement Qonto retrouvera le devis qu’il règle.</p>
+      <div class="entete-section">
+        <p class="surtitre">La fiche client au centre</p>
+        <h2 id="titre-ponts">Vos outils se parlent.</h2>
+        <p>Ce qui arrive d’un côté prépare le travail de l’autre. Suivez un fil.</p>
       </div>
 
-      <div class="orbite" role="img" aria-label="La fiche de Sophie Durand au centre, entourée de Gmail, Outlook, Google Agenda, Google Sheets, Excel et WhatsApp">
-        <div class="anneau"></div>
-        <div class="anneau petit"></div>
-        <span class="onde" aria-hidden="true"></span><span class="onde" aria-hidden="true"></span><span class="onde" aria-hidden="true"></span>
-        <div class="tourne" aria-hidden="true">
-          <i class="rayon" style="--angle: 0deg; --d: 0s"></i>
-          <i class="rayon" style="--angle: 60deg; --d: -2.1s"></i>
-          <i class="rayon" style="--angle: 120deg; --d: -0.7s"></i>
-          <i class="rayon" style="--angle: 180deg; --d: -2.8s"></i>
-          <i class="rayon" style="--angle: 240deg; --d: -1.4s"></i>
-          <i class="rayon" style="--angle: 300deg; --d: -3.3s"></i>
-          <div class="satellite" style="--angle: 0deg"><div><img src="images/outils/gmail.png" alt=""></div></div>
-          <div class="satellite" style="--angle: 60deg"><div><img src="images/outils/whatsapp.svg" alt=""></div></div>
-          <div class="satellite" style="--angle: 120deg"><div><img src="images/outils/google-agenda.png" alt=""></div></div>
-          <div class="satellite" style="--angle: 180deg"><div><img src="images/outils/excel.svg" alt=""></div></div>
-          <div class="satellite" style="--angle: 240deg"><div><img src="images/outils/outlook.svg" alt=""></div></div>
-          <div class="satellite" style="--angle: 300deg"><div><img src="images/outils/google-sheets.png" alt=""></div></div>
+      <div class="pont-choix" role="group" aria-label="Choisir un exemple">
+        <button type="button" data-pont="1" aria-pressed="true"><b>Un devis sans réponse</b><span>devient une relance, dans le bon fil de mails.</span></button>
+        <button type="button" data-pont="2" aria-pressed="false"><b>Une demande de rendez-vous</b><span>trouve vos places libres. Jamais une heure inventée.</span></button>
+        <button type="button" data-pont="3" aria-pressed="false"><b>Un rendez-vous dans l’agenda</b><span>arrive préparé, avec tout ce qu’il faut savoir.</span></button>
+      </div>
+
+      <div class="toile" id="toile" data-pont="1">
+        <svg class="toile-fils" aria-hidden="true"></svg>
+
+        <div class="piece p-excel" data-ponts="1 3">
+          <p class="piece-tete"><img src="images/outils/excel.svg" alt="Excel">Suivi des devis</p>
+          <div class="grille">
+            <p class="grille-tete"><span>N°</span><span>Client</span><span>Date</span><span>Statut</span></p>
+            <p><span>D-2026-039</span><span>P. Mercier</span><span>14/10</span><span>Accepté</span></p>
+            <p data-bout="devis-41"><span>D-2026-041</span><span>N. Belkacem</span><span>25/10</span><span>En attente</span></p>
+            <p><span>D-2026-042</span><span>A. Roussel</span><span>28/10</span><span>Accepté</span></p>
+            <p data-bout="devis-38"><span>D-2026-044</span><span>S. Durand</span><span>03/11</span><span>En attente</span></p>
+          </div>
         </div>
-        <div class="fiche" aria-hidden="true">
-          <div class="fiche-nom"><span>SD</span><span><b>Sophie Durand</b><small>Villeurbanne · cliente depuis 2024</small></span></div>
-          <ol>
-            <li><img src="images/outils/whatsapp.svg" alt="">On se voit jeudi ?</li>
-            <li><img src="images/outils/google-agenda.png" alt="">Rendez-vous, 8 h 30</li>
-            <li><img src="images/outils/excel.svg" alt="">Devis D-2026-038</li>
-            <li><img src="images/outils/gmail.png" alt="">Documents signés</li>
-          </ol>
+
+        <div class="piece p-mail" data-ponts="2 3" data-bout="mail">
+          <p class="piece-tete"><img src="images/outils/outlook.svg" alt="Outlook">Sophie Durand</p>
+          <p class="mail-corps dans-2">Bonjour, <mark>on peut se voir</mark> pour la visite ? Plutôt en début de semaine si possible.</p>
+          <p class="mail-corps dans-3">Mercredi à 8 h 30, <mark>c’est parfait pour moi</mark>. À mercredi.</p>
+        </div>
+
+        <div class="fiches">
+          <article class="fiche-pivot" data-fiche="1">
+            <header><i>NB</i><div><h3>Nadia Belkacem</h3><p>Cuisine</p></div></header>
+            <ul>
+              <li><img src="images/outils/excel.svg" alt="">Devis D-2026-041, en attente</li>
+              <li><img src="images/outils/gmail.png" alt="">Dernier mail : l’envoi du devis</li>
+              <li><svg class="trait-ico" aria-hidden="true"><use href="#i-agenda"/></svg>Douze jours sans réponse</li>
+            </ul>
+            <p class="fiche-suite">Une relance est préparée. Elle ne cite pas le montant.</p>
+          </article>
+          <article class="fiche-pivot" data-fiche="2">
+            <header><i>SD</i><div><h3>Sophie Durand</h3><p>Salle de bains</p></div></header>
+            <ul>
+              <li><img src="images/outils/outlook.svg" alt="">« On peut se voir pour la visite ? »</li>
+              <li><img src="images/outils/excel.svg" alt="">Devis D-2026-044, en attente</li>
+              <li><img src="images/outils/google-agenda.png" alt="">Pas encore de rendez-vous</li>
+            </ul>
+            <p class="fiche-suite">Deux places libres sont proposées, trajet compris.</p>
+          </article>
+          <article class="fiche-pivot" data-fiche="3">
+            <header><i>SD</i><div><h3>Sophie Durand</h3><p>Mercredi, 8 h 30</p></div></header>
+            <ul>
+              <li><img src="images/outils/google-agenda.png" alt="">Visite de la salle de bains</li>
+              <li><img src="images/outils/outlook.svg" alt="">Elle a confirmé par mail</li>
+              <li><img src="images/outils/excel.svg" alt="">Devis D-2026-044 pas encore signé</li>
+            </ul>
+            <p class="fiche-suite">À régler sur place : la signature du devis.</p>
+          </article>
+        </div>
+
+        <div class="piece p-relance" data-ponts="1">
+          <p class="piece-tete"><img src="images/outils/gmail.png" alt="Gmail">Devis pour votre cuisine</p>
+          <p class="relance-avant"><b>Vous, le 25 octobre</b>Bonjour Madame Belkacem, voici le devis pour votre cuisine.</p>
+          <p class="relance-prete" data-bout="relance"><b>Relance prête, à valider</b>Avez-vous pu regarder le devis D-2026-041 ? Je reste disponible si vous avez des questions.</p>
+        </div>
+
+        <div class="piece p-agenda" data-ponts="2 3">
+          <p class="piece-tete"><img src="images/outils/google-agenda.png" alt="Google Agenda">La semaine prochaine</p>
+          <div class="semaine">
+            <div><p>lun.</p><i style="--de:0;--a:4"></i><i style="--de:6;--a:8"></i><i class="libre" style="--de:8.5;--a:9.7" data-bout="libre-lundi">16 h 30</i></div>
+            <div><p>mar.</p><i style="--de:2;--a:4"></i><i style="--de:6;--a:10"></i></div>
+            <div><p>mer.</p><i class="libre" style="--de:.5;--a:1.7" data-bout="libre-mercredi">8 h 30</i><i class="pris" style="--de:.5;--a:1.7" data-bout="rdv">Sophie</i><i style="--de:3;--a:4"></i><i style="--de:6;--a:9"></i></div>
+            <div><p>jeu.</p><i style="--de:0;--a:4"></i><i style="--de:8;--a:10"></i></div>
+            <div><p>ven.</p><i style="--de:0;--a:4"></i><i style="--de:5;--a:7"></i></div>
+          </div>
         </div>
       </div>
+      <p class="prochainement">Bientôt : un virement Qonto retrouvera le devis qu’il règle.</p>
     </div>
   </section>
 
-  <section class="section validation" id="validation" aria-labelledby="titre-validation">
-    <div class="cadre">
-      <div class="brouillon" id="brouillon">
-        <div class="brouillon-tete">
-          <div><img src="images/outils/gmail.png" alt="Gmail"><b>Réponse à Julien Martin</b></div>
-          <span class="statut" id="statut-brouillon">À valider</span>
-        </div>
-        <p class="objet">Objet : <b>Re: Devis pour notre projet</b></p>
-        <label class="exemple" for="texte-brouillon">Exemple · le texte se modifie</label>
-        <textarea id="texte-brouillon" spellcheck="false">Bonjour Monsieur Martin,
-
-Merci pour votre message. Pour vous faire un devis juste, je préfère qu’on en parle de vive voix. Je vous propose mardi 11 novembre à 9 h ou jeudi 13 novembre à 14 h, selon ce qui vous arrange.
-
-Je vous enverrai le devis détaillé juste après notre échange.
-
-Bien cordialement,
-Claire Durand
-Durand & Associés</textarea>
-        <div class="brouillon-pied">
-          <small id="aide-brouillon">Préparé cette nuit à 19 h 07, avec votre ton et votre signature. Rien n’est parti.</small>
-          <div>
-            <button type="button" class="bouton-lien" id="modifier-brouillon">Modifier</button>
-            <button type="button" class="bouton plein petit" id="valider-brouillon">
-              <span>Valider</span>
-              <span class="fleche" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="entete-section">
-          <p class="surtitre">Vous gardez la main</p>
-          <h2 id="titre-validation">Serevo prépare. Vous décidez.</h2>
-        </div>
-        <div class="regles">
-          <div class="regle">
-            <span class="coche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>Rien ne part sans votre accord</h3><p>Chaque réponse et chaque relance attend votre validation. Vous pouvez la corriger avant.</p></div>
-          </div>
-          <div class="regle">
-            <span class="coche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>Aucun prix inventé</h3><p>L’IA ne chiffre jamais. Les montants viennent de votre catalogue, et de vous.</p></div>
-          </div>
-          <div class="regle">
-            <span class="coche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>Vos outils restent intacts</h3><p>Serevo lit votre tableur et votre agenda. Il n’y écrit jamais.</p></div>
-          </div>
-          <div class="regle">
-            <span class="coche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>Il écrit comme vous</h3><p>Votre ton, votre signature, vos consignes : chaque réponse est <strong class="mesure">personnalisée</strong>, jamais un modèle passe-partout.</p></div>
-          </div>
-          <div class="regle">
-            <span class="coche" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><h3>Un serveur à vous, en Europe</h3><p>Chaque entreprise a son propre serveur, hébergé dans l’Union européenne. Vos données ne sont mélangées avec celles de personne.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="installation" aria-labelledby="titre-installation">
+  <section class="section reglages" id="installation" aria-labelledby="titre-installation">
     <div class="cadre">
       <div class="entete-section">
         <p class="surtitre">Installation</p>
         <h2 id="titre-installation">Installé avec vous, <em>réglé sur mesure.</em></h2>
-        <p>Pas un logiciel générique à configurer seul. On branche vos outils et on règle Serevo <strong class="mesure">sur mesure</strong>, sur votre façon de travailler. Une demi-journée suffit.</p>
+        <p>Vous nous dites comment vous travaillez. On règle Serevo <strong class="mesure">sur mesure</strong>, avec vous. Essayez : touchez un mot souligné.</p>
       </div>
-      <div class="etapes">
-        <article class="etape">
-          <p class="duree">20 minutes · en visio</p>
-          <h3>La démo</h3>
-          <p>On regarde ensemble vos outils : votre boîte mail, votre agenda, le tableau où vous suivez vos devis ou vos dossiers. Vous voyez Serevo tourner.</p>
-        </article>
-        <article class="etape">
-          <p class="duree">Une demi-journée</p>
-          <h3>L’installation sur mesure</h3>
-          <p>On branche vos boîtes, votre agenda et vos tableurs. On règle votre ton, votre signature, vos consignes, vos horaires et votre catalogue de prestations : Serevo écrit et travaille comme vous.</p>
-        </article>
-        <article class="etape">
-          <p class="duree">Le lendemain, 6 h 30</p>
-          <h3>Le premier résumé</h3>
-          <p>Serevo a travaillé pendant la nuit. Votre premier résumé vous attend, avec les réponses à valider.</p>
-        </article>
+
+      <div class="reglage" id="reglage">
+        <p class="phrase-reglee">Avec mes clients, Serevo <span class="colle"><button type="button" data-reglage="ton">vouvoie</button>,</span> écrit <span class="colle"><button type="button" data-reglage="longueur">court</button>,</span> propose mes rendez-vous <button type="button" data-reglage="moment">le matin</button> et <span class="colle"><button type="button" data-reglage="consigne">demande une photo</button>.</span></p>
+        <div class="essai">
+          <p class="essai-tete">La réponse à Paul Mercier, avec ces réglages</p>
+          <div class="essai-texte" id="essai-texte" aria-live="polite">
+            <p>Bonjour Monsieur Mercier,</p>
+            <p>Oui, avec plaisir. Je peux passer lundi à 9 h ou mercredi à 10 h 30.</p>
+            <p>Pouvez-vous m’envoyer une photo de la terrasse avant ma visite ?</p>
+            <p>Bien cordialement,<br>Claire Durand</p>
+          </div>
+        </div>
       </div>
+
+      <ol class="parcours-installation">
+        <li><p>20 minutes, en visio</p><h3>La démo</h3><p>On regarde vos outils ensemble, et vous voyez Serevo tourner.</p></li>
+        <li><p>Une demi-journée</p><h3>L’installation</h3><p>On branche vos boîtes, votre agenda et vos tableurs. On règle votre ton, vos horaires et votre catalogue.</p></li>
+        <li><p>Le lendemain, 6 h 30</p><h3>Le premier résumé</h3><p>Serevo a travaillé toute la nuit. Vos réponses vous attendent.</p></li>
+        <li><p>S’il vous manque un outil</p><h3>Un ajout rien qu’à vous</h3><p>Un logiciel métier, un site de réservation : on le relie à votre Serevo, <strong class="mesure">sur mesure</strong>.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -3089,12 +2966,12 @@ Durand & Associés</textarea>
       <div class="entete-section">
         <p class="surtitre">Démo personnalisée · 20 minutes</p>
         <h2 id="titre-rdv">Voyez Serevo sur vos outils.</h2>
-        <p>Choisissez un jour et un créneau, laissez vos coordonnées. La démo est <strong class="mesure">préparée sur votre métier et vos outils</strong>, et on vous confirme le rendez-vous le jour même.</p>
+        <p>Proposez le moment qui vous arrange, le soir et le week-end aussi. On vous répond sous 24 h : c’est bon, ou un autre moment tout proche. La démo est <strong class="mesure">préparée sur votre métier et vos outils</strong>.</p>
       </div>
 
       <div class="reservation">
         <div class="calendrier">
-          <p class="consigne">Choisissez un jour, puis une heure</p>
+          <p class="consigne">Proposez un jour, puis une heure</p>
           <div class="calendrier-tete">
             <b id="mois-affiche">novembre 2026</b>
             <div>
@@ -3104,14 +2981,17 @@ Durand & Associés</textarea>
           </div>
           <div class="jours-semaine" aria-hidden="true"><span>lun</span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span></div>
           <div class="jours" id="jours" role="grid" aria-label="Jours disponibles"></div>
-          <p class="creneaux-titre" id="titre-creneaux">Créneaux du <b>…</b></p>
+          <div class="moment-tete">
+            <p class="creneaux-titre" id="titre-creneaux">Vers quelle heure ?</p>
+            <div class="parties" id="parties" role="group" aria-label="Moment de la journée"></div>
+          </div>
           <div class="creneaux" id="creneaux"></div>
-          <p class="note-creneaux">Du lundi au vendredi. Les rendez-vous se font en visio ou par téléphone, comme vous préférez.</p>
+          <p class="note-creneaux">Tous les jours de 9 h à 23 h, en visio ou par téléphone. <b>C’est une proposition :</b> le rendez-vous est fixé quand on vous a répondu.</p>
         </div>
 
         <form class="formulaire" id="formulaire" novalidate>
           <p class="consigne">Puis laissez vos coordonnées</p>
-          <ol class="progression" aria-label="Étapes de la réservation">
+          <ol class="progression" aria-label="Étapes de la demande">
             <li class="active" id="pas-1"><span>1</span>Vous</li>
             <li id="pas-2"><span>2</span>Votre bureau</li>
           </ol>
@@ -3134,6 +3014,7 @@ Durand & Associés</textarea>
             <div class="champ"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
             <div class="champ large" id="champ-metier-autre" hidden><label for="metier-autre">Votre métier</label><input id="metier-autre" name="metierAutre" type="text" autocomplete="organization-title" maxlength="80" placeholder="Par exemple : paysagiste, notaire, auto-école…"></div>
             <div class="champ large"><label for="email">Adresse mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="claire@durand-associes.fr"></div>
+            <div class="piege" aria-hidden="true"><label for="site-web">Ne pas remplir</label><input id="site-web" name="siteWeb" tabindex="-1" autocomplete="off"></div>
           </div>
           </div>
 
@@ -3193,7 +3074,7 @@ Durand & Associés</textarea>
           </div>
 
           <div class="recap">
-            <p id="recap-texte">Choisissez un créneau dans le calendrier.</p>
+            <p id="recap-texte">Choisissez un jour et une heure dans le calendrier.</p>
             <div class="recap-boutons">
               <button type="button" class="bouton-clair" id="retour" hidden>Retour</button>
               <button type="submit" class="bouton plein" id="bouton-formulaire">
@@ -3206,15 +3087,20 @@ Durand & Associés</textarea>
         </form>
 
         <div class="confirmation" id="confirmation" hidden>
-          <p class="surtitre" style="color:var(--roi)">Demande prête</p>
-          <h3 id="confirmation-titre">Merci.</h3>
+          <p class="surtitre" style="color:var(--roi)" id="confirmation-etat">Proposition envoyée</p>
+          <h3 id="confirmation-titre" tabindex="-1">Merci.</h3>
           <p id="confirmation-texte"></p>
           <pre id="recap-complet"></pre>
-          <div class="actions">
+          <ol class="suite" id="confirmation-suite">
+            <li class="fait">Vous avez proposé un moment</li>
+            <li>On vous répond : c’est bon, ou un autre moment tout proche</li>
+            <li>Le rendez-vous est fixé quand on est d’accord tous les deux</li>
+          </ol>
+          <div class="actions" id="confirmation-copie">
             <button type="button" class="bouton-clair" id="copier">Copier le récapitulatif</button>
             <span class="adresse" id="adresse-contact"></span>
           </div>
-          <button type="button" class="bouton-clair" id="recommencer" style="justify-self:start">Choisir un autre créneau</button>
+          <button type="button" class="bouton-clair" id="recommencer" style="justify-self:start">Proposer un autre moment</button>
         </div>
       </div>
     </div>
@@ -3597,17 +3483,11 @@ Durand & Associés</textarea>
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const barre = document.querySelector('.barre');
-  const nuit = document.getElementById('nuit');
   const majBarre = () => {
     // Deux seuils : la barre s'affine après 48 px et ne se réélargit que sous 8 px. Avec un seul
     // seuil, ses 20 px de différence font repasser la page de part et d'autre (elle vibre).
     if (window.scrollY > 48) barre.classList.add('defile');
     else if (window.scrollY < 8) barre.classList.remove('defile');
-    if (nuit !== null && !calme) {
-      const cadre = nuit.getBoundingClientRect();
-      const avance = (window.innerHeight - cadre.top) / (cadre.height + window.innerHeight * 0.4);
-      nuit.style.setProperty('--jour', Math.min(Math.max(avance, 0), 1).toFixed(3));
-    }
   };
   let barrePrevue = false;
   window.addEventListener('scroll', () => {
@@ -3642,7 +3522,7 @@ Durand & Associés</textarea>
     });
   }
 
-  document.querySelectorAll('.metier, .moment, .pont, .etape').forEach((carte) => {
+  document.querySelectorAll('.metier').forEach((carte) => {
     carte.classList.add('eclaire');
     carte.addEventListener('pointermove', (evenement) => {
       const cadre = carte.getBoundingClientRect();
@@ -3660,7 +3540,7 @@ Durand & Associés</textarea>
       setTimeout(() => { entree.target.style.transitionDelay = ''; }, 1600);
     }
   }, { rootMargin: '0px 0px -8% 0px' });
-  const cibles = '.entete-section, .manifeste h2, .metier, .ciel-horaire, .moment, .pont, .orbite, .brouillon, .regle, .etape, .formule, .inclus, .installation-devis, .reservation';
+  const cibles = '.entete-section, .manifeste h2, .metier, .promesses, .pont-choix, .toile, .reglage, .parcours-installation, .formule, .inclus, .installation-devis, .reservation';
   document.querySelectorAll(cibles).forEach((element) => {
     // Ce qui est déjà à l'écran au chargement reste affiché tel quel.
     if (element.getBoundingClientRect().top < window.innerHeight) return;
@@ -3668,6 +3548,483 @@ Durand & Associés</textarea>
     element.style.transitionDelay = `${Math.min(rang, 4) * 80}ms`;
     element.classList.add('apparait');
     apparition.observe(element);
+  });
+})();
+
+// Une nuit : la scène suit le défilement. Tout se calcule d'après l'avancée (0 à 1) : on peut
+// remonter la nuit comme la descendre. Rien ne tourne quand la page ne bouge pas.
+(function () {
+  const nuit = document.getElementById('nuit');
+  const toile = nuit.querySelector('.nuit-toile');
+  const pinceau = toile.getContext('2d');
+  if (pinceau === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const scene = nuit.querySelector('.nuit-scene');
+  const piste = nuit.querySelector('.nuit-piste');
+  const soir = nuit.querySelector('.nuit-soir');
+  const etoiles = nuit.querySelector('.etoiles');
+  const lever = nuit.querySelector('.nuit-lever');
+  const heure = nuit.querySelector('.nuit-heure');
+  const temps = [...nuit.querySelectorAll('.nuit-temps li')];
+  const attend = [...nuit.querySelectorAll('.tri-attend li')];
+  const ranges = [...nuit.querySelectorAll('.tri-range i')];
+  const ecartes = [...nuit.querySelectorAll('.tri-ecarte i')];
+  const comptes = [nuit.querySelector('.tri-range b'), nuit.querySelector('.tri-ecarte b')];
+  const porte = nuit.querySelector('.nuit-rond');
+  const sources = {};
+  nuit.querySelectorAll('[data-source]').forEach((logo) => { sources[logo.dataset.source] = logo; });
+
+  const modele = document.getElementById('rond');
+  const rond = modele.cloneNode(true);
+  rond.removeAttribute('id');
+  rond.classList.remove('reflechit');
+  porte.append(rond);
+  nuit.classList.add('joue');
+
+  // [avancée, minutes depuis 18 h] : l'heure file entre deux moments, et ralentit à chacun.
+  const HORLOGE = [[0, 0], [0.07, 40], [0.11, 66], [0.25, 88], [0.3, 222], [0.43, 243], [0.48, 315], [0.6, 336], [0.66, 480], [0.79, 502], [0.88, 750], [1, 750]];
+  const DEBUTS = [0, 0.1, 0.28, 0.46, 0.635, 0.86];
+  // Un trajet : son outil, quand il part, quand il ressort du rond, où il se pose.
+  const trajets = [
+    { de: 'gmail', part: 0.11, sort: 0.185, vers: attend[0], grand: true },
+    { de: 'outlook', part: 0.295, sort: 0.37, vers: attend[1], grand: true },
+    { de: 'excel', part: 0.475, sort: 0.55, vers: attend[2], grand: true },
+    { de: 'agenda', part: 0.655, sort: 0.725, vers: attend[0], lumiere: true },
+    { de: 'agenda', part: 0.67, sort: 0.745, vers: attend[1], lumiere: true },
+  ];
+  const ARRIVEES = [0.02, 0.055, 0.145, 0.2, 0.235, 0.26, 0.33, 0.395, 0.425, 0.45, 0.51, 0.585, 0.615, 0.7, 0.775];
+  let rangRange = 0;
+  let rangEcarte = 0;
+  ARRIVEES.forEach((part, rang) => {
+    const range = rang % 5 === 1 || rang % 5 === 3;
+    const vers = range ? ranges[rangRange++] : ecartes[rangEcarte++];
+    trajets.push({ de: rang % 3 === 1 ? 'outlook' : 'gmail', part, sort: part + 0.058, vers });
+  });
+  const ALLER = 0.05;
+  const RETOUR = 0.055;
+
+  const borne = (valeur) => Math.min(Math.max(valeur, 0), 1);
+  const doux = (t) => t * t * (3 - 2 * t);
+
+  let mesures = null;
+  function mesurer() {
+    const cadre = scene.getBoundingClientRect();
+    const finesse = Math.min(window.devicePixelRatio || 1, 2);
+    toile.width = Math.round(cadre.width * finesse);
+    toile.height = Math.round(cadre.height * finesse);
+    pinceau.setTransform(finesse, 0, 0, finesse, 0, 0);
+    const milieu = (element) => {
+      const r = element.getBoundingClientRect();
+      return { x: r.left - cadre.left + r.width / 2, y: r.top - cadre.top + r.height / 2, l: r.width, h: r.height };
+    };
+    const centre = milieu(porte);
+    centre.r = 160 * parseFloat(getComputedStyle(nuit).getPropertyValue('--taille-rond')) * 0.62;
+    const debout = Math.abs(milieu(sources.gmail).x - milieu(sources.agenda).x) > 20;
+    const courbe = (a, b) => (debout
+      ? [a, { x: a.x, y: a.y + (b.y - a.y) * 0.55 }, { x: b.x, y: a.y + (b.y - a.y) * 0.45 }, b]
+      : [a, { x: a.x + (b.x - a.x) * 0.5, y: a.y }, { x: a.x + (b.x - a.x) * 0.5, y: b.y }, b]);
+    const entrees = {};
+    for (const nom of Object.keys(sources)) {
+      const s = milieu(sources[nom]);
+      entrees[nom] = courbe(debout ? { x: s.x, y: s.y + s.h / 2 } : { x: s.x + s.l / 2, y: s.y }, centre);
+    }
+    for (const trajet of trajets) {
+      const f = milieu(trajet.vers);
+      const large = f.l > 100;
+      const but = debout ? { x: large ? centre.x : f.x, y: f.y - f.h / 2 } : { x: f.x - (large ? f.l / 2 : 0), y: f.y };
+      trajet.aller = entrees[trajet.de];
+      trajet.retour = courbe(centre, but);
+    }
+    mesures = { l: cadre.width, h: cadre.height, centre, entrees, debout, k: debout ? 0.72 : 1 };
+  }
+
+  function point([a, b, c, d], t) {
+    const u = 1 - t;
+    const p = u * u * u; const q = 3 * u * u * t; const r = 3 * u * t * t; const s = t * t * t;
+    return { x: p * a.x + q * b.x + r * c.x + s * d.x, y: p * a.y + q * b.y + r * c.y + s * d.y };
+  }
+  function ligne([a, b, c, d], couleur, epaisseur) {
+    pinceau.beginPath();
+    pinceau.moveTo(a.x, a.y);
+    pinceau.bezierCurveTo(b.x, b.y, c.x, c.y, d.x, d.y);
+    pinceau.strokeStyle = couleur;
+    pinceau.lineWidth = epaisseur;
+    pinceau.stroke();
+  }
+  function voyageur(trajet, courbe, t, voile) {
+    const force = trajet.grand || trajet.lumiere ? 1 : 0.5;
+    const traine = 0.34;
+    pinceau.lineCap = 'round';
+    let avant = point(courbe, Math.max(0, t - traine));
+    for (let i = 1; i <= 16; i++) {
+      const u = i / 16;
+      const la = point(courbe, Math.max(0, t - traine + traine * u));
+      pinceau.beginPath();
+      pinceau.moveTo(avant.x, avant.y);
+      pinceau.lineTo(la.x, la.y);
+      pinceau.strokeStyle = `rgba(140, 200, 255, ${(u * u * 0.85 * force * voile).toFixed(3)})`;
+      pinceau.lineWidth = (0.8 + u * 2.6) * (force > 0.6 ? 1.2 : 0.8);
+      pinceau.stroke();
+      avant = la;
+    }
+    const { x, y } = avant;
+    pinceau.globalAlpha = voile;
+    const halo = pinceau.createRadialGradient(x, y, 0, x, y, 44 * force);
+    halo.addColorStop(0, `rgba(120, 180, 255, ${0.6 * force})`);
+    halo.addColorStop(1, 'rgba(120, 180, 255, 0)');
+    pinceau.fillStyle = halo;
+    pinceau.fillRect(x - 44, y - 44, 88, 88);
+    if (trajet.lumiere) {
+      pinceau.beginPath();
+      pinceau.arc(x, y, 5, 0, Math.PI * 2);
+      pinceau.fillStyle = '#ffffff';
+      pinceau.fill();
+    } else {
+      // Une enveloppe.
+      const l = (trajet.grand ? 38 : 22) * mesures.k;
+      const h = l * 0.68;
+      pinceau.beginPath();
+      pinceau.roundRect(x - l / 2, y - h / 2, l, h, l * 0.13);
+      pinceau.fillStyle = trajet.grand ? '#eef5ff' : '#a9bfe6';
+      pinceau.fill();
+      pinceau.beginPath();
+      pinceau.moveTo(x - l * 0.42, y - h * 0.34);
+      pinceau.lineTo(x, y + h * 0.1);
+      pinceau.lineTo(x + l * 0.42, y - h * 0.34);
+      pinceau.strokeStyle = trajet.grand ? '#4878f0' : '#40598f';
+      pinceau.lineWidth = trajet.grand ? 2 : 1.3;
+      pinceau.stroke();
+    }
+    pinceau.globalAlpha = 1;
+  }
+
+  let moment = -1;
+  function dessiner(p) {
+    if (mesures === null) mesurer();
+    pinceau.clearRect(0, 0, mesures.l, mesures.h);
+
+    let minutes = 750;
+    for (let i = 1; i < HORLOGE.length; i++) {
+      const [p1, m1] = HORLOGE[i];
+      if (p > p1) continue;
+      const [p0, m0] = HORLOGE[i - 1];
+      minutes = m0 + (m1 - m0) * ((p - p0) / (p1 - p0));
+      break;
+    }
+    const m = (18 * 60 + Math.round(minutes)) % 1440;
+    heure.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+    let actuel = 0;
+    DEBUTS.forEach((debut, rang) => { if (p >= debut) actuel = rang; });
+    if (actuel !== moment) {
+      moment = actuel;
+      temps.forEach((element, rang) => element.classList.toggle('actif', rang === actuel));
+      rond.classList.toggle('reflechit', actuel > 0 && actuel < 5);
+    }
+    soir.style.opacity = (1 - borne(p / 0.24)).toFixed(3);
+    const jour = doux(borne((p - 0.8) / 0.16));
+    // Jamais tout à fait zéro : le lever du jour est déjà dessiné quand il commence à se voir.
+    lever.style.opacity = Math.max(jour, 0.002).toFixed(3);
+    etoiles.style.opacity = (borne(p / 0.2) * (1 - jour)).toFixed(3);
+
+    const parlent = new Set();
+    for (const nom of Object.keys(mesures.entrees)) ligne(mesures.entrees[nom], 'rgba(140, 190, 255, 0.13)', 1);
+    let nRanges = 0;
+    let nEcartes = 0;
+    const poses = new Map();
+    for (const trajet of trajets) {
+      const aller = (p - trajet.part) / ALLER;
+      const retour = (p - trajet.sort) / RETOUR;
+      const pose = retour >= 1;
+      if (!trajet.lumiere) trajet.vers.classList.toggle('la', retour >= 0.9);
+      if (trajet.lumiere) poses.set(trajet.vers, retour >= 0.9);
+      if (pose && ranges.includes(trajet.vers)) nRanges++;
+      if (pose && ecartes.includes(trajet.vers)) nEcartes++;
+      // Une fois posée, chaque carte reste reliée au rond qui l'a préparée.
+      if (trajet.grand && retour > 0 && (!mesures.debout || trajet.vers === attend[0])) ligne(trajet.retour, `rgba(140, 200, 255, ${(0.42 * borne(retour)).toFixed(3)})`, 1.5);
+      if (aller > 0 && aller < 1) {
+        voyageur(trajet, trajet.aller, doux(aller), borne(aller * 6) * borne((1 - aller) * 5));
+        if (aller < 0.6) parlent.add(trajet.de);
+      } else if (retour > 0 && retour < 1) {
+        voyageur(trajet, trajet.retour, doux(retour), borne(retour * 5) * borne((1 - retour) * 8));
+      }
+    }
+    attend.forEach((carte) => carte.classList.toggle('complet', poses.get(carte) ?? true));
+    for (const nom of Object.keys(sources)) sources[nom].classList.toggle('parle', parlent.has(nom));
+    comptes[0].textContent = String(nRanges);
+    comptes[1].textContent = String(nEcartes);
+  }
+
+  let vu = -1;
+  let prevue = false;
+  const viser = () => borne(-piste.getBoundingClientRect().top / Math.max(piste.offsetHeight - scene.offsetHeight, 1));
+  function image() {
+    prevue = false;
+    const cible = viser();
+    if (vu < 0 || Math.abs(cible - vu) > 0.3) vu = cible;
+    vu += (cible - vu) * 0.18;
+    if (Math.abs(cible - vu) < 0.0003) vu = cible;
+    dessiner(vu);
+    if (vu !== cible) demander();
+  }
+  function demander() {
+    if (prevue) return;
+    prevue = true;
+    requestAnimationFrame(image);
+  }
+  window.addEventListener('scroll', () => {
+    const cadre = piste.getBoundingClientRect();
+    if (cadre.top < window.innerHeight && cadre.bottom > 0) demander();
+    else if (vu !== viser()) demander();
+  }, { passive: true });
+  new ResizeObserver(() => { mesures = null; demander(); }).observe(scene);
+  document.fonts?.ready.then(() => { mesures = null; demander(); });
+  demander();
+})();
+
+// Un fil souple entre deux points, à plat au départ et à l'arrivée.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function trait(svg, chemin, classe) {
+  const fil = document.createElementNS(SVG_NS, 'path');
+  fil.setAttribute('d', chemin);
+  fil.setAttribute('pathLength', '1');
+  if (classe !== undefined) fil.setAttribute('class', classe);
+  svg.append(fil);
+  return fil;
+}
+function pastille(svg, x, y, rayon) {
+  const rondelle = document.createElementNS(SVG_NS, 'circle');
+  rondelle.setAttribute('cx', x);
+  rondelle.setAttribute('cy', y);
+  rondelle.setAttribute('r', rayon);
+  svg.append(rondelle);
+  return rondelle;
+}
+
+// La lettre : le trait sous chaque mot bleu se prolonge jusqu'à ce que Serevo a lu.
+(function () {
+  const table = document.getElementById('lettre');
+  const svg = table.querySelector('.lettre-fils');
+  const texte = document.getElementById('lettre-texte');
+  const notes = [...table.querySelectorAll('[data-note]')];
+  let vise = null;
+
+  function tracer() {
+    svg.replaceChildren();
+    const cadre = table.getBoundingClientRect();
+    const bord = texte.getBoundingClientRect().right - cadre.left;
+    for (const note of notes) {
+      const mot = texte.querySelector(`[data-mot="${note.dataset.note}"]`);
+      if (mot === null || mot.textContent.trim() === '') continue;
+      const lignes = mot.getClientRects();
+      const fin = lignes[lignes.length - 1];
+      const but = note.querySelector('h3').getBoundingClientRect();
+      const x = fin.right - cadre.left - 1;
+      const y = fin.bottom - cadre.top - 1;
+      const x2 = but.left - cadre.left - 18;
+      const y2 = but.top - cadre.top + Math.min(but.height, 26) / 2;
+      const c = (x2 - bord) * 0.55;
+      const fil = trait(svg, `M${x} ${y}H${bord}C${bord + c} ${y} ${x2 - c} ${y2} ${x2} ${y2}`);
+      const rondelle = pastille(svg, x2, y2, 4);
+      fil.dataset.fil = note.dataset.note;
+      rondelle.dataset.fil = note.dataset.note;
+    }
+    montrer(vise);
+  }
+  function montrer(nom) {
+    vise = nom;
+    table.classList.toggle('survol', nom !== null);
+    svg.querySelectorAll('[data-fil]').forEach((element) => element.classList.toggle('vise', element.dataset.fil === nom));
+    notes.forEach((note) => note.classList.toggle('vise', note.dataset.note === nom));
+  }
+  notes.forEach((note) => {
+    note.addEventListener('pointerenter', () => montrer(note.dataset.note));
+    note.addEventListener('pointerleave', () => montrer(null));
+  });
+  texte.addEventListener('pointerover', (evenement) => montrer(evenement.target.closest('[data-mot]')?.dataset.mot ?? null));
+  texte.addEventListener('pointerleave', () => montrer(null));
+
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    table.classList.add('attend');
+    const veille = new IntersectionObserver((entrees) => {
+      if (!entrees.some((entree) => entree.isIntersecting)) return;
+      veille.disconnect();
+      setTimeout(() => table.classList.remove('attend'), 350);
+    }, { rootMargin: '0px 0px -35% 0px' });
+    veille.observe(table);
+  }
+  new ResizeObserver(tracer).observe(table);
+  document.fonts?.ready.then(tracer);
+
+  // On peut corriger le texte, puis le valider. Rien n'est envoyé : c'est un exemple.
+  const lettre = table.querySelector('.lettre');
+  const statut = document.getElementById('lettre-statut');
+  const aide = document.getElementById('lettre-aide');
+  const valider = document.getElementById('lettre-valider');
+  const aideDepart = aide.innerHTML;
+  let corrige = false;
+  const dire = (partie) => {
+    lettre.classList.toggle('validee', partie);
+    statut.textContent = partie ? 'Validé par vous' : corrige ? 'Corrigé par vous' : 'À valider';
+    valider.querySelector('span').textContent = partie ? 'Revenir au brouillon' : 'Valider';
+    valider.querySelector('.fleche').hidden = partie;
+    if (partie) aide.textContent = 'Dans Serevo, la réponse partirait maintenant, dans le fil de Julien Martin.';
+    else aide.innerHTML = aideDepart;
+  };
+  texte.addEventListener('input', () => { corrige = true; dire(false); tracer(); });
+  texte.addEventListener('paste', (evenement) => {
+    evenement.preventDefault();
+    document.execCommand('insertText', false, evenement.clipboardData.getData('text/plain'));
+  });
+  valider.addEventListener('click', () => dire(!lettre.classList.contains('validee')));
+})();
+
+// Les ponts : un fil part de la case ou des mots, passe par la fiche, arrive dans l'autre outil.
+(function () {
+  const toile = document.getElementById('toile');
+  const svg = toile.querySelector('.toile-fils');
+  const boutons = [...document.querySelectorAll('.pont-choix button')];
+  const pieces = [...toile.querySelectorAll('.piece')];
+  const section = document.getElementById('ponts');
+  const bout = (nom) => toile.querySelector(`[data-bout="${nom}"]`);
+  const PONTS = {
+    1: { entre: ['devis-41'], sort: ['relance'] },
+    2: { entre: ['mail'], sort: ['libre-lundi', 'libre-mercredi'] },
+    3: { entre: ['rdv', 'mail', 'devis-38'], sort: [] },
+  };
+  let choisi = '1';
+
+  function tracer() {
+    svg.innerHTML = '<defs><linearGradient id="fil-ponts" gradientUnits="userSpaceOnUse" x1="0" x2="100%"><stop offset="0" stop-color="#8cc8ff"/><stop offset="0.5" stop-color="#4878f0"/><stop offset="1" stop-color="#8cc8ff"/></linearGradient></defs>';
+    const cadre = toile.getBoundingClientRect();
+    const boite = (element) => {
+      const r = element.getBoundingClientRect();
+      return { g: r.left - cadre.left, d: r.right - cadre.left, h: r.top - cadre.top, b: r.bottom - cadre.top, x: (r.left + r.right) / 2 - cadre.left, y: (r.top + r.bottom) / 2 - cadre.top };
+    };
+    const fiche = boite(toile.querySelector(`[data-fiche="${choisi}"]`));
+    const debout = getComputedStyle(toile).gridTemplateColumns.split(' ').length === 1;
+    const relier = (a, b) => (debout
+      ? `M${a.x} ${a.y}C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`
+      : `M${a.x} ${a.y}C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`);
+    // Où le fil touche une pièce, et où il touche la fiche, du côté où cette pièce se trouve.
+    const contact = (element, rang, nombre) => {
+      const e = boite(element);
+      const piece = boite(element.closest('.piece'));
+      const etale = (rang - (nombre - 1) / 2) * 34;
+      if (debout) {
+        const dessus = piece.y < fiche.y;
+        return [{ x: fiche.x, y: dessus ? piece.b : piece.h }, { x: fiche.x, y: dessus ? fiche.h : fiche.b }];
+      }
+      const gauche = piece.x < fiche.x;
+      const y = element.classList.contains('piece') ? piece.y : e.y;
+      const x = gauche ? piece.d : piece.g;
+      return [{ x, y }, { x: gauche ? fiche.g : fiche.d, y: fiche.y + etale }];
+    };
+    if (!debout) {
+      for (const piece of pieces) {
+        const [a, b] = contact(piece, 0, 1);
+        trait(svg, relier(a, b), 'fond');
+      }
+    }
+    const pont = PONTS[choisi];
+    const visibles = (noms) => noms.map(bout).filter((element) => element.getClientRects().length > 0);
+    const gauches = visibles(pont.entre);
+    gauches.forEach((element) => {
+      const memeCote = gauches.filter((autre) => (boite(autre).x < fiche.x) === (boite(element).x < fiche.x)).sort((a, b) => boite(a).y - boite(b).y);
+      const [a, b] = contact(element, memeCote.indexOf(element), memeCote.length);
+      trait(svg, relier(a, b), 'fil');
+      trait(svg, relier(a, b), 'lueur');
+      pastille(svg, a.x, a.y, 4.5);
+    });
+    const sorties = visibles(pont.sort);
+    (debout ? sorties.slice(0, 1) : sorties).forEach((element, rang) => {
+      const [a, b] = contact(element, rang, debout ? 1 : sorties.length);
+      trait(svg, relier(b, a), 'fil second');
+      trait(svg, relier(b, a), 'lueur second');
+      pastille(svg, a.x, a.y, 4.5);
+    });
+  }
+
+  function choisir(numero) {
+    choisi = numero;
+    toile.dataset.pont = numero;
+    boutons.forEach((bouton) => bouton.setAttribute('aria-pressed', String(bouton.dataset.pont === numero)));
+    pieces.forEach((piece) => piece.classList.toggle('vif', piece.dataset.ponts.split(' ').includes(numero)));
+    tracer();
+  }
+
+  // Les trois exemples se suivent tout seuls, jusqu'au premier geste du visiteur.
+  let tour = null;
+  const arreter = () => { clearInterval(tour); tour = null; veille?.disconnect(); };
+  let veille = null;
+  if ('IntersectionObserver' in window && matchMedia('(min-width: 1001px) and (prefers-reduced-motion: no-preference)').matches) {
+    veille = new IntersectionObserver((entrees) => {
+      const visible = entrees[entrees.length - 1].isIntersecting;
+      clearInterval(tour);
+      if (visible) tour = setInterval(() => choisir(String((Number(choisi) % 3) + 1)), 7000);
+    }, { threshold: 0.5 });
+    veille.observe(toile);
+  }
+  boutons.forEach((bouton) => bouton.addEventListener('click', () => { arreter(); choisir(bouton.dataset.pont); }));
+  toile.addEventListener('pointerdown', arreter);
+  section.addEventListener('focusin', arreter);
+  new ResizeObserver(tracer).observe(toile);
+  document.fonts?.ready.then(tracer);
+  choisir('1');
+})();
+
+// Les réglages : chaque mot souligné en change un, et la réponse se réécrit.
+(function () {
+  const bloc = document.getElementById('reglage');
+  const essai = document.getElementById('essai-texte');
+  const CHOIX = {
+    ton: ['vouvoie', 'tutoie'],
+    longueur: ['court', 'avec le détail'],
+    moment: ['le matin', 'l’après-midi', 'le samedi'],
+    consigne: ['demande une photo', 'demande l’adresse', 'ne promet jamais de délai'],
+  };
+  const etat = { ton: 0, longueur: 0, moment: 0, consigne: 0 };
+  // Chaque morceau : [ce qui le fait changer, son texte].
+  function ecrire() {
+    const tu = etat.ton === 1;
+    const long = etat.longueur === 1;
+    const places = ['lundi à 9 h ou mercredi à 10 h 30', 'lundi à 14 h ou jeudi à 16 h', 'samedi à 9 h ou à 11 h'][etat.moment];
+    const consigne = [
+      tu ? 'Peux-tu m’envoyer une photo de la terrasse avant ma visite ?' : 'Pouvez-vous m’envoyer une photo de la terrasse avant ma visite ?',
+      tu ? 'Peux-tu me rappeler l’adresse exacte ?' : 'Pouvez-vous me rappeler l’adresse exacte ?',
+      tu ? 'Pour les délais, je te dirai une fois que j’aurai vu sur place.' : 'Pour les délais, je vous dirai une fois que j’aurai vu sur place.',
+    ][etat.consigne];
+    return [
+      [['ton', tu ? 'Bonjour Paul,' : 'Bonjour Monsieur Mercier,']],
+      [
+        ...(long ? [['longueur', tu ? 'Merci pour ton message, j’ai bien noté ta demande pour la terrasse. ' : 'Merci pour votre message, j’ai bien noté votre demande pour la terrasse. ']] : [['', 'Oui, avec plaisir. ']]),
+        ['', 'Je peux passer '], ['moment', places], ['', '.'],
+        ...(long ? [['longueur', tu ? ' On regardera tout ensemble avant que je prépare ton devis.' : ' Nous regarderons tout ensemble avant que je prépare votre devis.']] : []),
+      ],
+      [['consigne', consigne]],
+      [['ton', tu ? 'À bientôt,' : 'Bien cordialement,'], ['', '\n'], ['ton', tu ? 'Claire' : 'Claire Durand']],
+    ];
+  }
+  function montrer(change) {
+    essai.replaceChildren(...ecrire().map((morceaux) => {
+      const paragraphe = document.createElement('p');
+      for (const [cause, texte] of morceaux) {
+        if (texte === '\n') { paragraphe.append(document.createElement('br')); continue; }
+        const morceau = document.createElement('span');
+        morceau.textContent = texte;
+        if (cause === change || (change === 'ton' && cause === 'consigne')) morceau.className = 'neuf';
+        paragraphe.append(morceau);
+      }
+      return paragraphe;
+    }));
+  }
+  bloc.querySelectorAll('[data-reglage]').forEach((bouton) => {
+    const nom = bouton.dataset.reglage;
+    bouton.addEventListener('click', () => {
+      etat[nom] = (etat[nom] + 1) % CHOIX[nom].length;
+      bouton.textContent = CHOIX[nom][etat[nom]];
+      montrer(nom);
+    });
   });
 })();
 
@@ -4018,12 +4375,19 @@ Durand & Associés</textarea>
   }, 1500);
 })();
 
-// Réglages du site. Tant qu'aucune adresse d'envoi n'est branchée, la demande est préparée et
-// le visiteur l'envoie lui-même par mail : rien n'est perdu, et rien n'est promis à tort.
+// Les demandes partent vers notre serveur, qui prévient nos boîtes mail. Si l'envoi échoue, le
+// visiteur voit son récapitulatif et notre adresse : rien n'est perdu, et rien n'est promis à tort.
 const RESERVATION = {
-  envoi: null,
-  email: 'site.gratify@gmail.com',
-  creneaux: ['09:00', '10:30', '14:00', '16:30'],
+  envoi: ['localhost', '127.0.0.1'].includes(location.hostname)
+    ? 'http://localhost:3001/rendez-vous'
+    : 'https://demo.serevo.fr/rendez-vous',
+  email: 'contact@serevo.fr',
+  // Tous les jours de 9 h à 23 h : la dernière démo commence à 22 h 30.
+  parties: [
+    { nom: 'Matin', de: 9, a: 12 },
+    { nom: 'Après-midi', de: 12, a: 18 },
+    { nom: 'Soir', de: 18, a: 23 },
+  ],
   semainesOuvertes: 6,
 };
 
@@ -4049,22 +4413,23 @@ const RESERVATION = {
   const dernier = new Date(aujourdhui);
   dernier.setDate(dernier.getDate() + RESERVATION.semainesOuvertes * 7);
 
-  const ouvrable = (date) => {
-    const jour = date.getDay();
-    return jour !== 0 && jour !== 6 && date >= premier && date <= dernier;
-  };
+  const ouvrable = (date) => date >= premier && date <= dernier;
   const memeJour = (a, b) => a !== null && b !== null && a.toDateString() === b.toDateString();
-  const heureLisible = (heure) => heure.replace(':', ' h ').replace(' h 00', ' h');
+  const heureLisible = (heure) => heure.replace(/^0/, '').replace(':', ' h ').replace(' h 00', ' h');
 
   let vue = new Date(premier.getFullYear(), premier.getMonth(), 1);
   let jourChoisi = null;
   let creneauChoisi = null;
+  let partieChoisie = RESERVATION.parties[0];
 
-  // Le premier jour ouvrable est proposé d'office : le calendrier s'ouvre sur des créneaux.
-  for (let d = new Date(premier); d <= dernier; d.setDate(d.getDate() + 1)) {
-    if (ouvrable(d)) { jourChoisi = new Date(d); break; }
+  // Demain est choisi d'office : le calendrier s'ouvre sur des heures. Les derniers jours du mois,
+  // il s'ouvre sur le mois suivant : une page presque vide laisserait croire que tout est pris.
+  jourChoisi = new Date(premier);
+  const finDuMois = new Date(premier.getFullYear(), premier.getMonth() + 1, 0).getDate();
+  if (finDuMois - premier.getDate() < 5) {
+    jourChoisi = new Date(premier.getFullYear(), premier.getMonth() + 1, 1);
+    vue = new Date(jourChoisi);
   }
-  if (jourChoisi !== null) vue = new Date(jourChoisi.getFullYear(), jourChoisi.getMonth(), 1);
 
   function dessinerMois() {
     moisAffiche.textContent = MOIS.format(vue);
@@ -4088,7 +4453,6 @@ const RESERVATION = {
         }
         bouton.addEventListener('click', () => {
           jourChoisi = date;
-          creneauChoisi = null;
           dessinerMois();
           dessinerCreneaux();
         });
@@ -4101,18 +4465,30 @@ const RESERVATION = {
     suivant.disabled = new Date(vue.getFullYear(), vue.getMonth() + 1, 1) > dernier;
   }
 
+  const boutonsParties = RESERVATION.parties.map((partie) => {
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.textContent = partie.nom;
+    bouton.addEventListener('click', () => {
+      partieChoisie = partie;
+      dessinerCreneaux();
+    });
+    document.getElementById('parties').append(bouton);
+    return bouton;
+  });
+
   function dessinerCreneaux() {
     listeCreneaux.replaceChildren();
-    if (jourChoisi === null) {
-      titreCreneaux.textContent = 'Choisissez un jour.';
-      return;
-    }
-    titreCreneaux.innerHTML = '';
-    titreCreneaux.append('Créneaux du ');
     const gras = document.createElement('b');
     gras.textContent = JOUR_LONG.format(jourChoisi);
-    titreCreneaux.append(gras);
-    for (const heure of RESERVATION.creneaux) {
+    titreCreneaux.replaceChildren('Vers quelle heure, ', gras, ' ?');
+    boutonsParties.forEach((bouton, i) => {
+      const choisie = RESERVATION.parties[i] === partieChoisie;
+      bouton.className = 'partie' + (choisie ? ' choisie' : '');
+      bouton.setAttribute('aria-pressed', String(choisie));
+    });
+    for (let demi = partieChoisie.de * 2; demi < partieChoisie.a * 2; demi += 1) {
+      const heure = `${String(Math.floor(demi / 2)).padStart(2, '0')}:${demi % 2 === 0 ? '00' : '30'}`;
       const bouton = document.createElement('button');
       bouton.type = 'button';
       bouton.className = 'creneau' + (heure === creneauChoisi ? ' choisi' : '');
@@ -4120,7 +4496,12 @@ const RESERVATION = {
       bouton.setAttribute('aria-pressed', String(heure === creneauChoisi));
       bouton.addEventListener('click', () => {
         creneauChoisi = heure;
-        dessinerCreneaux();
+        for (const autre of listeCreneaux.children) {
+          const choisi = autre === bouton;
+          autre.classList.toggle('choisi', choisi);
+          autre.setAttribute('aria-pressed', String(choisi));
+        }
+        mettreAJourRecap();
       });
       listeCreneaux.append(bouton);
     }
@@ -4137,12 +4518,12 @@ const RESERVATION = {
     const libelle = libelleRendezVous();
     recapTexte.replaceChildren();
     if (libelle === null) {
-      recapTexte.textContent = 'Choisissez un créneau dans le calendrier.';
+      recapTexte.textContent = 'Choisissez un jour et une heure dans le calendrier.';
       return;
     }
     const gras = document.createElement('b');
     gras.textContent = libelle;
-    recapTexte.append(gras, ' · 20 minutes');
+    recapTexte.append('Vous proposez : ', gras);
   }
 
   precedent.addEventListener('click', () => {
@@ -4160,7 +4541,7 @@ const RESERVATION = {
   }
 
   // Deux temps : d'abord le créneau et les coordonnées (obligatoires), puis quelques questions à
-  // un clic, toutes facultatives. Le bouton principal fait « Continuer » puis « Réserver ».
+  // un clic, toutes facultatives. Le bouton principal fait « Continuer » puis « Envoyer ».
   const pasVous = document.getElementById('pas-vous');
   const pasBureau = document.getElementById('pas-bureau');
   const retour = document.getElementById('retour');
@@ -4173,7 +4554,7 @@ const RESERVATION = {
     pasVous.hidden = numero !== 1;
     pasBureau.hidden = numero !== 2;
     retour.hidden = numero !== 2;
-    libelleFormulaire.textContent = numero === 1 ? 'Continuer' : 'Réserver ce créneau';
+    libelleFormulaire.textContent = numero === 1 ? 'Continuer' : 'Envoyer ma proposition';
     document.getElementById('pas-1').className = numero === 1 ? 'active' : 'fait';
     document.getElementById('pas-2').className = numero === 2 ? 'active' : '';
     if (numero === 2) document.getElementById('intro-bureau').focus({ preventScroll: true });
@@ -4186,9 +4567,9 @@ const RESERVATION = {
 
   function erreurCoordonnees(donnees) {
     const email = lire(donnees, 'email');
-    if (libelleRendezVous() === null) return 'Choisissez un jour puis un créneau dans le calendrier.';
+    if (libelleRendezVous() === null) return 'Choisissez un jour puis une heure dans le calendrier.';
     if (lire(donnees, 'nom') === '') return 'Indiquez votre prénom et votre nom.';
-    if (lire(donnees, 'telephone') === '' && email === '') return 'Laissez un téléphone ou une adresse mail, pour qu’on puisse vous confirmer le rendez-vous.';
+    if (lire(donnees, 'telephone') === '' && email === '') return 'Laissez un téléphone ou une adresse mail, pour qu’on puisse vous répondre.';
     if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'L’adresse mail semble incomplète.';
     return null;
   }
@@ -4214,7 +4595,6 @@ const RESERVATION = {
 
     const nom = lire(donnees, 'nom');
     const demande = {
-      rendezVous: libelleRendezVous(),
       nom,
       entreprise: lire(donnees, 'entreprise'),
       metier: lire(donnees, 'metier') === 'Autre métier' && lire(donnees, 'metierAutre') !== ''
@@ -4230,7 +4610,7 @@ const RESERVATION = {
       message: lire(donnees, 'message'),
     };
     const lignes = [
-      `Démo Serevo : ${demande.rendezVous} (20 min)`,
+      `Démo Serevo, moment proposé : ${libelleRendezVous()}`,
       `Nom : ${demande.nom}`,
       demande.entreprise && `Entreprise : ${demande.entreprise}`,
       demande.metier && `Métier : ${demande.metier}`,
@@ -4244,30 +4624,49 @@ const RESERVATION = {
       demande.message && `Message : ${demande.message}`,
     ].filter(Boolean);
 
+    const bouton = document.getElementById('bouton-formulaire');
+    bouton.disabled = true;
+    libelleFormulaire.textContent = 'Envoi…';
     let envoyee = false;
-    if (RESERVATION.envoi !== null) {
-      try {
-        const reponse = await fetch(RESERVATION.envoi, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(demande),
-        });
-        envoyee = reponse.ok;
-      } catch {
-        envoyee = false;
-      }
+    try {
+      const deux = (n) => String(n).padStart(2, '0');
+      const reponse = await fetch(RESERVATION.envoi, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          souhait: {
+            date: `${jourChoisi.getFullYear()}-${deux(jourChoisi.getMonth() + 1)}-${deux(jourChoisi.getDate())}`,
+            heure: creneauChoisi,
+          },
+          visiteur: demande,
+          siteWeb: lire(donnees, 'siteWeb'),
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      envoyee = reponse.ok;
+    } catch {
+      envoyee = false;
     }
+    bouton.disabled = false;
+    libelleFormulaire.textContent = 'Envoyer ma proposition';
 
+    const prenom = nom.split(' ')[0];
     document.getElementById('recap-complet').textContent = lignes.join('\n');
-    document.getElementById('adresse-contact').textContent = envoyee ? '' : RESERVATION.email;
+    document.getElementById('recap-complet').hidden = envoyee;
+    document.getElementById('confirmation-copie').hidden = envoyee;
+    document.getElementById('confirmation-suite').hidden = !envoyee;
+    document.getElementById('adresse-contact').textContent = RESERVATION.email;
+    document.getElementById('confirmation-etat').textContent = envoyee ? 'Proposition envoyée' : 'Dernière étape';
     document.getElementById('confirmation-titre').textContent = envoyee
-      ? `C’est noté, ${nom.split(' ')[0]}.`
-      : `Votre demande est prête, ${nom.split(' ')[0]}.`;
+      ? `Merci ${prenom}, c’est envoyé.`
+      : `Votre demande est prête, ${prenom}.`;
     document.getElementById('confirmation-texte').textContent = envoyee
-      ? 'Nous vous confirmons le rendez-vous dans la journée, par téléphone ou par mail.'
-      : `Envoyez ce récapitulatif à ${RESERVATION.email} : nous vous confirmons le rendez-vous dans la journée.`;
+      ? `Vous proposez ${libelleRendezVous().toLowerCase()}. Ce n’est pas encore confirmé : on vous répond sous 24 h, par ${demande.email ? 'mail' : 'téléphone'}.`
+      : `Il reste un geste : copiez ce récapitulatif et envoyez-le à ${RESERVATION.email}. On vous répond sous 24 h.`;
     formulaire.hidden = true;
     confirmation.hidden = false;
+    document.getElementById('confirmation-titre').focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 940px)').matches) confirmation.scrollIntoView({ block: 'center' });
   });
 
   document.getElementById('copier').addEventListener('click', async (evenement) => {
@@ -4289,35 +4688,12 @@ const RESERVATION = {
   document.getElementById('recommencer').addEventListener('click', () => {
     confirmation.hidden = true;
     formulaire.hidden = false;
+    allerA(1);
     document.getElementById('copier').textContent = 'Copier le récapitulatif';
   });
 
   dessinerMois();
   dessinerCreneaux();
-})();
-
-(function () {
-  // L'exemple de brouillon : on peut le corriger, puis le valider. Rien n'est envoyé.
-  const texteBrouillon = document.getElementById('texte-brouillon');
-  const statut = document.getElementById('statut-brouillon');
-  const aide = document.getElementById('aide-brouillon');
-  const valider = document.getElementById('valider-brouillon');
-  document.getElementById('modifier-brouillon').addEventListener('click', () => {
-    texteBrouillon.focus();
-    texteBrouillon.setSelectionRange(texteBrouillon.value.length, texteBrouillon.value.length);
-  });
-  texteBrouillon.addEventListener('input', () => {
-    statut.textContent = 'Modifié par vous';
-    statut.classList.remove('valide');
-  });
-  valider.addEventListener('click', () => {
-    const valide = statut.classList.toggle('valide');
-    statut.textContent = valide ? 'Validé' : 'À valider';
-    valider.querySelector('span').textContent = valide ? 'Annuler' : 'Valider';
-    aide.textContent = valide
-      ? 'Validé. Dans Serevo, la réponse partirait maintenant, dans le fil de M. Martin.'
-      : 'Préparé cette nuit à 19 h 07, avec votre ton et votre signature. Rien n’est parti.';
-  });
 })();
 
 // La démo filmée : un clic la lance avec le son et fait apparaître les commandes du lecteur.
